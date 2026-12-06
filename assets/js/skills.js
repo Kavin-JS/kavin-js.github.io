@@ -1,8 +1,8 @@
 /* Skills ball pit: a hand-written 2D rigid-body engine (circle collisions, gravity, walls, drag & throw). */
 (()=>{const pit=document.querySelector("#pit"),sk=document.querySelector(".sk");if(!pit||!sk)return;
-const data=[];sk.querySelectorAll(":scope>div").forEach((g,gi)=>g.querySelectorAll("li").forEach(l=>data.push([l.textContent,gi])));
+const data=[];sk.querySelectorAll(":scope>div").forEach((g,gi)=>g.querySelectorAll("li").forEach(l=>data.push([l.textContent.trim(),gi,parseInt(l.dataset.p||"2",10)])));
 let W=pit.clientWidth,H=pit.clientHeight,run=false,drag=null,started=0,t0=0,last=0,dv=[0,0];
-const B=data.map(([t,g],i)=>{const r=Math.max(34,24+t.length*3.3),e=document.createElement("div");e.className="ball g"+g;e.textContent=t;e.style.cssText=`width:${2*r}px;height:${2*r}px`;pit.append(e);return{e,r,m:r*r,x:r,y:-400,vx:0,vy:0,on:0,t:i*70}});
+const B=data.map(([t,g,p],i)=>{const r=28+(p-1)*13,e=document.createElement("div");e.className="ball g"+g;e.textContent=t;e.dataset.p=p;e.style.cssText=`width:${2*r}px;height:${2*r}px`;pit.append(e);return{e,r,m:r*r,x:r,y:-400,vx:0,vy:0,on:0,t:i*70}});
 addEventListener("resize",()=>{W=pit.clientWidth;H=pit.clientHeight;B.forEach(b=>b.x=Math.min(Math.max(b.x,b.r),W-b.r))});
 new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run&&!started){started=1;t0=performance.now();B.forEach(b=>{b.x=b.r+Math.random()*(W-2*b.r);b.y=-b.r-Math.random()*300;b.vx=(Math.random()-.5)*200})}},{threshold:.2}).observe(pit);
 pit.addEventListener("pointerdown",e=>{const r=pit.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=B.length-1;i>=0;i--){const b=B[i];if(Math.hypot(x-b.x,y-b.y)<b.r){drag=b;b.dx=b.x-x;b.dy=b.y-y;b.vx=b.vy=0;dv=[0,0];pit.setPointerCapture(e.pointerId);pit.classList.add("gr");break}}});
