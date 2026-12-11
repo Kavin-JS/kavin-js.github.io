@@ -2,9 +2,11 @@
 (()=>{const pit=document.querySelector("#pit"),sk=document.querySelector(".sk");if(!pit||!sk)return;
 const data=[];sk.querySelectorAll(":scope>div").forEach((g,gi)=>g.querySelectorAll("li").forEach(l=>data.push([l.textContent.trim(),gi,parseInt(l.dataset.p||"2",10)])));
 let W=pit.clientWidth,H=pit.clientHeight,run=false,drag=null,started=0,t0=0,last=0,dv=[0,0];
-const B=data.map(([t,g,p],i)=>{const r=28+(p-1)*13,e=document.createElement("div");e.className="ball g"+g;e.textContent=t;e.dataset.p=p;e.style.cssText=`width:${2*r}px;height:${2*r}px`;pit.append(e);return{e,r,m:r*r,x:r,y:-400,vx:0,vy:0,on:0,t:i*70}});
-addEventListener("resize",()=>{W=pit.clientWidth;H=pit.clientHeight;B.forEach(b=>b.x=Math.min(Math.max(b.x,b.r),W-b.r))});
-new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run&&!started){started=1;t0=performance.now();B.forEach(b=>{b.x=b.r+Math.random()*(W-2*b.r);b.y=-b.r-Math.random()*300;b.vx=(Math.random()-.5)*200})}},{threshold:.2}).observe(pit);
+const fit=()=>Math.max(.66,Math.min(1.15,pit.clientWidth/980));
+const B=data.map(([t,g,p],i)=>{const r=Math.round((30+(p-1)*15)*fit()),e=document.createElement("div");e.className="ball g"+g;e.textContent=t;e.dataset.p=p;const fs=Math.max(9,Math.min(Math.round(r*.44),Math.round(2.7*r/Math.max(4,t.length))));e.style.cssText=`width:${2*r}px;height:${2*r}px;font-size:${fs}px`;pit.append(e);return{e,r,m:r*r,x:r,y:-r,vx:0,vy:0,on:0,t:i*35}});
+const size=()=>{W=pit.clientWidth;H=pit.clientHeight;B.forEach(b=>{b.x=Math.min(Math.max(b.x,b.r),Math.max(b.r,W-b.r));b.y=Math.min(Math.max(b.y,b.r),Math.max(b.r,H-b.r))})};
+addEventListener("resize",size);new ResizeObserver(size).observe(pit);
+new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run&&!started){started=1;size();t0=performance.now();B.forEach(b=>{b.x=b.r+Math.random()*(Math.max(1,W-2*b.r));b.y=b.r+Math.random()*(Math.max(1,H-2*b.r));b.vx=(Math.random()-.5)*140;b.vy=0})}},{threshold:.2}).observe(pit);
 pit.addEventListener("pointerdown",e=>{const r=pit.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=B.length-1;i>=0;i--){const b=B[i];if(Math.hypot(x-b.x,y-b.y)<b.r){drag=b;b.dx=b.x-x;b.dy=b.y-y;b.vx=b.vy=0;dv=[0,0];pit.setPointerCapture(e.pointerId);pit.classList.add("gr");break}}});
 pit.addEventListener("pointermove",e=>{if(!drag)return;const r=pit.getBoundingClientRect(),nx=Math.min(Math.max(e.clientX-r.left+drag.dx,drag.r),W-drag.r),ny=Math.min(Math.max(e.clientY-r.top+drag.dy,drag.r),H-drag.r);dv=[dv[0]*.5+(nx-drag.x)*30,dv[1]*.5+(ny-drag.y)*30];drag.x=nx;drag.y=ny});
 const rel=()=>{if(drag){drag.vx=dv[0];drag.vy=dv[1];drag=null;pit.classList.remove("gr")}};pit.addEventListener("pointerup",rel);pit.addEventListener("pointercancel",rel);

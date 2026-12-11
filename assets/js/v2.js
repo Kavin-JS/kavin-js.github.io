@@ -37,7 +37,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.un
 $("#th").addEventListener("click",()=>{const d=document.documentElement,k=d.dataset.th=="dark"?"":"dark";d.dataset.th=k;try{localStorage.th=k}catch(e){}});
 const hero=$(".hero"),nm=$(".name");
 addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--sx",e.clientX-r.left+"px");hero.style.setProperty("--sy",e.clientY-r.top+"px")},{passive:true});
-if(!rm)addEventListener("scroll",()=>{const y=Math.min(scrollY,innerHeight),nm=hero.classList.contains("pc")?$("#pc"):$(".name");nm.style.translate=`0 ${y*.28}px`;nm.style.opacity=1-y/(innerHeight*.95)},{passive:true});
+if(!rm)addEventListener("scroll",()=>{const y=Math.min(scrollY,innerHeight),nm=$(".name");nm.style.translate=`0 ${y*.28}px`;nm.style.opacity=1-y/(innerHeight*.95)},{passive:true});
 if(!rm)document.querySelectorAll("nav li a").forEach(a=>{const t=a.textContent;a.addEventListener("pointerenter",()=>{let n=0;clearInterval(a._i);a._i=setInterval(()=>{a.textContent=[...t].map((c,i)=>i<n?c:"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.random()*26|0]).join("");if(++n>t.length){clearInterval(a._i);a.textContent=t}},40)})});
 
 /* ---------- Ask my portfolio: tiny hybrid retriever ---------- */
@@ -55,8 +55,8 @@ const K=[
 ["work","TransportSense","TransportSense: transport emission analytics written in pure Haskell with a functional architecture and type-safe data pipelines.","project built functional programming"],
 ["work","BLE Classroom Presence","BLE Classroom Presence: a capstone using ESP32 nodes, Bluetooth Low Energy and RSSI with Wi-Fi communication to verify classroom presence with rules.","project built embedded iot hardware"],
 ["lead","AMCFOSS","Kavin is PR Lead at AMCFOSS, Amrita's free and open source software club, since June 2026: sponsor outreach, partnerships, internship pipelines, onboarding and coordination of workshops, hackathons and contests.","leadership club experience role open source"],
-["lead","Education","B.Tech in Computer Science and Engineering at Amrita Vishwa Vidyapeetham with a CGPA of 8.02 after the 5th semester, covering DSA, operating systems, DBMS, computer architecture, OOP, algorithms and networks. Class X and XII: 75% at Achariya Siksha Mandir, Pondicherry.","grades marks gpa cgpa school degree university college study"],
-["skills","Certifications","Certifications: HackerRank SQL (Advanced, Intermediate, Basic) and Python (Basic); IBM Generative AI in Action; Infosys Springboard GPT-3 for Developers, AI Foundations and UNIX and Linux; Amrita DBMS; Cisco Networking Basics.","certificates courses learning"],
+["lead","Education","B.Tech in Computer Science and Engineering at Amrita Vishwa Vidyapeetham with a CGPA of 8.02 after the 5th semester, covering DSA, operating systems, DBMS, computer architecture, OOP, algorithms and networks.","grades marks gpa cgpa school degree university college study"],
+["skills","Certifications","Certifications: HackerRank SQL (Advanced), IBM Generative AI in Action and the Amrita DBMS certificate.","certificates courses learning"],
 ["skills","Problem solving","Kavin practises data structures and algorithms daily: 105 LeetCode problems solved, DSA repositories in Python and C, and 22 public repositories on GitHub.","leetcode dsa competitive coding practice github"],
 ["contact","Location and links","Kavin is based in Chennai, India. GitHub: Kavin-JS. LinkedIn: kavinjs. LeetCode: KavinJS.","where live lives living based located location city india social links github linkedin"]];
 const SW=new Set("a an the is are was be of to in for and or on with what whats who how does do did he his him has have tell me about can you your it this that any kavin s".split(" "));
@@ -72,7 +72,7 @@ function retrieve(s){const q=tok(s);
  const rr=DOC.map((x,i)=>(bm[i]>0?1/(60+rb[i]):0)+(de[i]>.05?1/(60+rd[i]):0)),mx=Math.max(...rr)||1;
  const top=rr.map((v,i)=>i).sort((a,b)=>rr[b]-rr[a]).slice(0,5).map(i=>{const cov=q.length?q.filter(w=>DOC[i].set.has(w)).length/q.length:0;return{i,score:rr[i]/mx*.45+cov*.55,cov}}).sort((a,b)=>b.score-a.score);
  const best=(a,t)=>t[a.indexOf(Math.max(...a))];
- return{q,top,miss:!q.length||top[0].cov===0,bmTop:Math.max(...bm)>0?DOC[bm.indexOf(Math.max(...bm))].d[1]:"no match",deTop:DOC[de.indexOf(Math.max(...de))].d[1]}}
+ return{q,top,bm,de,rr,miss:!q.length||top[0].cov===0,bmTop:Math.max(...bm)>0?DOC[bm.indexOf(Math.max(...bm))].d[1]:"no match",deTop:DOC[de.indexOf(Math.max(...de))].d[1]}}
 const sl=ms=>new Promise(r=>setTimeout(r,rm?0:ms)),QS=$("#q"),PL=[...document.querySelectorAll("#pipe li")];let run=0;
 async function ask(s){s=s.trim();if(!s)return;window.askMap&&askMap.reset();const id=++run,A=$("#ans"),S=$("#src");A.textContent="";A.classList.remove("t");S.innerHTML="";PL.forEach(l=>{l.classList.remove("on");l.querySelector("span").textContent=""});
  const R=retrieve(s);window.askMap&&askMap.show(R,s);const dets=[R.q.length+" tokens · "+(R.q.slice(0,3).join(" · ")||"none"),"best: "+R.bmTop,"best: "+R.deTop,"RRF k=60 · "+N+" chunks","5 → "+(R.miss?0:Math.min(3,R.top.length))+" sources",R.miss?"no grounded answer":"grounded in "+Math.min(3,R.top.length)+" chunks"];
@@ -85,28 +85,6 @@ async function ask(s){s=s.trim();if(!s)return;window.askMap&&askMap.reset();cons
 $("#qf").addEventListener("submit",e=>{e.preventDefault();ask(QS.value||QS.placeholder)});
 $("#chs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;QS.value=b.textContent;ask(b.textContent)});
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=="k"){e.preventDefault();$("#ask").scrollIntoView({behavior:"smooth"});setTimeout(()=>QS.focus({preventScroll:true}),500)}});
-/* ---------- Living hero: particle name ---------- */
-(async()=>{const cv=$("#pc");if(!cv||rm||window.__fluid)return;const ctx=cv.getContext("2d");try{await document.fonts.load("800 100px Inter")}catch(e){}
- await new Promise(r=>B.classList.contains("rdy")?r():document.addEventListener("rdy",r,{once:true}));
- let P0=[],P1=[],W,H,box,mx=-999,my=-999,vis=true,dark=false,ink="#0b0b0b",fr=0,sz=3;
- function build(){const dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  const o=document.createElement("canvas"),x=o.getContext("2d"),pad=Math.max(20,W*.034);let fs=100;x.font="800 100px Inter";x.letterSpacing="-7px";
-  const wk=x.measureText("Kavin ").width,wj=x.measureText("JS").width,t100=wk+wj+20;fs=Math.min(100*(W-2*pad)/t100,H*.52);
-  const f=fs/100,pj=.1*fs,wK=wk*f,wJ=wj*f,sx=(W-(wK+wJ+2*pj))/2,cy=Math.min(H*.46,nm.offsetTop+nm.offsetHeight*.52),th=Math.round(fs*1.3);
-  o.width=W;o.height=th;x.font="800 "+fs+"px Inter";x.letterSpacing=(-.07*fs)+"px";x.textBaseline="middle";x.fillStyle="#000";
-  const step=Math.max(4,Math.round(W/250));sz=step*.62;P0=[];P1=[];
-  const grab=(txt,tx,arr)=>{x.clearRect(0,0,W,th);x.fillText(txt,tx,th*.52);const d=x.getImageData(0,0,W,th).data;for(let yy=0;yy<th;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)arr.push({hx:xx,hy:cy-th/2+yy,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0})};
-  grab("Kavin",sx,P0);grab("JS",sx+wK+pj,P1);box=[sx+wK,cy-fs*.43,wJ+2*pj,fs*.86,fs*.1]}
- build();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(build,200)});
- new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);hero.classList.add("pc");
- addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
- hero.addEventListener("pointerdown",e=>{const r=hero.getBoundingClientRect(),bx=e.clientX-r.left,by=e.clientY-r.top;[...P0,...P1].forEach(p=>{const dx=p.x-bx,dy=p.y-by,d=Math.hypot(dx,dy);if(d<300){const k=(1-d/300)*26/(d||1);p.vx+=dx*k;p.vy+=dy*k}})});
- const R=130,step2=p=>{const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<R*R){const d=Math.sqrt(d2)||1,k=(1-d/R)*(1-d/R)*5;p.vx+=dx/d*k;p.vy+=dy/d*k}p.vx=(p.vx+(p.hx-p.x)*.055)*.86;p.vy=(p.vy+(p.hy-p.y)*.055)*.86;p.x+=p.vx;p.y+=p.vy};
- (function loop(){requestAnimationFrame(loop);if(!vis)return;if(fr++%20==0){dark=true;ink=getComputedStyle(hero).getPropertyValue("--ink").trim()||"#0b0b0b"}
-  ctx.clearRect(0,0,W,H);ctx.fillStyle=dark?"#d4ff3a":"#0b0b0b";ctx.beginPath();ctx.roundRect(box[0],box[1],box[2],box[3],box[4]);ctx.fill();
-  ctx.fillStyle=ink;for(const p of P0){step2(p);ctx.fillRect(p.x,p.y,sz,sz)}
-  ctx.fillStyle=dark?"#0b0b0b":"#d4ff3a";for(const p of P1){step2(p);ctx.fillRect(p.x,p.y,sz,sz)}})()})();
-
 /* timeline progress, scroll-velocity skew, work spotlight */
 const tl=document.querySelector(".tl2"),rows=[...document.querySelectorAll(".tl2 .rw")],wk=document.querySelector(".work");
 if(tl){const f=()=>{const r=tl.getBoundingClientRect(),y=innerHeight*.62;tl.style.setProperty("--p",Math.max(0,Math.min(1,(y-r.top)/r.height)));rows.forEach(w=>w.classList.toggle("on",w.getBoundingClientRect().top<y))};addEventListener("scroll",f,{passive:true});f()}
@@ -116,16 +94,17 @@ if(wk)wk.addEventListener("pointermove",e=>{const r=wk.getBoundingClientRect();w
 document.querySelectorAll(".ce li").forEach(l=>{const b=l.querySelector("b"),r=l.textContent.slice(b.textContent.length).replace(/^\s*·\s*/,"");l.innerHTML=`<b>${b.textContent}</b><span>${r}</span>`;
  l.addEventListener("pointermove",e=>{const r=l.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;l.style.setProperty("--cx",x*100+"%");l.style.setProperty("--cy",y*100+"%");if(!rm)l.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(6px)`});l.addEventListener("pointerleave",()=>l.style.transform="")});
 
-/* wayfinding rail */
-(()=>{const links=[...document.querySelectorAll(".rail a")];if(!links.length)return;const ids=links.map(a=>a.dataset.s);let t=0;
- const upd=()=>{t=0;const y=innerHeight*.45;let cur=0;ids.forEach((id,i)=>{const e=id=="top"?document.querySelector(".hero"):document.getElementById(id);if(e&&e.getBoundingClientRect().top<=y)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i==cur))};
- addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 /* 30-second version */
 (()=>{const d=$("#tl");if(!d)return;let from=null;const open=e=>{e&&e.preventDefault();if(d.open)return;from=document.activeElement;d.showModal?d.showModal():d.setAttribute("open","")};
  document.querySelectorAll("[data-tl]").forEach(b=>b.addEventListener("click",open));
  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()});d.addEventListener("close",()=>{from&&from.focus&&from.focus({preventScroll:true});if(location.hash=="#tldr")history.replaceState(null,"",location.pathname+location.search)});
  addEventListener("keydown",e=>{if(e.key.toLowerCase()=="t"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();d.open?d.close():open()}});
  if(location.hash=="#tldr")setTimeout(open,600)})();
+
+/* working-method poster: rows drift sideways with scroll */
+(()=>{const el=document.querySelector(".poster");if(!el||rm)return;let q=0;
+ const f=()=>{q=0;const r=el.getBoundingClientRect();const p=(innerHeight*.5-(r.top+r.height*.5))/innerHeight;el.style.setProperty("--p",Math.max(-1.4,Math.min(1.4,p)).toFixed(3))};
+ addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener("resize",f);f()})();
 
 /* big sticky section numerals */
 document.querySelectorAll(".sec>.m").forEach(m=>{const t=m.innerHTML.match(/^\((\d+)\)\s*([\s\S]*)$/);if(t)m.innerHTML=`<b class="sn">${t[1]}</b><span>${t[2]}</span>`});

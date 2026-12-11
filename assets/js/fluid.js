@@ -30,9 +30,9 @@ prog("splat",`uniform sampler2D uT;uniform float asp,rad;uniform vec2 pt;uniform
 prog("show",`uniform sampler2D uTx,uVel,uDye;uniform vec2 uTexel;uniform vec3 uBg,uLime;uniform vec3 uGc;uniform vec2 uCs,uOff;uniform float uSc;
 void main(){vec2 uv=vUv;vec2 v=texture(uVel,uv).xy;float d=texture(uDye,uv).x;
 float dx=texture(uDye,uv+vec2(uTexel.x,0.)).x-texture(uDye,uv-vec2(uTexel.x,0.)).x;float dy=texture(uDye,uv+vec2(0.,uTexel.y)).x-texture(uDye,uv-vec2(0.,uTexel.y)).x;
-vec2 g=vec2(dx,dy)*.5;vec2 off=-v*.00016-g*.55;float l=length(off);off*=min(1.,.035/(l+1e-5));
-vec4 a=texture(uTx,uv+off),b=texture(uTx,uv+off*1.2),c=texture(uTx,uv+off*1.42);
-vec3 col=vec3(a.r+uBg.r*(1.-a.a),b.g+uBg.g*(1.-b.a),c.b+uBg.b*(1.-c.a));
+vec2 g=vec2(dx,dy)*.5;vec2 off=-v*.00016-g*.12;float l=length(off);off*=min(1.,.009/(l+1e-5));
+vec4 s=texture(uTx,uv+off);
+vec3 col=s.rgb+uBg*(1.-s.a);
 float m=smoothstep(.05,.7,d);vec3 n=normalize(vec3(-g*22.,1.));vec3 L=normalize(vec3(-.45,.55,.7));
 float dif=dot(n,L)*.5+.5,spec=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),40.);
 vec3 liq=uLime*(.55+.6*dif)+spec*.9;col=mix(col,liq,m*.34)+spec*m*.35;vec2 pc=vec2(gl_FragCoord.x/uSc,uCs.y-gl_FragCoord.y/uSc)+uOff;float ga=(step(mod(pc.x,24.),1.)+step(mod(pc.y,24.),1.))*.05+(step(mod(pc.x,120.),1.)+step(mod(pc.y,120.),1.))*.07;col=mix(col,uGc,clamp(ga,0.,.2));o=vec4(col,1.);}`);
@@ -58,7 +58,7 @@ function step(dt){let u=use("curl");gl.uniform2fv(u.texelSize,V.r.tx);tex(V.r,0,
  u=use("pres");gl.uniform2fv(u.texelSize,V.r.tx);tex(Dv,0,u.uD);for(let i=0;i<20;i++){tex(Pr.r,1,u.uP);blit(Pr.w);Pr.sw()}
  u=use("grad");gl.uniform2fv(u.texelSize,V.r.tx);tex(Pr.r,0,u.uP);tex(V.r,1,u.uV);blit(V.w);V.sw();
  u=use("adv");gl.uniform2fv(u.texelSize,V.r.tx);gl.uniform1f(u.dt,dt);tex(V.r,0,u.uV);tex(V.r,1,u.uS);gl.uniform1f(u.diss,1.0);blit(V.w);V.sw();
- tex(V.r,0,u.uV);tex(D.r,1,u.uS);gl.uniform1f(u.diss,2.4);blit(D.w);D.sw()}
+ tex(V.r,0,u.uV);tex(D.r,1,u.uS);gl.uniform1f(u.diss,3.0);blit(D.w);D.sw()}
 function show(){const u=use("show");tex(TT,0,u.uTx);tex(V.r,1,u.uVel);tex(D.r,2,u.uDye);gl.uniform2fv(u.uTexel,D.r.tx);gl.uniform3f(u.uBg,bg[0],bg[1],bg[2]);gl.uniform3f(u.uLime,o.liquid[0],o.liquid[1],o.liquid[2]);{const r=cv.getBoundingClientRect(),lum=bg[0]*.3+bg[1]*.59+bg[2]*.11;gl.uniform2f(u.uCs,cv.clientWidth,cv.clientHeight);gl.uniform2f(u.uOff,r.left+scrollX,r.top+scrollY);gl.uniform1f(u.uSc,cv.width/cv.clientWidth);if(lum>.5)gl.uniform3f(u.uGc,.04,.04,.04);else gl.uniform3f(u.uGc,.91,.91,.89)}blit(null)}
 setup();
 let px=null,py=null,vis=true,last=performance.now(),fr=0,t0=-1,ip=null,ni=performance.now()+5200,idle=null;
@@ -70,23 +70,13 @@ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(setup,200)}
 (function loop(now){requestAnimationFrame(loop);if(!vis||document.hidden){last=now;return}
  const dt=Math.min((now-last)/1000,.0167);last=now;
  if(fr++%20==0&&o.key()!==key)drawText();
- if(t0>0){const p=(now-t0)/2600;if(p<1){const x=.07+.86*p,y=.5+.17*Math.sin(p*11)*(1-p*.35);if(ip)move(x,y,ip[0],ip[1],.28);ip=[x,y]}else ip=null}
+ if(t0>0){const p=(now-t0)/2600;if(p<1){const x=.07+.86*p,y=.5+.17*Math.sin(p*11)*(1-p*.35);if(ip)move(x,y,ip[0],ip[1],.14);ip=[x,y]}else ip=null}
  if(t0>0&&now>ni&&!idle){idle={s:now,x:.15+Math.random()*.7,y:.3+Math.random()*.35,a:Math.random()*6.28,p:null}}
- if(idle){const p=(now-idle.s)/900;if(p<1){const x=idle.x+Math.cos(idle.a)*.22*p,y=idle.y+Math.sin(idle.a)*.16*p;if(idle.p)move(x,y,idle.p[0],idle.p[1],.22);idle.p=[x,y]}else{idle=null;ni=now+4500}}
+ if(idle){const p=(now-idle.s)/900;if(p<1){const x=idle.x+Math.cos(idle.a)*.22*p,y=idle.y+Math.sin(idle.a)*.16*p;if(idle.p)move(x,y,idle.p[0],idle.p[1],.14);idle.p=[x,y]}else{idle=null;ni=now+4500}}
  step(dt);show()})(performance.now());
 if(o.ok)o.ok();return true}
 
 window.Fluid=Fluid;
-/* ---- hero instance: name in typography, lime liquid on paper/ink ---- */
-const hero=document.querySelector(".hero"),hv=()=>getComputedStyle(hero);
-const parse=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
-if(hero&&Fluid({host:hero,cv:document.querySelector("#pc"),start:"rdy",liquid:[.83,1,.23],
- key:()=>"d",bg:()=>parse(hv().getPropertyValue("--paper").trim()||"#e9e9e4"),
- draw(tx,W,H){const cs=hv(),ink=cs.getPropertyValue("--ink").trim()||"#0b0b0b",dark=true,pad=Math.max(20,W*.034),nm=hero.querySelector(".name");tx.font="800 100px Inter";tx.letterSpacing="-7px";
-  const wk=tx.measureText("Kavin ").width,wj=tx.measureText("JS").width,fs=Math.min(100*(W-2*pad)/(wk+wj+20),H*.52),f=fs/100,pj=.1*fs,wK=wk*f,wJ=wj*f,sx=(W-(wK+wJ+2*pj))/2,cy=Math.min(H*.46,nm.offsetTop+nm.offsetHeight*.52);
-  tx.font="800 "+fs+"px Inter";tx.letterSpacing=(-.07*fs)+"px";tx.textBaseline="middle";tx.fillStyle=ink;tx.fillText("Kavin",sx,cy);
-  tx.fillStyle=dark?"#d4ff3a":"#0b0b0b";tx.beginPath();tx.roundRect(sx+wK,cy-fs*.43,wJ+2*pj,fs*.86,fs*.1);tx.fill();tx.fillStyle=dark?"#0b0b0b":"#d4ff3a";tx.fillText("JS",sx+wK+pj,cy)},
- ok(){hero.classList.add("pc");window.__fluid=true}}));
 /* ---- contact instance: black liquid on lime ---- */
 const ch=document.querySelector(".cfx");
 if(ch)Fluid({host:ch,cv:ch.querySelector("canvas"),start:"vis",liquid:[.035,.035,.035],key:()=>"c",bg:()=>[.831,1,.227],

@@ -7,10 +7,10 @@ S.forEach((s,i)=>{s.e.classList.add("sheet");if(s.nb)return;const d=document.cre
 let T=[];
 function tones(){const dk=document.documentElement.dataset.th=="dark";T=[...document.querySelectorAll("main > *, body > .nx, body > footer, .arch")].map(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)||[0,0,0,0],a=cs.length>3?+cs[3]:1,L=a<.1?(dk?0:1):(.3*cs[0]+.59*cs[1]+.11*cs[2])/255;return{t:r.top+scrollY,b:r.bottom+scrollY,dark:L<.45}}).filter(x=>x.b>x.t);T.dk=dk}
 const dark=y=>{for(let i=T.length-1;i>=0;i--)if(y>=T[i].t&&y<T[i].b)return T[i].dark;return !!T.dk};
-const root=document.documentElement;function navTone(){const sy=scrollY;root.style.setProperty("--navc",dark(sy+34)?"#e9e9e4":"#0b0b0b");root.style.setProperty("--railc",dark(sy+innerHeight/2)?"#e9e9e4":"#0b0b0b")}
+const root=document.documentElement;function navTone(){const sy=scrollY;root.style.setProperty("--navc",dark(sy+34)?"#e9e9e4":"#0b0b0b")}
 let nq=0;addEventListener("scroll",()=>{if(!nq)nq=requestAnimationFrame(()=>{nq=0;navTone()})},{passive:true});addEventListener("load",()=>{tones();navTone()});addEventListener("resize",()=>{tones();navTone()});new MutationObserver(()=>{tones();navTone()}).observe(root,{attributes:true,attributeFilter:["data-th"]});tones();navTone();
 if(!(matchMedia("(hover:hover) and (pointer:fine)").matches&&innerWidth>900&&!matchMedia("(prefers-reduced-motion:reduce)").matches))return;
-const cv=document.createElement("canvas");cv.id="rl";cv.setAttribute("aria-hidden","true");document.body.append(cv);const ctx=cv.getContext("2d"),hx=document.createElement("i"),vx=document.createElement("i");hx.className="chx h";vx.className="chx v";document.body.append(hx,vx);
+const cv=document.createElement("canvas");cv.id="xh";cv.setAttribute("aria-hidden","true");document.body.append(cv);const ctx=cv.getContext("2d"),hx=document.createElement("i"),vx=document.createElement("i");hx.className="chx h";vx.className="chx v";document.body.append(hx,vx);
 let W,H,mx=-1,my=-1,raf=0;
 
 function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
