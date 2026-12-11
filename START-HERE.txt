@@ -1,0 +1,11 @@
+START HERE
+
+1. Unzip this file.
+2. Open the kavin-portfolio folder.
+3. Run: python3 -m http.server 8000
+   On Windows try: py -m http.server 8000
+4. Open http://localhost:8000 in your browser.
+5. Press Ctrl+C to stop.
+
+To put this site on GitHub, read README.md in this folder.
+The GitHub steps start at: Host it on GitHub (GitHub Pages)

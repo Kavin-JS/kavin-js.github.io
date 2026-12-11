@@ -10,8 +10,8 @@
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.th=="dark")document.documentElement.dataset.th="dark"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kavin JS","url":"https://kavinjs.me/","jobTitle":"Full-stack and AI developer","email":"mailto:kavinjs.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Amrita Vishwa Vidyapeetham"},"sameAs":["https://github.com/Kavin-JS","https://linkedin.com/in/kavinjs","https://leetcode.com/u/KavinJS"]}</script>
-<link rel="stylesheet" href="assets/css/v2.css?v=26">
-<link rel="stylesheet" href="assets/css/sheet.css?v=26">
+<link rel="stylesheet" href="assets/css/v2.css?v=50">
+<link rel="stylesheet" href="assets/css/sheet.css?v=50">
 </head>
 <body>
 <noscript><style>.name span>i{transform:none}#ld{display:none}</style></noscript>
@@ -19,7 +19,7 @@
 <div id="bar"></div>
 <nav aria-label="Primary"><a class="m" href="#top">Kavin JS ©2026</a><ul class="m"><li><a href="#ask">Ask</a></li><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#lead">Lead</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul><span class="r m"><span id="ck">Chennai</span><button id="th" type="button" aria-label="Toggle light and dark theme">◐</button></span></nav>
 <main id="top">
-<header class="hero"><canvas id="gl" aria-hidden="true"></canvas><h1 class="name" aria-label="Kavin JS"><span aria-hidden="true"><i>Kavin</i></span> <span class="js" aria-hidden="true"><i>JS</i></span></h1>
+<header class="hero"><canvas id="gl" aria-hidden="true"></canvas><svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="bp-c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/></defs><g class="bry"><text><textPath href="#bp-c">KAVIN JS · FULL-STACK &amp; AI · CHENNAI · 2026 · </textPath></text></g><text x="60" y="72" text-anchor="middle" class="bst">✳</text></svg><h1 class="name" aria-label="Kavin JS"><span aria-hidden="true"><i>Kavin</i></span> <span class="js" aria-hidden="true"><i>JS</i></span></h1>
 <div class="dim" aria-hidden="true"><u></u><span>Kavin JS · Full-stack &amp; AI developer · Scale 1:1</span><u></u></div>
 <div class="hb"><div><p class="m"><span class="st">Open to SDE internships</span><br>Full-stack &amp; AI developer<br>Chennai, India</p></div>
 <p class="lead">I build FastAPI and React applications and retrieval-augmented generation systems, on a foundation of data structures, databases and operating systems. B.Tech CSE, Amrita Vishwa Vidyapeetham.</p>
@@ -30,12 +30,11 @@
 <section class="sec ask" id="ask"><span class="m">(02) Ask</span><div class="rv"><h2 class="big">Ask my<br>portfolio</h2>
 <form id="qf" autocomplete="off"><input id="q" type="text" placeholder="What has he built with RAG?" aria-label="Ask a question about Kavin"><button class="btn fill" type="submit">Ask ↵</button></form>
 <div class="chs" id="chs"><button type="button">What has he built with RAG?</button><button type="button">Is he open to internships?</button><button type="button">What's his tech stack?</button><button type="button">Tell me about AMCFOSS</button><button type="button">What's his CGPA?</button></div>
-<ol class="pipe" id="pipe" aria-label="Retrieval pipeline"><li><b>Query</b><span></span></li><li><b>Sparse · BM25</b><span></span></li><li><b>Dense · char-grams</b><span></span></li><li><b>Fusion · RRF</b><span></span></li><li><b>Rerank</b><span></span></li><li><b>Answer</b><span></span></li></ol>
-<canvas id="map" aria-label="Rank trace: each candidate chunk and its rank after sparse search, dense search and fusion"></canvas><p class="m cap">Rank trace · the five best chunks at each stage · lime = used in the answer · hover a line</p>
-<p id="ans" aria-live="polite"></p><div class="src" id="src"></div>
-<p class="m" style="margin-top:34px;color:var(--mut)">A tiny hybrid retriever running in your browser, the same idea as RagForge. Press ⌘/Ctrl + K from anywhere.</p></div></section>
+<p class="how">Keywords (BM25) and character n-grams each rank every chunk of my CV. RRF fuses the two ranks, and the answer uses the top three. It runs in this browser, with no server, the same idea as RagForge.</p>
+<p id="ans" aria-live="polite"></p>
+<div class="src" id="src" aria-label="Chunks found, best first. The lime bar marks the chunks used in the answer."></div></div></section>
 
-<section class="sec" id="about"><span class="m">(03) About</span><div class="rv"><div class="abt"><p class="stmt">An engineer in training who ships. <span>I build FastAPI and React applications and RAG pipelines, mainly in Python, Java and C++. I lead PR at AMCFOSS, Amrita's free and open source software club, and work in Linux every day.</span></p><div class="ph2" data-tilt="7"><img src="assets/img/profile-640.jpg" alt="Portrait of Kavin JS" width="640" height="640"></div></div>
+<section class="sec" id="about"><span class="m">(03) About</span><div class="rv"><div class="abt"><p class="stmt">An engineer in training who <mark class="hl">ships</mark>. <span>I build FastAPI and React applications and RAG pipelines, mainly in Python, Java and C++. I lead PR at AMCFOSS, Amrita's free and open source software club, and work in Linux every day.</span></p><div class="ph2" data-tilt="7"><img src="assets/img/profile-640.jpg" alt="Portrait of Kavin JS" width="640" height="640"></div></div>
 <div class="sts"><div><strong data-n="8.02" data-d="2" data-s="">8.02</strong><span>CGPA · Class of 2028</span></div><div><strong data-n="105" data-d="0" data-s="">105</strong><span>LeetCode problems</span></div><div><strong data-n="8" data-d="0" data-s="">8</strong><span>Case studies, each with a lab</span></div><div><strong data-n="22" data-d="0" data-s="">22</strong><span>Public repositories</span></div></div></div></section>
 
 <div class="poster" aria-hidden="true"><span class="m pmk">Working method · three steps</span><span class="prow prow1"><i>01</i>Write it.</span><span class="prow prow2 hollow"><i>02</i>Run it.</span><span class="prow prow3"><i>03</i>Measure it.</span></div>
@@ -60,9 +59,15 @@
 <span class="m dnt" aria-hidden="true">Drag &amp; throw</span></div>
 <ul class="ce"><li><b>HackerRank</b> · SQL (Advanced)</li><li><b>IBM</b> · Generative AI in Action</li><li><b>Amrita</b> · DBMS Certificate</li></ul></div></section>
 
-<section class="ct" id="contact"><div class="cfx"><canvas aria-hidden="true"></canvas><h2 class="sr">Let's talk.</h2></div><a class="em" href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a>
+<section class="ct" id="contact"><div class="cfx"><canvas aria-hidden="true"></canvas><h2 class="sr">Let's talk.</h2></div>
+<div class="cgr"><div><a class="em" href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a>
+<button class="cpb" type="button" data-copy="kavinjs.dev@gmail.com">Copy email</button>
+<p class="m cr">Open to SDE internships · Chennai, IST</p></div>
+<div class="cn"><p class="m">How to start</p><p class="cp">Send the role, the team and the problem. I read every message and answer it myself. For a fast look, open the 30-second version first.</p><a class="btn" href="#tldr" data-tl>30-second version</a></div></div>
+<p class="fname" aria-hidden="true">KAVIN JS</p>
 <div class="fl m"><span><a href="https://github.com/Kavin-JS">GitHub</a><a href="https://linkedin.com/in/kavinjs">LinkedIn</a><a href="https://leetcode.com/u/KavinJS">LeetCode</a></span><span>© 2026 Kavin JS</span></div></section>
 </main>
+<button id="topbtn" type="button" aria-label="Back to top">↑</button>
 <div id="fp" aria-hidden="true"></div>
 <template id="tpl0"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="RagForge pipeline: adaptive routing, hybrid sparse and dense retrieval, cross-encoder reranking, answer">
   <rect x="22" y="140" width="76" height="60" rx="12" class="fl"/><text x="60" y="174" text-anchor="middle" class="t-ink">query</text>
@@ -113,14 +118,14 @@
 <div><h3>Stack</h3><p>Python, Java, C++, FastAPI, React, PostgreSQL, RAG pipelines, Linux and Git.</p></div>
 <div><h3>Proof</h3><p>105 LeetCode problems solved. 22 public repositories. HackerRank SQL (Advanced) certified. Eight projects, each with its own case study and working lab.</p></div></div>
 <div class="tla"><a class="btn fill" href="mailto:kavinjs.dev@gmail.com">Email me</a><a class="btn" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/resume.pdf" target="_blank" rel="noopener">Resume ↗</a><a class="btn" href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#work" data-x>All 8 projects ↓</a></div></div></dialog>
-<script src="assets/js/fluid.js?v=26" defer></script>
-<script src="assets/js/arch-data.js?v=26" defer></script>
-<script src="assets/js/skills.js?v=26" defer></script>
-<script src="assets/js/v2.js?v=26" defer></script>
-<script src="assets/js/sheet.js?v=26" defer></script>
-<script src="assets/js/ask-map.js?v=26" defer></script>
-<script type="module" src="assets/js/hero3d.js?v=26"></script>
-<script src="assets/js/blueprint.js?v=26" defer></script>
-<script src="assets/js/fx3d.js?v=26" defer></script>
+<script src="assets/js/fluid.js?v=50" defer></script>
+<script src="assets/js/arch-data.js?v=50" defer></script>
+<script src="assets/js/skills.js?v=50" defer></script>
+<script src="assets/js/v2.js?v=50" defer></script>
+<script src="assets/js/sheet.js?v=50" defer></script>
+<script type="module" src="assets/js/hero3d.js?v=50"></script>
+<script src="assets/js/blueprint.js?v=50" defer></script>
+<script src="assets/js/fx3d.js?v=50" defer></script>
+<script src="assets/js/tap.js?v=50" defer></script>
 </body>
 </html>

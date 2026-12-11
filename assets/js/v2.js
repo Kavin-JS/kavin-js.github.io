@@ -73,14 +73,16 @@ function retrieve(s){const q=tok(s);
  const top=rr.map((v,i)=>i).sort((a,b)=>rr[b]-rr[a]).slice(0,5).map(i=>{const cov=q.length?q.filter(w=>DOC[i].set.has(w)).length/q.length:0;return{i,score:rr[i]/mx*.45+cov*.55,cov}}).sort((a,b)=>b.score-a.score);
  const best=(a,t)=>t[a.indexOf(Math.max(...a))];
  return{q,top,bm,de,rr,miss:!q.length||top[0].cov===0,bmTop:Math.max(...bm)>0?DOC[bm.indexOf(Math.max(...bm))].d[1]:"no match",deTop:DOC[de.indexOf(Math.max(...de))].d[1]}}
-const sl=ms=>new Promise(r=>setTimeout(r,rm?0:ms)),QS=$("#q"),PL=[...document.querySelectorAll("#pipe li")];let run=0;
-async function ask(s){s=s.trim();if(!s)return;window.askMap&&askMap.reset();const id=++run,A=$("#ans"),S=$("#src");A.textContent="";A.classList.remove("t");S.innerHTML="";PL.forEach(l=>{l.classList.remove("on");l.querySelector("span").textContent=""});
- const R=retrieve(s);window.askMap&&askMap.show(R,s);const dets=[R.q.length+" tokens · "+(R.q.slice(0,3).join(" · ")||"none"),"best: "+R.bmTop,"best: "+R.deTop,"RRF k=60 · "+N+" chunks","5 → "+(R.miss?0:Math.min(3,R.top.length))+" sources",R.miss?"no grounded answer":"grounded in "+Math.min(3,R.top.length)+" chunks"];
- for(let i=0;i<6;i++){await sl(380);if(id!==run)return;PL[i].classList.add("on");PL[i].querySelector("span").textContent=dets[i]}
- await sl(200);if(id!==run)return;
- const txt=R.miss?"That isn't in my portfolio yet. Try asking about projects, tech stack, internships or education, or email kavinjs.dev@gmail.com.":R.top.filter((p,n)=>n<3&&p.score>=R.top[0].score*.88&&(n==0||DOC[p.i].d[0]==DOC[R.top[0].i].d[0])).map(p=>DOC[p.i].d[2]).join(" ");
- const picks=R.miss?[]:R.top.slice(0,3);S.innerHTML=picks.map(p=>{const d=DOC[p.i].d;return`<a href="#${d[0]}"><span class="m">${Math.round(p.score*100)}% match</span><div class="bar"><i data-w="${Math.round(p.score*100)}"></i></div><h4>${d[1]} ↗</h4><p>${d[2].slice(0,110)}…</p></a>`}).join("");
- [...S.children].forEach((a,i)=>setTimeout(()=>{a.classList.add("in");a.querySelector("i").style.width=a.querySelector("i").dataset.w+"%"},rm?0:200+i*180));
+const sl=ms=>new Promise(r=>setTimeout(r,rm?0:ms)),QS=$("#q");let run=0;
+async function ask(s){s=s.trim();if(!s)return;const id=++run,A=$("#ans"),S=$("#src");A.textContent="";A.classList.remove("t");S.innerHTML="";
+ const R=retrieve(s);
+ await sl(160);if(id!==run)return;
+ const picks=R.miss?[]:R.top.slice(0,5);
+ const keep=R.miss?[]:R.top.filter((p,n)=>n<3&&p.score>=R.top[0].score*.88&&(n==0||DOC[p.i].d[0]==DOC[R.top[0].i].d[0]));
+ const used=new Set(keep.map(p=>p.i));
+ S.innerHTML=picks.map((p,n)=>{const d=DOC[p.i].d,pc=Math.round(p.score*100),u=used.has(p.i);return`<a href="#${d[0]}"${u?' class="use"':''}><div class="hd"><span class="rn">${String(n+1).padStart(2,"0")}</span><h4>${d[1]} ↗</h4><span class="pc">${pc}%${u?" · used":""}</span></div><div class="bar"><i data-w="${pc}"></i></div><p>${d[2].slice(0,120)}…</p></a>`}).join("");
+ const txt=R.miss?"That isn't in my portfolio yet. Try asking about projects, tech stack, internships or education, or email kavinjs.dev@gmail.com.":keep.map(p=>DOC[p.i].d[2]).join(" ");
+ [...S.children].forEach((a,i)=>setTimeout(()=>{a.classList.add("in");a.querySelector("i").style.width=a.querySelector("i").dataset.w+"%"},rm?0:120+i*110));
  if(rm){A.textContent=txt;return}A.classList.add("t");for(let i=1;i<=txt.length;i++){if(id!==run)return;A.textContent=txt.slice(0,i);await sl(13)}A.classList.remove("t")}
 $("#qf").addEventListener("submit",e=>{e.preventDefault();ask(QS.value||QS.placeholder)});
 $("#chs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;QS.value=b.textContent;ask(b.textContent)});
@@ -105,6 +107,17 @@ document.querySelectorAll(".ce li").forEach(l=>{const b=l.querySelector("b"),r=l
 (()=>{const el=document.querySelector(".poster");if(!el||rm)return;let q=0;
  const f=()=>{q=0;const r=el.getBoundingClientRect();const p=(innerHeight*.5-(r.top+r.height*.5))/innerHeight;el.style.setProperty("--p",Math.max(-1.4,Math.min(1.4,p)).toFixed(3))};
  addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener("resize",f);f()})();
+
+/* copy email */
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=b.dataset.copy,o=b.textContent;try{await navigator.clipboard.writeText(t)}catch(e){const i=document.createElement("textarea");i.value=t;i.style.position="fixed";i.style.opacity="0";document.body.append(i);i.select();try{document.execCommand("copy")}catch(x){}i.remove()}b.textContent="Copied ✓";b.classList.add("ok");setTimeout(()=>{b.textContent=o;b.classList.remove("ok")},1800)}));
+
+/* back-to-top */
+(()=>{const b=$("#topbtn");if(!b)return;let q=0;const f=()=>{q=0;b.classList.toggle("show",scrollY>window.innerHeight*.85)};addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener("resize",f);f();b.addEventListener("click",()=>window.scrollTo({top:0,behavior:rm?"auto":"smooth"}))})();
+
+/* nav: mark the section in view */
+(()=>{const L=[...document.querySelectorAll("nav ul a")].map(a=>[a,a.getAttribute("href")]),S=L.map(([,h])=>{try{return document.querySelector(h)}catch(e){return null}});let q=0;
+const f=()=>{q=0;const y=innerHeight*.42;let cur="";S.forEach(s=>{if(!s)return;const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=s.id});L.forEach(([a,h])=>a.classList.toggle("cur",!!cur&&h==="#"+cur))};
+addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener("resize",f);f()})();
 
 /* big sticky section numerals */
 document.querySelectorAll(".sec>.m").forEach(m=>{const t=m.innerHTML.match(/^\((\d+)\)\s*([\s\S]*)$/);if(t)m.innerHTML=`<b class="sn">${t[1]}</b><span>${t[2]}</span>`});

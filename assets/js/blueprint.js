@@ -14,7 +14,7 @@
     btn.setAttribute("aria-pressed", "false");
     btn.setAttribute("aria-label", "Toggle blueprint mode");
     btn.title = "Blueprint mode (B)";
-    btn.innerHTML = '<span aria-hidden="true">\u2317</span><span class="bp-t">Blueprint</span>';
+    btn.innerHTML = '<span aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="1" width="10" height="10"/><path d="M1 4.5h10M4.5 1v10"/></svg></span><span class="bp-t">Blueprint</span>';
     nav.insertBefore(btn, nav.querySelector("#th"));
   }
 
