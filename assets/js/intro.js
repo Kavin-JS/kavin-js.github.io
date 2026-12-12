@@ -67,6 +67,8 @@
     ,'#ki canvas.bl{filter:blur(18px) brightness(1.25) saturate(1.15);mix-blend-mode:screen;opacity:.55;pointer-events:none}'
     ,'#ki.gl .sc.on{animation:kig .42s steps(2,end);text-shadow:4px 0 rgba(255,45,111,.85),-4px 0 rgba(45,240,255,.85)}'
     ,'@keyframes kig{0%{clip-path:inset(0 0 60% 0);transform:translateX(-16px)}20%{clip-path:inset(40% 0 20% 0);transform:translateX(14px)}40%{clip-path:inset(10% 0 70% 0);transform:translateX(-9px)}60%{clip-path:inset(70% 0 5% 0);transform:translateX(11px)}80%{clip-path:inset(0);transform:translateX(-3px)}100%{clip-path:inset(0);transform:none}}'
+    ,'#ki .flr{position:absolute;left:0;right:0;top:44%;height:3px;z-index:5;pointer-events:none;opacity:0;transform:scaleX(0);background:linear-gradient(90deg,transparent,#d4ff3a 28%,#fff 50%,#d4ff3a 72%,transparent);box-shadow:0 0 44px 10px rgba(212,255,58,.5)}'
+    ,'#ki .flr.go{animation:kiflr 1.5s cubic-bezier(.2,.8,.2,1)}@keyframes kiflr{0%{opacity:1;transform:scaleX(0)}35%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.25)}}'
     ,'#ki .s1.on .nm{animation:kiw 3.2s steps(1,end) 2.2s infinite}'
     ,'@keyframes kiw{0%,90%,100%{text-shadow:none}92%{text-shadow:8px 0 rgba(255,45,111,.9),-8px 0 rgba(45,240,255,.9)}95%{text-shadow:-6px 0 rgba(255,45,111,.9),6px 0 rgba(45,240,255,.9)}97%{text-shadow:none}}'
     ,'.dots{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:10;display:flex;gap:10px}'
@@ -160,7 +162,7 @@
   /* ---------- DOM ---------- */
   var root = document.createElement("div"); root.id = "ki"; root.setAttribute("role", "dialog"); root.setAttribute("aria-label", "Intro");
   root.innerHTML =
-    '<canvas class="gl"></canvas><canvas class="bl"></canvas><canvas class="fx" width="160" height="90" aria-hidden="true"></canvas><div class="vig"></div><div class="sw"></div><div class="fl"></div><div class="lb t"></div><div class="lb b"></div><div class="fr"><i></i><i></i><i></i><i></i></div>' +
+    '<canvas class="gl"></canvas><canvas class="bl"></canvas><div class="flr"></div><canvas class="fx" width="160" height="90" aria-hidden="true"></canvas><div class="vig"></div><div class="sw"></div><div class="fl"></div><div class="lb t"></div><div class="lb b"></div><div class="fr"><i></i><i></i><i></i><i></i></div>' +
     '<div class="top m"><span>Kavin JS ©2026</span><span class="ksh hide-s">Sheet 01 / 06</span><span><button class="pau" type="button" aria-pressed="false" aria-label="Pause intro">Pause</button><button class="snd" type="button" aria-pressed="false" aria-label="Toggle intro sound">Sound off</button><button class="skp" type="button" aria-label="Skip intro">Skip ↵</button></span></div>' +
     '<div class="bot m"><span class="kti">Title: Boot</span><span class="hide-s">Scale 1:1</span><span class="ktm">00.0 / ' + (DUR * SPEED).toFixed(1) + ' s</span></div><div class="chip m"><i></i><span class="kchap">Boot</span></div><div class="pc m"><b class="kpc">0%</b>left</div><div class="sk" role="slider" aria-label="Intro seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="tr"><div class="fl2"></div><div class="hd"></div></div></div><button class="rp m" type="button">↺ Replay intro</button><button class="cp m" type="button">Copy email</button><div class="dots" role="group" aria-label="Intro scenes">' + TITLES.map(function (t, i) { return '<button type="button" data-sc="' + i + '" aria-label="Scene ' + (i + 1) + ': ' + t + '"></button>'; }).join("") + '</div><div class="pb"></div><div class="fin" aria-hidden="true"></div>' +
     /* 0 boot */
@@ -481,6 +483,19 @@
     var sgeo = new THREE.BufferGeometry(); sgeo.setAttribute("position", new THREE.BufferAttribute(spp, 3)); sgeo.setAttribute("color", new THREE.BufferAttribute(scc, 3));
     var streaks = new THREE.LineSegments(sgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .1, depthWrite: false, blending: THREE.AdditiveBlending })); streaks.frustumCulled = false; cam.add(streaks);
 
+    /* environment: glowing perspective floor, wall cylinder, orbiting satellites */
+    var fp2 = [], fc2 = [], FY = -2.6, FR = 38;
+    function ff(x, z) { var d = Math.sqrt(x * x + z * z) / FR; return Math.pow(Math.max(0, 1 - d), 1.6) * .55; }
+    for (var gi = -FR; gi <= FR; gi += 2) for (var gj = -FR; gj < FR; gj += 2) {
+      fp2.push(gi, FY, gj, gi, FY, gj + 2); var a1 = ff(gi, gj), a2 = ff(gi, gj + 2); fc2.push(.83 * a1, 1 * a1, .23 * a1, .83 * a2, 1 * a2, .23 * a2);
+      fp2.push(gj, FY, gi, gj + 2, FY, gi); a1 = ff(gj, gi); a2 = ff(gj + 2, gi); fc2.push(.83 * a1, 1 * a1, .23 * a1, .83 * a2, 1 * a2, .23 * a2);
+    }
+    var fgeo = new THREE.BufferGeometry(); fgeo.setAttribute("position", new THREE.Float32BufferAttribute(fp2, 3)); fgeo.setAttribute("color", new THREE.Float32BufferAttribute(fc2, 3));
+    var floor = new THREE.LineSegments(fgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); floor.frustumCulled = false; scene.add(floor);
+    var envCyl = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 7, 72, 7, true), new THREE.MeshBasicMaterial({ color: LIME, wireframe: true, transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending })); envCyl.visible = false; scene.add(envCyl);
+    var sats = []; for (var sk = 0; sk < 3; sk++) { var sm2 = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), new THREE.MeshBasicMaterial({ color: LIME })); hero.add(sm2); sats.push(sm2); }
+    var flared = false, elFlr = root.querySelector(".flr");
+
     /* SKILL BUBBLES: same four-group look as the site's bubble field */
     function bubbleTex(s) {
       var S = narrow ? 128 : 256, C = S / 2, R = C - 10, k = S / 256;
@@ -527,8 +542,10 @@
       var g2 = new THREE.Group(); g2.position.set(Math.sin(th) * WR, py, -Math.cos(th) * WR);
       var m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: panelTex(p, i), transparent: true, toneMapped: false }));
       var gl2 = new THREE.Mesh(new THREE.PlaneGeometry(PW + .22, PH + .22), new THREE.MeshBasicMaterial({ color: LIME, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-      gl2.position.z = -.02; g2.add(gl2, m); g2.lookAt(0, py, 0); wall.add(g2);
-      panels.push({ g: g2, m: m, gl: gl2, th: th, py: py, at: 12.2 + 1.5 * colI + .55 * row });
+      gl2.position.z = -.02;
+      var swm = new THREE.Mesh(new THREE.PlaneGeometry(PW * .1, PH), new THREE.MeshBasicMaterial({ color: LIME, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); swm.position.z = .01;
+      g2.add(gl2, m, swm); g2.lookAt(0, py, 0); wall.add(g2);
+      panels.push({ sw: swm, g: g2, m: m, gl: gl2, th: th, py: py, at: 12.2 + 1.5 * colI + .55 * row });
     });
 
     /* timelines */
@@ -589,6 +606,10 @@
       var shk = t > EV_HIT ? Math.exp(-(t - EV_HIT) * 4) * .012 : 0;
       cam.position.x += Math.sin(t * 47) * shk; cam.position.y += Math.cos(t * 39) * shk;
       dust.rotation.y = t * .03; shell.rotation.y = -t * .1; shell.rotation.x = t * .06;
+      floor.material.opacity = sm((t - .8) / 1.6) * (1 - sm((t - 20.4) / 1.2) * .4);
+      envCyl.visible = t > 11.2 && t < 18.6; envCyl.material.opacity = .07 * sm((t - 11.4) / .8) * (1 - sm((t - 17.6) / .8)); envCyl.rotation.y = t * .03;
+      sats.forEach(function (st, k) { var a = t * (.8 + k * .3) + k * 2.1, tl = .6 * k + .4; st.position.set(Math.cos(a) * 1.62, Math.sin(a) * 1.62 * Math.sin(tl), Math.sin(a) * 1.62 * Math.cos(tl)); });
+      if (t > EV_HIT && !flared) { flared = true; elFlr.classList.remove("go"); void elFlr.offsetWidth; elFlr.classList.add("go"); } else if (t < EV_HIT - .5 && flared) { flared = false; }
       var hlt = t - EV_HIT;
       rings3.forEach(function (r, i) { var l = hlt - i * .16; if (l > 0 && l < 2.4) { r.visible = true; r.position.copy(hero.position); r.scale.setScalar(.4 + l * 9); r.material.opacity = (1 - l / 2.4) * .9; } else r.visible = false; });
       if (hlt > 0 && hlt < 2.7) {
@@ -618,6 +639,8 @@
         pnl.g.scale.setScalar(sc);
         var pop = d >= 0 && d < 1.3 ? sm(d / .25) * (1 - sm((d - .7) / .6)) : 0, rr2 = 1 - .07 * pop;
         pnl.g.position.set(Math.sin(pnl.th) * WR * rr2, pnl.py, -Math.cos(pnl.th) * WR * rr2);
+        var sp2 = d >= 0 && d < .9 ? d / .9 : -1;
+        pnl.sw.material.opacity = sp2 >= 0 ? .4 * Math.sin(sp2 * Math.PI) : 0; pnl.sw.position.x = -PW / 2 + PW * sm(Math.max(sp2, 0));
       }
 
       renderer.render(scene, cam);
