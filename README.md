@@ -73,7 +73,7 @@ Keep the tallies in step when you add or remove a project. The About counters, t
 Every asset link ends with `?v=NN`. Browsers keep the old file until the number changes. After an edit, raise the number in all HTML files:
 
 ```sh
-sed -i 's/?v=89/?v=90/g' index.html 404.html work/*.html shonowear/*.html
+sed -i 's/?v=90/?v=91/g' index.html 404.html work/*.html shonowear/*.html
 ```
 
 ## How the main parts work

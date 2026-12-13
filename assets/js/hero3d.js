@@ -245,9 +245,10 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 1 : maxDpr));
       renderer.setSize(W, H, false);
       cam.aspect = W / H; cam.updateProjectionMatrix();
-      baseX = narrow ? 0 : Math.min(1.65, cam.aspect * .82);
-      baseY = narrow ? .65 : .14;
-      baseScale = narrow ? Math.min(1, W / 720) * .46 : .78;
+      const phone = W < 600;
+      baseX = narrow ? (phone ? .42 : 0) : Math.min(1.65, cam.aspect * .82);
+      baseY = phone ? .98 : (narrow ? .72 : .14);
+      baseScale = phone ? Math.max(.28, Math.min(.36, W / 1120)) : (narrow ? Math.min(1, W / 720) * .46 : .78);
       group.position.set(baseX, baseY, 0);
       group.scale.setScalar(baseScale);
       dust.material.size = narrow ? .05 : .04;
