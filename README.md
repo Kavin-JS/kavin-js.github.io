@@ -47,7 +47,6 @@ assets/js/v2.js          Project list, Ask retriever, theme, loader, 30-second d
 assets/js/hero3d.js      Three.js hero (chrome knot, rings, dust)
 assets/js/fluid.js       WebGL fluid text on the contact block
 assets/js/skills.js      Skills bubble field
-assets/js/blueprint.js   Blueprint mode (B key or nav button)
 assets/js/sheet.js       Sheet labels and the auto theme contrast
 assets/js/arch-data.js   Architecture diagrams for the case studies
 assets/js/arch2d.js      Draws those diagrams
@@ -74,7 +73,7 @@ Keep the tallies in step when you add or remove a project. The About counters, t
 Every asset link ends with `?v=NN`. Browsers keep the old file until the number changes. After an edit, raise the number in all HTML files:
 
 ```sh
-sed -i 's/?v=42/?v=43/g' index.html 404.html work/*.html shonowear/*.html
+sed -i 's/?v=89/?v=90/g' index.html 404.html work/*.html shonowear/*.html
 ```
 
 ## How the main parts work
@@ -85,7 +84,7 @@ sed -i 's/?v=42/?v=43/g' index.html 404.html work/*.html shonowear/*.html
 - **Contact:** the Copy email button copies the address and shows "Copied ✓" for a moment; the big outlined name fills with black on hover.
 - **Back to top:** a round ↑ button appears after scrolling and takes you to the top.
 - **Theme:** the nav button switches light and dark. The choice is saved in `localStorage` under `th`.
-- **Blueprint mode:** press `B` or use the nav button. The page shows measured outlines and sheet notes.
+- **3D intro film:** auto-plays once per session with lush Dmaj9 ambient synthesis (opt-in sound toggle) and instant skip; replay anytime via `/?intro`.
 - **30-second version:** press `T`, or use any "30-second version" button. The content is a dialog in `index.html`.
 - **Touch:** on a phone each tap shows a short lime ring. Links and buttons get a larger ring, and they darken while pressed. A mouse keeps the small cursor dot.
 - **Motion:** the site honours `prefers-reduced-motion`. The hero and fluid effects stay off when the reader asks for less motion.

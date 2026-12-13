@@ -1,32 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Real-Time Recommender · Case study · Kavin JS</title>
 <meta name="description" content="Real-Time Recommendation System: a deep learning recommender with heuristic ranking and an inference pipeline, in Python.">
-<meta name="theme-color" content="#d4ff3a">
+<meta name="theme-color" content="#08080b">
 <link rel="canonical" href="https://kavinjs.me/work/recommender.html"><meta property="og:title" content="Real-Time Recommender · Kavin JS"><meta property="og:description" content="Real-Time Recommendation System: a deep learning recommender with heuristic ranking and an inference pipeline, in Python."><meta property="og:type" content="article"><meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<script>try{if(localStorage.th=="dark")document.documentElement.dataset.th="dark"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/v2.css?v=50"><link rel="stylesheet" href="/assets/css/case.css?v=50"><link rel="stylesheet" href="/assets/css/sheet.css?v=50">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var d=document.documentElement;if(localStorage.th=="dark")d.dataset.th="dark";var M={cyan:["#38f9ff","#00b8c4","56,249,255"],amber:["#ffb020","#cc8200","255,176,32"],coral:["#ff4d6d","#d42649","255,77,109"]};var a=M[localStorage.getItem("kjs-acc")];if(a){d.style.setProperty("--lime",a[0]);d.style.setProperty("--lime-dim",a[1]);d.style.setProperty("--lime-rgb",a[2])}}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/v2.css?v=89"><link rel="stylesheet" href="/assets/css/case.css?v=89"><link rel="stylesheet" href="/assets/css/sheet.css?v=89">
 </head><body>
-<div id="bar"></div><div id="cu" aria-hidden="true"></div>
-<nav aria-label="Primary"><a class="m" href="/">Kavin JS ©2026</a><ul class="m"><li><a href="/#work">Work</a></li><li><a href="/#ask">Ask</a></li><li><a href="/#contact">Contact</a></li></ul><span class="r m"><a href="/">← Home</a><button id="th" type="button" aria-label="Toggle light and dark theme">◐</button></span></nav>
-<main>
-<header class="ch"><p class="m"><span>Case study 05 / 08</span><span>Final-year project</span></p>
-<div class="cfx" data-t="Recommender"><canvas aria-hidden="true"></canvas><h1 class="sr">Real-Time Recommender</h1></div>
-<dl class="meta"><div><dt>Role</dt><dd>Design and implementation</dd></div><div><dt>Stack</dt><dd>Python · Deep learning · Recommendation systems</dd></div><div><dt>Status</dt><dd>Course project</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl></header>
-<section class="cs"><span class="m">(01) Overview</span><div class="rv"><p class="stmt">My machine learning course project: a deep learning-based real-time recommender. A learned model scores candidates, heuristic ranking refines the final list, and an inference pipeline serves it per request.</p>
-<div class="dec"><div><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div></div></section>
-<section class="lab" id="lab"><span class="tag">Interactive · trains in your browser</span><h2>Training lab</h2>
+<a class="skip" href="#main">Skip to content</a><div id="bar"></div><div id="cu" aria-hidden="true"></div>
+<nav id="topnav" aria-label="Primary"><div class="nav-in"><a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span><span class="brand-t">Kavin JS</span></a><ul><li><a href="/#work" class="cur">Work</a></li><li><a href="/#track">Track</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#contact">Contact</a></li></ul><span class="r"><span class="nav-acc" role="group" aria-label="Studio accent color"><button type="button" data-acc="lime" class="on" aria-pressed="true" aria-label="Electric Lime accent" title="Electric Lime"></button><button type="button" data-acc="cyan" aria-pressed="false" aria-label="Cyber Cyan accent" title="Cyber Cyan"></button><button type="button" data-acc="amber" aria-pressed="false" aria-label="Signal Amber accent" title="Signal Amber"></button><button type="button" data-acc="coral" aria-pressed="false" aria-label="Plasma Coral accent" title="Plasma Coral"></button></span><a class="nav-pill" href="/">← Portfolio</a><button id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark theme">◐</button></span></div></nav>
+<main id="main">
+<header class="ch" data-tone="dark">
+  <canvas class="ch-fx" aria-hidden="true"></canvas>
+  <div class="ch-in">
+    <div class="ch-top m">
+      <div class="ch-crumb"><a class="ch-back" href="/#work">← All projects</a><span class="ch-num">Case study 05 / 08</span></div>
+      <span class="ch-status"><i aria-hidden="true"></i>Course project</span>
+    </div>
+    <div class="cfx" data-t="Recommender"><canvas aria-hidden="true"></canvas><h1 class="ch-title">Real-Time Recommender</h1><span class="cfx-hint m" aria-hidden="true">Swipe or click · GPU Fluid</span></div>
+    <p class="ch-sub">Deep learning recommendation engine combining learned user-item embeddings with explainable diversity and popularity re-ranking heuristics.</p>
+    <div class="ch-acts">
+      <a class="btn lime" data-mag href="#lab">Launch Interactive Lab ↓</a>
+      <a class="btn glass" data-mag href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      <a class="btn glass" data-mag href="#arch">System Architecture ↓</a>
+    </div>
+    <dl class="meta"><div><dt>Role</dt><dd>Design and implementation</dd></div><div><dt>Stack</dt><dd>Python · Deep learning · Recommendation systems</dd></div><div><dt>Status</dt><dd>Course project</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+  </div>
+</header>
+<section class="cs" data-tone="light">
+  <div class="cs-in">
+    <div class="cs-bar"><span class="sec-num"><b>01</b>Overview</span><div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div></div>
+    <div class="rv">
+      <div class="cs-lead" data-spot><p class="stmt">My machine learning course project: a deep learning-based real-time recommender. A learned model scores candidates, heuristic ranking refines the final list, and an inference pipeline serves it per request.</p></div>
+      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div data-spot data-tilt="4"><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div data-spot data-tilt="4"><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div data-spot data-tilt="4"><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div>
+      <div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot data-tilt="4"><h3>Popularity bias echo chamber</h3><p>Pure learned scores repeatedly recommended the same top-5 popular items; adding a popularity penalty and genre diversity re-ranker fixed list monotony.</p></div><div data-spot data-tilt="4"><h3>Cold-start user collapse</h3><p>New users with zero interactions fell back to noisy random dot products until global + item bias terms were separated out.</p></div><div data-spot data-tilt="4"><h3>Overfitting small interaction matrices</h3><p>Too many latent factors memorized training noise and hurt test RMSE; adding L2 regularization and tracking train/test curves caught the inflection point.</p></div><div data-spot data-tilt="4"><h3>Training/serving skew</h3><p>Early notebooks coupled preprocessing with model scoring; splitting out a clean inference pipeline made latency predictable per request.</p></div></div>
+      <div class="dec dec-next" data-cpane="next" hidden><div data-spot data-tilt="4"><h3>Real-time session feedback</h3><p>Update user preference vectors incrementally on clicks/skips without waiting for a full offline retraining job.</p></div><div data-spot data-tilt="4"><h3>Approximate nearest neighbor serving</h3><p>Index item embeddings with FAISS or HNSW to scale candidate retrieval from hundreds to millions of items.</p></div><div data-spot data-tilt="4"><h3>Offline NDCG@10 & coverage suite</h3><p>Track catalog coverage and intra-list diversity alongside RMSE to measure real ranking quality.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="lab" id="lab" data-tone="dark"><div class="lab-in"><div class="lab-top"><span class="sec-num"><b>02</b>Interactive lab</span><span class="tag">Interactive · trains in your browser</span></div><h2>Training lab</h2>
 <p class="sub">A small matrix-factorization model, standing in for the deep model, learns the tastes of 24 synthetic users over 32 items in four genres. Watch the error fall as it trains, see items of the same genre cluster in the learned space, then get recommendations and re-rank them with heuristics.</p>
-<div class="pn"><div class="bx"><h3>Train</h3><div class="ctl" style="grid-template-columns:1fr 1fr;margin:0 0 14px"><div><label for="kk">Latent factors · <span id="kv">4</span></label><input id="kk" type="range" min="2" max="8" value="4"></div><div style="display:flex;gap:8px;align-items:end"><button class="btn" id="go" type="button" style="background:var(--lime);color:#0b0b0b;min-height:40px;padding:0 18px">Train</button><button class="btn ghost" id="rs" type="button" style="color:#e9e9e4;min-height:40px;padding:0 18px">Reset</button></div></div>
+<div class="pn"><div class="bx"><h3>Train</h3><div class="ctl" style="grid-template-columns:1fr 1fr;margin:0 0 14px"><div><label for="kk">Latent factors · <span id="kv">4</span></label><input id="kk" type="range" min="2" max="8" value="4"></div><div style="display:flex;gap:8px;align-items:end"><button class="btn lime" id="go" type="button" >Train</button><button class="btn ghost" id="rs" type="button" >Reset</button></div></div>
 <div class="chart" id="loss"></div><div class="kpi"><div><strong id="ep">0</strong><span>Epochs</span></div><div><strong id="tr">–</strong><span>Train RMSE</span></div><div><strong id="te">–</strong><span>Test RMSE</span></div></div></div>
-<div class="bx"><h3>Recommend</h3><div class="ctl" style="grid-template-columns:1fr;margin:0 0 10px"><div><select class="sl" id="us"></select></div><div style="display:flex;gap:22px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font:500 .86rem var(--sans);color:var(--ink)"><input type="checkbox" id="dv" style="accent-color:#d4ff3a">Diversity re-rank (heuristic)</label><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font:500 .86rem var(--sans);color:var(--ink)"><input type="checkbox" id="pp" style="accent-color:#d4ff3a">Penalize popularity</label></div></div>
-<p class="m" id="fv" style="color:var(--lime);margin:0 0 4px"></p><div id="rc"></div><h3 style="margin:22px 0 10px">Learned item space · colour = genre</h3><div class="chart" id="map2"></div></div></div></section>
-<section class="cs"><span class="m">(03) Architecture</span><div class="rv"><h2 class="big">How it fits together</h2><div class="vz2 a2" data-p="4"></div></div></section>
+<div class="bx"><h3>Recommend</h3><div class="ctl" style="grid-template-columns:1fr;margin:0 0 10px"><div><select class="sl" id="us"></select></div><div style="display:flex;gap:22px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font:500 .86rem var(--sans);color:var(--ink)"><input type="checkbox" id="dv" style="accent-color:var(--lime)">Diversity re-rank (heuristic)</label><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font:500 .86rem var(--sans);color:var(--ink)"><input type="checkbox" id="pp" style="accent-color:var(--lime)">Penalize popularity</label></div></div>
+<p class="m" id="fv" style="color:var(--lime);margin:0 0 4px"></p><div id="rc"></div><h3 style="margin:22px 0 10px">Learned item space · colour = genre</h3><div class="chart" id="map2"></div></div></div></div></section>
+<section class="cs" id="arch" data-tone="light">
+  <div class="cs-in">
+    <div class="cs-bar"><span class="sec-num"><b>03</b>Architecture</span><span class="m sec-hint">Component Flow &amp; System Design</span></div>
+    <div class="rv">
+      <h2 class="big">How it fits together</h2>
+      <div class="vz2 a2" data-p="4"></div>
+    </div>
+  </div>
+</section>
 </main>
-<a class="nx" href="/work/transportsense.html"><span class="m">Next case study →</span><b>TransportSense</b></a>
-<script src="/assets/js/fluid.js?v=50" defer></script><script src="/assets/js/arch-data.js?v=50" defer></script><script src="/assets/js/case.js?v=50" defer></script><script src="/assets/js/arch2d.js?v=50" defer></script><script src="/assets/js/lab-rec.js?v=50" defer></script>
-<script src="/assets/js/sheet.js?v=50" defer></script>
-<script src="/assets/js/fx3d.js?v=50" defer></script>
-<script src="assets/js/tap.js?v=50" defer></script>
+<a class="nx" href="/work/transportsense.html" data-tone="lime"><div class="nx-in"><div><span class="m">Next case study →</span><b>TransportSense</b></div><span class="nx-arr" data-mag aria-hidden="true">→</span></div></a>
+<footer class="cft"><div class="cft-in m"><span>© 2026 Kavin JS · Engineering Case Studies</span><span class="cft-links"><a href="/#work">All 8 projects</a><a href="/#track">Dual Track</a><a href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">Send mail ↗</a></span></div></footer>
+<script src="/assets/js/arch-data.js?v=89" defer></script><script src="/assets/js/fluid.js?v=89" defer></script><script src="/assets/js/case.js?v=89" defer></script><script src="/assets/js/arch3d.js?v=89" defer></script><script src="/assets/js/arch2d.js?v=89" defer></script><script src="/assets/js/lab-rec.js?v=89" defer></script>
+<script src="/assets/js/sheet.js?v=89" defer></script>
+<script src="/assets/js/fx3d.js?v=89" defer></script>
+<script src="/assets/js/ultra.js?v=89" defer></script>
+<script src="/assets/js/master.js?v=89" defer></script>
+<script src="/assets/js/tap.js?v=89" defer></script>
 </body></html>

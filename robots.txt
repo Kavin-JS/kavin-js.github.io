@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /shonowear/
 
 Sitemap: https://kavinjs.me/sitemap.xml
