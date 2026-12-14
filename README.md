@@ -1,148 +1,123 @@
-# Kavin JS — Portfolio
+# Kavin JS — Developer & AI Portfolio
 
-Personal portfolio of Kavin JS, a full-stack and AI developer (B.Tech CSE, Amrita Vishwa Vidyapeetham, class of 2028).
+Static personal portfolio of **Kavin J S**, B.Tech Computer Science and Engineering undergraduate at **Amrita Vishwa Vidyapeetham, Chennai** (Class of 2028 · 8.02 CGPA), focused on **Full-Stack Engineering (FastAPI, React, PostgreSQL)**, **Generative AI & Hybrid RAG**, and **Systems / Linux**.
 
-Live site: https://kavinjs.me
+**Live site:** [https://kavinjs.me](https://kavinjs.me)  
+**Full change log:** See [`neon.md`](./neon.md) for the complete history of architecture decisions, visual upgrades, cleanups, and mobile/performance optimizations.
 
-The site is plain HTML, CSS and JavaScript. There is no build step and no package manager. Upload the folder and it runs.
+---
 
-## Run it locally
+## Highlights & Architecture
 
-The pages load fonts, modules and data files, so they need a web server. Do not open the files with `file://`.
+Zero build step, zero npm dependencies, and zero external tracking—plain semantic HTML, modular CSS, and Vanilla JS hosted directly on GitHub Pages.
 
-First, unzip the file. Then run one command from this folder:
+| Section / Module | What It Does |
+| :--- | :--- |
+| **IMAX Cinema Intro (`assets/js/intro.js`)** | 5-act Christopher Nolan-inspired personal title sequence (*Interstellar* Gargantua accretion horizon, *Inception* folding tesseract grids, *Tenet* forward/inverted dual timecodes + mid-film entropy reversal, 70mm IMAX bar expansion, and opt-in watch-tick + BRAAAM/organ Web Audio score). Plays once per session; replay anytime via `/?intro` or skip via `/?nointro`. |
+| **3D Studio Hero (`assets/js/hero3d.js`)** | 4 switchable 3D forms (`01 Knot`, `02 Lattice`, `03 Gyro`, `04 Galaxy`), 3 material finishes (`Chrome`, `Wire HUD`, `Obsidian`), `Burst ✳`, and `Lock ⏸` (`L` key). Uses full **Three.js r169** with live accent-synced PMREM chrome reflections on desktops, and an instant zero-dependency **Canvas2D 3D engine** on phones / 4 GB RAM devices (skipping the 687 KB Three.js download). |
+| **Navbar & Live Theme (`assets/js/ultra.js`)** | Sliding morphing active pill, animated micro-tooltips, 4 live **Studio Accent** color dots (Electric Lime, Cyber Cyan, Signal Amber, Plasma Coral), `30s Brief` modal (`T`), and circular View Transition Light/Dark toggle (`◐`). |
+| **`01` Dual Track (`#track`)** | Interactive **ON TRACK** (AI/RAG, FastAPI, IEEE semantic caching research) vs. **OFF TRACK** (AMCFOSS PR Lead, CachyOS Linux, creative web craft) split showcase with topographic contours and staggered parallax moments. |
+| **`02` About (`#about`)** | Scroll-scrubbed statement illumination, self-drawing calligraphic `Kavin JS` signature (click to replay), framed portrait with subtle inner-crop parallax, and animated stats. |
+| **`03` Selected Projects (`#work`)** | Unified **Build Archive 3D Cover-Flow** across all 8 engineered systems with domain filters (`All`, `AI & RAG`, `Systems & IoT`, `Algorithms & FP`), collector edition tags, active spec bar, and on-demand **3D Architecture Orbit Explorer** (`assets/js/arch3d.js`). |
+| **`04` Leadership & Edu (`#lead`)** | AMCFOSS Public Relations Lead (200+ active student members) and Amrita Vishwa Vidyapeetham CSE academic milestones. |
+| **`05` Skills (`#skills`)** | Interactive 2D rigid-body **Skills Ball Pit** (`assets/js/skills.js`) with `Zero-G` / `Gravity`, `Vortex`, `Scatter ✳`, elastic wall-bounce squash, and proficiency matrix. |
+| **`06` Contact (`#contact`)** | Interactive WebGL/Canvas2D **Pond Ripple** simulation on `Let's talk.` (`assets/js/fluid.js`), 1-click Copy Email, `.vcf` vCard download, quick mail composer, and 2-column Studio Footer. |
+| **8 Live Case-Study Labs (`/work/*.html`)** | Dedicated pages with interactive in-browser simulations for **RagForge** (BM25 + Dense RRF & reranking), **AIKA** (tenant isolation + WebCrypto PBKDF2), **StyleMind AI** (HSL outfit scorer), **Voice Wake-Word** (ROC threshold), **Recommender** (live SGD matrix factorization), **TransportSense** (Haskell `Either` pipeline), **BLE Presence** (RSSI trilateration), and **DSA Practice** (sorting & LCS DP visualizer). |
 
-```sh
+---
+
+## Run Locally
+
+Because pages load ES modules, self-hosted WOFF2 fonts, and relative assets, serve the folder over HTTP instead of opening `index.html` via `file://`:
+
+```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 in a browser.
+Then open:
+* **Main site:** `http://localhost:8000`
+* **Replay Nolan IMAX intro:** `http://localhost:8000/?intro`
+* **Skip intro directly:** `http://localhost:8000/?nointro`
+* **Personalized recruiter link:** `http://localhost:8000/?for=CompanyName`
 
-To stop it, press `Ctrl+C` in the terminal.
+On Windows, use `py -m http.server 8000` if `python3` is unavailable.
 
-On Windows, if `python3` does not work, try `py -m http.server 8000`.
+---
 
-On a Mac, if `python3` does not work, try `python -m http.server 8000`.
+## Repository Structure
 
-## Pages
-
-| File | What it is |
-| --- | --- |
-| `index.html` | Home page: hero, Ask, About, work index, leadership, skills, contact. |
-| `work/*.html` | Eight case studies. Each one has a working lab. |
-| `404.html` | Not-found page with a short search joke. |
-| `shonowear/index.html` | A standalone shop demo. It is not linked from the main site. |
-| `sitemap.xml`, `robots.txt` | Search engine files. Update `lastmod` when a page changes. |
-
-## What is inside
-
-```
-index.html               Home page markup
-404.html                 Error page
-CNAME                    Custom domain for GitHub Pages
-assets/css/v2.css        Layout, sections, themes, phone fixes
-assets/css/sheet.css     Drawing-sheet look: grid paper, frames, title blocks
-assets/css/case.css      Case study and lab styles
-assets/js/v2.js          Project list, Ask retriever, theme, loader, 30-second dialog
-assets/js/hero3d.js      Three.js hero (chrome knot, rings, dust)
-assets/js/fluid.js       WebGL fluid text on the contact block
-assets/js/skills.js      Skills bubble field
-assets/js/sheet.js       Sheet labels and the auto theme contrast
-assets/js/arch-data.js   Architecture diagrams for the case studies
-assets/js/arch2d.js      Draws those diagrams
-assets/js/case.js        Case study page behaviour
-assets/js/tap.js         Tap ring on phones (the desktop cursor is #cu)
-assets/js/lab-*.js       One lab per case study
-assets/vendor/           Vendored three.js module
-assets/fonts/            Inter and JetBrains Mono, self-hosted
-assets/img/              Portrait, icons, social preview
-```
-
-## Edit the content
-
-- **Hero, About, Leadership, Skills, Contact:** edit `index.html`.
-- **Project rows:** edit the list `D` at the top of `assets/js/v2.js`. Each row has the name, stack, status, summary, bullets, tags, GitHub link and link text.
-- **Answers in the Ask section:** edit the list `K` in `assets/js/v2.js`. Each entry has an anchor, a title, the answer text and keywords.
-- **Architecture diagrams:** edit `assets/js/arch-data.js`.
-- **Case studies:** edit `work/*.html`.
-
-Keep the tallies in step when you add or remove a project. The About counters, the 30-second dialog and the Ask answers all quote 8 projects.
-
-## Change styles or scripts, then bump the cache key
-
-Every asset link ends with `?v=NN`. Browsers keep the old file until the number changes. After an edit, raise the number in all HTML files:
-
-```sh
-sed -i 's/?v=90/?v=91/g' index.html 404.html work/*.html shonowear/*.html
-```
-
-## How the main parts work
-
-- **Ask:** a small hybrid retriever runs in the browser. It scores chunks with BM25 (sparse) and character n-grams (dense) and fuses the ranks with RRF. The five best chunks appear as a ranked list with a match score, and the lime bar marks the chunks used in the answer. No server and no API key.
-- **Nav:** the link of the section in view gets a lime underline.
-- **Hero badge:** a slowly rotating circular text badge sits in the top-right of the hero (desktop and tablet only).
-- **Contact:** the Copy email button copies the address and shows "Copied ✓" for a moment; the big outlined name fills with black on hover.
-- **Back to top:** a round ↑ button appears after scrolling and takes you to the top.
-- **Theme:** the nav button switches light and dark. The choice is saved in `localStorage` under `th`.
-- **3D intro film:** auto-plays once per session with lush Dmaj9 ambient synthesis (opt-in sound toggle) and instant skip; replay anytime via `/?intro`.
-- **30-second version:** press `T`, or use any "30-second version" button. The content is a dialog in `index.html`.
-- **Touch:** on a phone each tap shows a short lime ring. Links and buttons get a larger ring, and they darken while pressed. A mouse keeps the small cursor dot.
-- **Motion:** the site honours `prefers-reduced-motion`. The hero and fluid effects stay off when the reader asks for less motion.
-
-## Accessibility and performance
-
-- Skip link, labels on every control, and a polite live region for Ask answers.
-- Fonts are self-hosted and preloaded. No third-party scripts.
-- Images are fixed size, and the portrait is a compressed 640 px JPEG.
-- Scripts use `defer`, so the text renders first.
-
-## Host it on GitHub (GitHub Pages)
-
-GitHub Pages shows static sites for free. This site is plain HTML, CSS and JavaScript, so no build step is needed.
-
-### Easiest way: upload files in the browser
-
-1. Go to https://github.com and sign in.
-2. Open your site repository. For this name, use `Kavin-JS/kavin-js.github.io`.
-   - If you do not have it, click **New** and name the repository `kavin-js.github.io`. A repo with this name gives you a free site at `kavin-js.github.io`.
-3. Click **Add file → Upload files**.
-4. Drag all files from this folder into the page. Do not upload the outer zip file. Do not upload a folder inside a folder.
-   - `index.html` must be at the top level of the repo.
-5. Click **Commit changes**.
-6. Click **Settings → Pages**.
-   - Under **Build and deployment**, choose **Deploy from a branch**.
-   - Under **Branch**, choose `main` and `/ (root)`.
-   - Click **Save**.
-7. Wait 1 to 2 minutes. Open https://kavin-js.github.io or https://kavinjs.me.
-
-Keep the `CNAME` file if you use `kavinjs.me`. It must contain only `kavinjs.me`.
-
-### Git way: push with commands
-
-Run these commands from this folder, after you unzip it:
-
-```sh
-git init
-git add .
-git commit -m "Add portfolio site"
-git branch -M main
-git remote add origin https://github.com/Kavin-JS/kavin-js.github.io.git
-git push -u origin main
+```text
+kavin-portfolio/
+├── index.html                  # Home page (6 unified sections + 30s Brief dialog)
+├── 404.html                    # Custom 404 page
+├── CNAME                       # Custom domain (kavinjs.me)
+├── sw.js                       # Service Worker (Network-First HTML, SWR versioned assets)
+├── robots.txt / sitemap.xml    # Search indexing metadata
+├── site.webmanifest            # PWA icons & theme config
+├── README.md                   # Project documentation (this file)
+├── neon.md                     # Complete change tracker & engineering log
+├── shonowear/index.html        # Standalone redirect page to shop.kavinjs.me
+├── work/                       # 8 interactive case-study & browser-lab pages
+│   ├── ragforge.html
+│   ├── aika.html
+│   ├── stylemind.html
+│   ├── voice.html
+│   ├── recommender.html
+│   ├── transportsense.html
+│   ├── ble.html
+│   └── dsa.html
+└── assets/
+    ├── css/
+    │   ├── v2.css              # Core design system, themes, responsive & mobile rules
+    │   ├── sheet.css           # Drafting-paper grid & section stamps
+    │   └── case.css            # Case study & interactive lab styles
+    ├── fonts/                  # Self-hosted Inter (variable) & JetBrains Mono WOFF2
+    ├── img/                    # Portrait (WebP/JPG), OG preview, icons, tiled film grain
+    ├── vendor/
+    │   └── three.module.min.js # Three.js r169 (lazy-loaded on capable desktops only)
+    └── js/
+        ├── intro.js            # 5-act Nolan-inspired IMAX cinema title sequence
+        ├── hero3d.js           # Dual engine: Three.js WebGL (desktop) + Canvas2D 3D (mobile/4GB)
+        ├── fluid.js            # Pond Ripple wave engine (#contact) + WebGL2 fluid (/work/*)
+        ├── showcase.js         # Dual Track switcher + Unified 3D Cover-Flow archive
+        ├── arch-data.js        # Shared architecture node/edge definitions
+        ├── arch2d.js           # 2D architecture schematic renderer
+        ├── arch3d.js           # On-demand 3D Architecture Orbit modal
+        ├── skills.js           # 2D rigid-body physics Ball Pit with elastic wall bounce
+        ├── v2.js               # Core reveals, marquee, clock, 30s Brief, vCard, portrait parallax
+        ├── fx3d.js             # Crisp 3D card tilt, pixel spotlight & stable magnetic buttons
+        ├── ultra.js            # Accent swatches, sliding nav pill, tooltips, liquid buttons, SFX
+        ├── master.js           # ?for= personalization, signature draw, shutter transitions, FPS guard
+        ├── sheet.js            # Adaptive light/dark navbar contrast & drafting stamps
+        ├── tap.js              # Mobile touch ripple feedback
+        ├── case.js             # Case-study constellation background & 2D/3D schematic switcher
+        └── lab-*.js            # 8 standalone in-browser engineering lab simulators
 ```
 
-Change the last GitHub name if your repository name is not `kavin-js.github.io`.
+---
 
-Then do steps 6 and 7 above.
+## Deploying to GitHub Pages
 
-### After each update
+1. Copy the contents of `kavin-portfolio/` into the root of `Kavin-JS/kavin-js.github.io` (preserving `CNAME` set to `kavinjs.me`).
+2. Bump the `?v=95` query strings and `CACHE = "kjs-v95"` in `sw.js` whenever updating cached assets.
+3. Commit and push to `main`:
 
-1. Edit the files here.
-2. Run `python3 -m http.server 8000` and test at http://localhost:8000.
-3. Upload the changed files again, or run `git add .`, `git commit -m "Update site"` and `git push`.
-4. Wait 1 to 2 minutes, then refresh the live site.
+```bash
+git add -A
+git commit -m "Deploy polished portfolio (Nolan IMAX intro, mobile fixes, clean CSS/JS)"
+git push origin main
+```
 
-Update `sitemap.xml` dates after a content change.
+---
 
-## Licence
+## Performance & Accessibility Notes
 
-MIT. See `LICENSE`.
+* **Smooth on 4 GB RAM phones & 8 GB laptops:** Mobile viewports (`< 768px`) and `<= 4 GB` RAM devices bypass the 687 KB Three.js bundle via the Canvas2D 3D engine, disable heavy WebGL float-FBO passes, cap DPR at `1.0×`, and enforce an adaptive FPS guardian (`html.perf-lite`).
+* **Zero `backdrop-filter` blur stalls:** Replaced full-screen backdrop blurs across `v2.css`, `sheet.css`, and `case.css` with clean high-contrast surfaces.
+* **Reduced Motion:** Respects `prefers-reduced-motion: reduce` across the intro, Hero, parallax, marquee, Ball Pit, Pond Ripple, and liquid buttons.
+
+---
+
+## License
+
+MIT — see [`LICENSE`](./LICENSE).

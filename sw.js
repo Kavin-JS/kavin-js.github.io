@@ -1,15 +1,16 @@
-/* Kavin JS Portfolio Service Worker (v90)
+/* Kavin JS Portfolio Service Worker (v95)
    Network-First for HTML pages (updates appear immediately on reload) +
    Stale-While-Revalidate for versioned CSS/JS/fonts/images (instant repeat loads & offline support). */
-const CACHE = "kjs-v90";
+const CACHE = "kjs-v95";
 const CORE = [
   "/",
   "/index.html",
-  "/assets/css/v2.css?v=90",
-  "/assets/css/sheet.css?v=90",
+  "/assets/css/v2.css?v=95",
+  "/assets/css/sheet.css?v=95",
   "/assets/fonts/inter-latin-wght-normal.woff2",
   "/assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "/assets/favicon.svg",
+  "/assets/img/grain.png",
   "/site.webmanifest"
 ];
 

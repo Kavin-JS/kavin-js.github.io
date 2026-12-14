@@ -111,7 +111,8 @@ window.Fluid=Fluid;
 
   function paintBed() {
     accHex = getAcc();
-    dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+    const lowMem = navigator.deviceMemory && navigator.deviceMemory <= 4;
+    dpr = Math.min(devicePixelRatio || 1, (mobile || lowMem) ? 1.0 : 1.35);
     cW = Math.max(280, host.clientWidth || 800);
     cH = Math.max(120, host.clientHeight || 350);
     cv.width = Math.round(cW * dpr);

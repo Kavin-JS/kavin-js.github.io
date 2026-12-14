@@ -1,7 +1,7 @@
-/* Kavin JS · Studio Showcase Suite (v82):
+/* Kavin JS · Studio Showcase Suite (v94):
    1. Section 01: Dual Track — Interactive "On Track / Off Track" Split Showcase (#track)
    2. Section 03: Unified Selected Projects — 3D Cover-Flow Archive with Edition / Livery Tags + 3D Orbit (#work-cf)
-   3. On-Demand Role Fit JD Matcher Dialog (⌘K, Recruiter Lens, Terminal 'fit') */
+   */
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).split('"').join("&quot;");
@@ -338,88 +338,5 @@
     renderDeck("all");
   })();
 
-  /* =======================================================================
-     3. ON-DEMAND ROLE FIT JD MATCHER DIALOG
-     ======================================================================= */
-  (() => {
-    const PRESETS = {
-      ai: "Python RAG LLM hybrid retrieval BM25 vector embeddings pgvector reranking evaluation OpenAI API computer vision recommender",
-      backend: "Python FastAPI PostgreSQL REST APIs SQL Docker Redis authentication multi-tenant backend system design Linux Git",
-      fullstack: "React JavaScript HTML CSS FastAPI Python PostgreSQL REST APIs Next.js Docker Git Linux full-stack",
-      systems: "C C++ Python Java data structures algorithms operating systems DBMS computer networks Linux Git ESP32 embedded Haskell"
-    };
-    const SKILLS = [
-      ["Python", ["python","py","fastapi","vosk"]],
-      ["FastAPI", ["fastapi","api","apis","rest","backend"]],
-      ["React / Next.js", ["react","next","nextjs","frontend","javascript","js","html","css"]],
-      ["Hybrid RAG & LLMs", ["rag","llm","llms","retrieval","bm25","embedding","embeddings","rerank","openai","ai"]],
-      ["PostgreSQL / pgvector", ["postgres","postgresql","pgvector","sql","mysql","database","dbms","vector"]],
-      ["Docker & Redis", ["docker","container","redis","cache","caching","cloud"]],
-      ["C / C++ / Java", ["c++","cpp","java","pointer","pointers","memory","oop"]],
-      ["DSA & Core CS", ["dsa","algorithm","algorithms","os","operating","network","networks","system design"]],
-      ["Linux & Git", ["linux","git","github","bash","cli","open source"]],
-      ["CV & Recommenders", ["vision","cv","recommender","recommendation","ml","deep learning","neural"]],
-      ["Embedded / Haskell", ["esp32","ble","iot","embedded","haskell","functional"]]
-    ];
-    const PROJS = [
-      { n: "RagForge", u: "/work/ragforge.html", k: ["rag","llm","python","bm25","retrieval","rerank","vector","ai","search"] },
-      { n: "AIKA", u: "/work/aika.html", k: ["fastapi","postgres","postgresql","pgvector","docker","redis","next","backend","api","auth","tenant","rag","sql"] },
-      { n: "StyleMind AI", u: "/work/stylemind.html", k: ["react","fastapi","postgres","vision","cv","llm","full-stack","frontend","javascript","ai"] },
-      { n: "Voice Wake-Word", u: "/work/voice.html", k: ["python","audio","speech","offline","vosk","systems"] },
-      { n: "Real-Time Recommender", u: "/work/recommender.html", k: ["python","recommender","ml","deep learning","neural","ai"] },
-      { n: "TransportSense", u: "/work/transportsense.html", k: ["haskell","functional","type","pipeline","data"] },
-      { n: "BLE Classroom Presence", u: "/work/ble.html", k: ["esp32","ble","iot","embedded","network","c","c++"] },
-      { n: "DSA Practice", u: "/work/dsa.html", k: ["dsa","algorithm","c","c++","java","python","memory","os","dbms"] }
-    ];
-
-    let dlg = null;
-    function ensureDlg() {
-      if (dlg) return dlg;
-      dlg = document.createElement("dialog");
-      dlg.id = "fit-dlg"; dlg.className = "tl"; dlg.setAttribute("aria-label", "Role Fit Analyzer");
-      dlg.innerHTML =
-        `<div class="tlp" style="max-width:860px">` +
-          `<div class="tl-top"><span class="tl-live m"><i></i>Role Fit Matcher · Private In-Browser JD Scorer</span><button class="x" type="button" aria-label="Close" data-fx>×</button></div>` +
-          `<div class="fd-grid">` +
-            `<div class="fd-in"><div class="fd-p"><button type="button" class="act" data-fp="ai">AI / RAG</button><button type="button" data-fp="backend">Backend</button><button type="button" data-fp="fullstack">Full-Stack</button><button type="button" data-fp="systems">Systems</button></div><textarea id="fd-ta" rows="5" placeholder="Paste any internship job description or required stack…"></textarea></div>` +
-            `<div class="fd-out" id="fd-out"></div>` +
-          `</div>` +
-        `</div>`;
-      document.body.append(dlg);
-      dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-fx]")) dlg.close(); });
-      dlg.querySelectorAll("[data-fp]").forEach(b => b.addEventListener("click", () => {
-        dlg.querySelectorAll("[data-fp]").forEach(x => x.classList.toggle("act", x === b));
-        $("#fd-ta").value = PRESETS[b.dataset.fp];
-        score();
-      }));
-      $("#fd-ta").addEventListener("input", score);
-      return dlg;
-    }
-
-    function score() {
-      const val = ($("#fd-ta")?.value || "").trim();
-      const low = (" " + val.toLowerCase() + " ").replace(/[^a-z0-9+#./-]+/g, " ");
-      const hits = [], adj = [];
-      SKILLS.forEach(([lbl, ks]) => {
-        const ok = ks.some(k => low.includes(" " + k + " ") || (k.length >= 4 && low.includes(k)));
-        (ok ? hits : adj).push(lbl);
-      });
-      const pct = val.length < 4 ? 0 : Math.min(98, Math.max(46, Math.round(52 + hits.length * 7.5)));
-      const top3 = PROJS.map(p => ({ p, c: p.k.filter(k => low.includes(k)).length })).sort((a, b) => b.c - a.c).slice(0, 3);
-      $("#fd-out").innerHTML =
-        `<div class="fd-head"><div class="fd-ring" style="--p:${pct}"><b>${pct}%</b></div><div class="fd-chips m">${hits.slice(0, 7).map(s => `<span class="ok">✓ ${esc(s)}</span>`).join("")}${adj.slice(0, 2).map(s => `<span>${esc(s)}</span>`).join("")}</div></div>` +
-        `<div class="fd-links">${top3.map((x, i) => `<a href="${x.p.u}"><span>0${i + 1} · ${esc(x.p.n)}</span><b class="m">Open lab →</b></a>`).join("")}</div>`;
-    }
-
-    window.__openRoleFit = role => {
-      const d = ensureDlg();
-      const r = PRESETS[role] ? role : "ai";
-      $("#fd-ta").value = PRESETS[r];
-      d.querySelectorAll("[data-fp]").forEach(x => x.classList.toggle("act", x.dataset.fp === r));
-      score();
-      if (!d.open) d.showModal ? d.showModal() : d.setAttribute("open", "");
-      sfx("mode");
-    };
-  })();
 
 })();

@@ -60,20 +60,24 @@ if(fine){
   if(!hero||!cv||!cv.getContext||rm)return;
   const ctx=cv.getContext("2d");
   let W=1,H=1,dpr=1,vis=true,raf=0,mx=-999,my=-999;
-  const N=innerWidth<860?24:46;
+  const lowMem=(navigator.deviceMemory&&navigator.deviceMemory<=4)||innerWidth<860;
+  const N=lowMem?20:42;
+  let cRgb=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"212,255,58";
+  let cHex=getComputedStyle(document.documentElement).getPropertyValue("--lime").trim()||"#d4ff3a";
+  addEventListener("kjs:accent",e=>{if(e.detail&&e.detail.rgb)cRgb=e.detail.rgb;if(e.detail&&e.detail.hex)cHex=e.detail.hex});
   const pts=Array.from({length:N},(_,i)=>({
     x:Math.random(),y:Math.random(),
     vx:(Math.random()-.5)*.00038,vy:(Math.random()-.5)*.00038,
     lime:i%4===0,r:i%4===0?2.6:1.7
   }));
   function size(){
-    dpr=Math.min(devicePixelRatio||1,1.75);
+    dpr=Math.min(devicePixelRatio||1,lowMem?1:1.25);
     W=hero.clientWidth||1;H=hero.clientHeight||1;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   function draw(){
-    raf=0;if(!vis||document.hidden)return;
+    raf=0;if(!vis||document.hidden||window.__perfLite)return;
     ctx.clearRect(0,0,W,H);
     const maxD=W<760?115:155;
     for(const p of pts){
@@ -92,8 +96,7 @@ if(fine){
         const b=pts[j],d=Math.hypot(a.px-b.px,a.py-b.py);
         if(d<maxD){
           const k=1-d/maxD,hot=a.lime||b.lime;
-          const rgb=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"212,255,58";
-          ctx.strokeStyle=hot?`rgba(${rgb},${(k*.24).toFixed(3)})`:`rgba(242,242,238,${(k*.12).toFixed(3)})`;
+          ctx.strokeStyle=hot?`rgba(${cRgb},${(k*.24).toFixed(3)})`:`rgba(242,242,238,${(k*.12).toFixed(3)})`;
           ctx.lineWidth=hot?1.1:.8;
           ctx.beginPath();ctx.moveTo(a.px,a.py);ctx.lineTo(b.px,b.py);ctx.stroke();
         }
@@ -101,8 +104,7 @@ if(fine){
       if(mx>0){
         const md=Math.hypot(a.px-mx,a.py-my);
         if(md<175){
-          const rgb2=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"212,255,58";
-          ctx.strokeStyle=`rgba(${rgb2},${((1-md/175)*.55).toFixed(3)})`;
+          ctx.strokeStyle=`rgba(${cRgb},${((1-md/175)*.55).toFixed(3)})`;
           ctx.lineWidth=1.2;
           ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(a.px,a.py);ctx.stroke();
         }
@@ -110,8 +112,7 @@ if(fine){
     }
     for(const p of pts){
       ctx.beginPath();ctx.arc(p.px,p.py,p.r,0,Math.PI*2);
-      const hex=getComputedStyle(document.documentElement).getPropertyValue("--lime").trim()||"#d4ff3a";
-      ctx.fillStyle=p.lime?hex:"rgba(242,242,238,.55)";
+      ctx.fillStyle=p.lime?cHex:"rgba(242,242,238,.55)";
       ctx.fill();
     }
     raf=requestAnimationFrame(draw);

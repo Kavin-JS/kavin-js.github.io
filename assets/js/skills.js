@@ -28,16 +28,17 @@ const B=data.map(([t,g,p,li],i)=>{
   const y=r+PAD+Math.random()*Math.max(10,H-2*(r+PAD));
   e.style.transform=`translate(${x-r}px,${y-r}px)`;
   pit.append(e);
-  return{e,li,r,m:r*r,x,y,vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*140,on:1,t:i*25};
+  return{e,li,r,m:r*r,x,y,vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*140,sx:1,sy:1,on:1,t:i*25};
 });
 
-const render=()=>B.forEach(b=>{b.e.style.transform=`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0)`});
+const render=()=>B.forEach(b=>{const sq=Math.abs(b.sx-1)>.005||Math.abs(b.sy-1)>.005;b.e.style.transform=sq?`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0) scale(${b.sx.toFixed(3)},${b.sy.toFixed(3)})`:`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0)`});
 const clampAll=()=>{
   W=pit.clientWidth||W;H=pit.clientHeight||H;
   B.forEach(b=>{
     b.x=Math.min(Math.max(b.x,b.r+PAD),Math.max(b.r+PAD,W-b.r-PAD));
     b.y=Math.min(Math.max(b.y,b.r+PAD),Math.max(b.r+PAD,H-b.r-PAD));
   });
+  for(const b of B){if(Math.abs(b.sx-1)>.003||Math.abs(b.sy-1)>.003){b.sx+=(1-b.sx)*.22;b.sy+=(1-b.sy)*.22}else{b.sx=1;b.sy=1}}
   render();
 };
 
@@ -151,10 +152,10 @@ function tick(now){
       if(magnet&&magX>0){const dx=magX-b.x,dy=magY-b.y,d=Math.hypot(dx,dy);if(d>14&&d<420){const f=(1-d/420)*1150;b.vx+=(dx/d*f-dy/d*f*.48)*h;b.vy+=(dy/d*f+dx/d*f*.48)*h}}
       b.x+=b.vx*h;b.y+=b.vy*h;
       b.vx*=gravity?.996:.998;b.vy*=gravity?.996:.998;
-      if(b.y>H-b.r-PAD){b.y=H-b.r-PAD;b.vy=Math.abs(b.vy)<45?0:-b.vy*(gravity?.58:.45);b.vx*=.985}
-      if(b.y<b.r+PAD){b.y=b.r+PAD;b.vy=Math.abs(b.vy)<35?0:-b.vy*.45}
-      if(b.x<b.r+PAD){b.x=b.r+PAD;b.vx=Math.abs(b.vx)<35?0:-b.vx*.45}
-      if(b.x>W-b.r-PAD){b.x=W-b.r-PAD;b.vx=Math.abs(b.vx)<35?0:-b.vx*.45}
+      if(b.y>H-b.r-PAD){const imp=Math.abs(b.vy);b.y=H-b.r-PAD;if(imp>105){const k=Math.min(.16,imp/1800);b.sx=1+k;b.sy=1-k}b.vy=imp<45?0:-b.vy*(gravity?.58:.45);b.vx*=.985}
+      if(b.y<b.r+PAD){const imp=Math.abs(b.vy);b.y=b.r+PAD;if(imp>105){const k=Math.min(.14,imp/1800);b.sx=1+k;b.sy=1-k}b.vy=imp<35?0:-b.vy*.45}
+      if(b.x<b.r+PAD){const imp=Math.abs(b.vx);b.x=b.r+PAD;if(imp>105){const k=Math.min(.14,imp/1800);b.sx=1-k;b.sy=1+k}b.vx=imp<35?0:-b.vx*.45}
+      if(b.x>W-b.r-PAD){const imp=Math.abs(b.vx);b.x=W-b.r-PAD;if(imp>105){const k=Math.min(.14,imp/1800);b.sx=1-k;b.sy=1+k}b.vx=imp<35?0:-b.vx*.45}
     }
     for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){
       const a=B[i],c=B[j];

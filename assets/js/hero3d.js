@@ -11,14 +11,218 @@
   const hexToRgb = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); return [parseInt(h.slice(0, 2), 16) || 212, parseInt(h.slice(2, 4), 16) || 255, parseInt(h.slice(4, 6), 16) || 58]; };
   let LIME = parseInt(accentHex.replace("#", ""), 16) || 0xd4ff3a;
 
+
+  /* Mobile & 4GB-RAM Instant Canvas2D 3D Engine (0 KB Three.js download, ~2 MB RAM, 60 FPS) */
+  function startLite2D() {
+    const ctx = cv.getContext("2d");
+    if (!ctx) { cv.remove(); return; }
+    let W = 1, H = 1, curForm = 0, curMat = 0, locked = false, lockAt = 0;
+    let visible = true, running = !document.hidden, raf = 0, t0 = performance.now(), burstAt = -10;
+    const MAT_NAMES = ["Chrome", "Wire HUD", "Obsidian"];
+    let rgb = hexToRgb(accentHex);
+
+    /* Precompute 4 lightweight 3D point/wire geometries */
+    const KN = 72, KNOT = [];
+    for (let i = 0; i < KN; i++) {
+      const u = (i / KN) * Math.PI * 2, r = Math.cos(3 * u) + 2.2;
+      KNOT.push([r * Math.cos(2 * u) * .52, r * Math.sin(2 * u) * .52, -Math.sin(3 * u) * .85]);
+    }
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const ICO_V = [
+      [-1,PHI,0],[1,PHI,0],[-1,-PHI,0],[1,-PHI,0],[0,-1,PHI],[0,1,PHI],
+      [0,-1,-PHI],[0,1,-PHI],[PHI,0,-1],[PHI,0,1],[-PHI,0,-1],[-PHI,0,1]
+    ].map(v => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0]/l*1.4, v[1]/l*1.4, v[2]/l*1.4]; });
+    const ICO_E = [];
+    for (let i = 0; i < ICO_V.length; i++) for (let j = i + 1; j < ICO_V.length; j++) {
+      if (Math.hypot(ICO_V[i][0]-ICO_V[j][0], ICO_V[i][1]-ICO_V[j][1], ICO_V[i][2]-ICO_V[j][2]) < 1.55) ICO_E.push([i, j]);
+    }
+    const GAL = Array.from({ length: 160 }, (_, i) => {
+      const arm = i % 3, rad = Math.pow(Math.random(), .65) * 1.75;
+      const ang = rad * 2.8 + (arm * Math.PI * 2 / 3) + (Math.random() - .5) * .4;
+      return [Math.cos(ang) * rad, (Math.random() - .5) * .25, Math.sin(ang) * rad, i % 2 === 0];
+    });
+    const DUST = Array.from({ length: 60 }, (_, i) => [
+      (Math.random() - .5) * 4.2, (Math.random() - .5) * 3.4, (Math.random() - .5) * 2.2, i % 3 !== 0
+    ]);
+
+    function size() {
+      const r = hero.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      cv.width = W; cv.height = H;
+    }
+    size();
+    let st; addEventListener("resize", () => { clearTimeout(st); st = setTimeout(size, 180); });
+
+    function proj(x, y, z, ry, rx, sc, cx, cy) {
+      const cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+      const x1 = x * cy1 - z * sy1, z1 = x * sy1 + z * cy1;
+      const y2 = y * cx1 - z1 * sx1, z2 = y * sx1 + z1 * cx1;
+      const f = (Math.min(W, H) * .42 * sc) / Math.max(1.2, 4.6 - z2);
+      return [cx + x1 * f, cy - y2 * f, z2, f];
+    }
+
+    function drawOne(now) {
+      ctx.clearRect(0, 0, W, H);
+      const t = (now - t0) / 1000;
+      const phone = W < 600;
+      const cx = phone ? W * .62 : W * .55;
+      const cy = phone ? H * .26 : H * .36;
+      const sc = phone ? .62 : .84;
+      const [rC, gC, bC] = rgb;
+      const isWire = curMat === 1, isObs = curMat === 2;
+
+      /* Subtle radial accent glow */
+      const radG = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(W, H) * .42);
+      radG.addColorStop(0, `rgba(${rC},${gC},${bC},.22)`);
+      radG.addColorStop(.55, `rgba(${rC},${gC},${bC},.05)`);
+      radG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = radG;
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(W, H) * .42, 0, Math.PI * 2); ctx.fill();
+
+      /* Dust particles + burst expansion */
+      const bAge = t - burstAt;
+      const bSc = (bAge >= 0 && bAge < 1.6) ? (1 + Math.sin((bAge / 1.6) * Math.PI) * 1.15) : 1;
+      for (let i = 0; i < DUST.length; i++) {
+        const d = DUST[i];
+        const p = proj(d[0] * bSc, d[1] * bSc, d[2] * bSc, -t * .08, .12, sc, cx, cy);
+        ctx.fillStyle = d[3] ? `rgba(${rC},${gC},${bC},.55)` : "rgba(243,242,237,.35)";
+        ctx.fillRect(p[0], p[1], 2, 2);
+      }
+
+      const ry = t * .42, rx = -.18 + Math.sin(t * .35) * .16;
+      if (curForm === 0) {
+        const segs = [];
+        for (let i = 0; i < KN; i++) {
+          const a = KNOT[i], b = KNOT[(i + 1) % KN];
+          const pa = proj(a[0], a[1], a[2], ry, rx, sc, cx, cy);
+          const pb = proj(b[0], b[1], b[2], ry, rx, sc, cx, cy);
+          segs.push([pa[0], pa[1], pb[0], pb[1], (pa[2] + pb[2]) * .5, pa[3]]);
+        }
+        segs.sort((u, v) => u[4] - v[4]);
+        ctx.lineCap = "round";
+        for (let i = 0; i < segs.length; i++) {
+          const s = segs[i], dp = Math.max(0, Math.min(1, (s[4] + 2) / 4));
+          const lw = Math.max(2, (3.5 + dp * 9.5) * (s[5] / 120));
+          if (isWire) {
+            ctx.strokeStyle = `rgba(${rC},${gC},${bC},${(.25 + dp * .65).toFixed(2)})`;
+            ctx.lineWidth = 1.4;
+          } else {
+            const baseV = isObs ? Math.round(14 + dp * 48) : Math.round(45 + dp * 145);
+            ctx.strokeStyle = `rgba(${baseV},${baseV + 2},${baseV + 8},${(.42 + dp * .54).toFixed(2)})`;
+            ctx.lineWidth = lw;
+          }
+          ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
+          if (!isWire && dp > .42) {
+            ctx.strokeStyle = `rgba(${rC},${gC},${bC},${((dp - .42) * 1.15).toFixed(2)})`;
+            ctx.lineWidth = Math.max(1.1, lw * .26);
+            ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
+          }
+        }
+        /* Orbital ring */
+        ctx.strokeStyle = `rgba(${rC},${gC},${bC},.36)`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let j = 0; j <= 48; j++) {
+          const ang = (j / 48) * Math.PI * 2;
+          const p = proj(Math.cos(ang) * 1.65, Math.sin(ang) * .45, Math.sin(ang) * 1.65, ry * .7, rx + .4, sc, cx, cy);
+          j === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+      } else if (curForm === 1) {
+        const pts = ICO_V.map(v => proj(v[0], v[1], v[2], ry * 1.1, rx * 1.2, sc, cx, cy));
+        ctx.strokeStyle = `rgba(${rC},${gC},${bC},.58)`; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        for (const [a, b] of ICO_E) { ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); }
+        ctx.stroke();
+        ctx.fillStyle = accentHex;
+        for (const p of pts) { ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, Math.PI * 2); ctx.fill(); }
+      } else if (curForm === 2) {
+        [1.45, 1.1, .76].forEach((rad, idx) => {
+          ctx.strokeStyle = idx === 1 ? "rgba(243,242,237,.65)" : `rgba(${rC},${gC},${bC},.75)`;
+          ctx.lineWidth = 2.6 - idx * .4;
+          ctx.beginPath();
+          for (let j = 0; j <= 48; j++) {
+            const ang = (j / 48) * Math.PI * 2;
+            const p = proj(Math.cos(ang) * rad, Math.sin(ang) * rad, 0, ry * (idx % 2 ? -1.4 : 1.1) + idx, rx + t * .45 * (idx + 1) * .4, sc, cx, cy);
+            j === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+          }
+          ctx.stroke();
+        });
+      } else {
+        for (let i = 0; i < GAL.length; i++) {
+          const g = GAL[i];
+          const p = proj(g[0], g[1], g[2], ry * .8, .55, sc, cx, cy);
+          ctx.fillStyle = g[3] ? `rgba(${rC},${gC},${bC},.85)` : "rgba(243,242,237,.65)";
+          ctx.fillRect(p[0], p[1], 2.2, 2.2);
+        }
+      }
+
+      if (bAge >= 0 && bAge < 1.2) {
+        ctx.strokeStyle = `rgba(${rC},${gC},${bC},${((1 - bAge / 1.2) * .75).toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 24 + bAge * Math.min(W, H) * .5, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    const wake = () => { if (!raf && visible && running && !locked) raf = requestAnimationFrame(loop); };
+    function loop(now) { raf = 0; if (!visible || !running || locked) return; drawOne(now); wake(); }
+
+    const modeBtns = [...document.querySelectorAll("#hero-modes button[data-m]")];
+    const matBtn = document.getElementById("hero-mat");
+    const burstBtn = document.getElementById("hero-burst");
+    const lockBtn = document.getElementById("hero-lock");
+
+    function setForm(idx) {
+      curForm = Math.max(0, Math.min(3, idx));
+      modeBtns.forEach((b, i) => b.setAttribute("aria-pressed", i === curForm ? "true" : "false"));
+      if (locked) drawOne(lockAt);
+      if (window.__sfx) window.__sfx("mode");
+    }
+    modeBtns.forEach(b => b.addEventListener("click", e => { e.stopPropagation(); setForm(+b.dataset.m); }));
+    if (matBtn) matBtn.addEventListener("click", e => {
+      e.stopPropagation(); curMat = (curMat + 1) % 3;
+      matBtn.textContent = "Finish: " + MAT_NAMES[curMat];
+      if (locked) drawOne(lockAt);
+      if (window.__sfx) window.__sfx("mode");
+    });
+    function triggerBurst() {
+      burstAt = (performance.now() - t0) / 1000;
+      if (locked) toggleLock();
+      if (window.__sfx) window.__sfx("chime");
+    }
+    if (burstBtn) burstBtn.addEventListener("click", e => { e.stopPropagation(); triggerBurst(); });
+    function toggleLock() {
+      locked = !locked;
+      if (locked) { lockAt = performance.now(); cancelAnimationFrame(raf); raf = 0; }
+      else { t0 += performance.now() - lockAt; wake(); }
+      if (lockBtn) { lockBtn.setAttribute("aria-pressed", locked ? "true" : "false"); lockBtn.textContent = locked ? "Locked ◉" : "Lock ⏸"; }
+      if (window.__sfx) window.__sfx("click");
+    }
+    if (lockBtn) lockBtn.addEventListener("click", e => { e.stopPropagation(); toggleLock(); });
+    window.__heroBurst = triggerBurst;
+    window.__heroLock = toggleLock;
+
+    addEventListener("kjs:accent", e => {
+      accentHex = (e.detail && e.detail.hex) || getAccentHex();
+      rgb = hexToRgb(accentHex);
+      if (locked) drawOne(lockAt);
+    });
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) wake(); });
+    drawOne(performance.now());
+    wake();
+  }
+
   let THREE, renderer;
+  const isLiteDevice = innerWidth < 768 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   const boot = async () => {
-    try { THREE = await import("../vendor/three.module.min.js"); } catch (e) { return; }
+    if (isLiteDevice) { startLite2D(); return; }
+    try { THREE = await import("../vendor/three.module.min.js"); } catch (e) { startLite2D(); return; }
     try {
-      const lowP = innerWidth < 860;
-      renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: !lowP, alpha: true, powerPreference: "high-performance" });
-    } catch (e) { cv.remove(); return; }
-    try { start(); } catch (e) { cv.remove(); }
+      const lowP = innerWidth < 860 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: !lowP, alpha: true, powerPreference: lowP ? "default" : "high-performance" });
+    } catch (e) { startLite2D(); return; }
+    try { start(); } catch (e) { startLite2D(); }
   };
   const deferBoot = () => {
     if ("requestIdleCallback" in window) requestIdleCallback(() => boot(), { timeout: 400 });
@@ -32,15 +236,17 @@
 
   function haloTexture(hex = accentHex) {
     const [r, gr, b] = hexToRgb(hex);
+    const lowMem = (navigator.deviceMemory && navigator.deviceMemory <= 4) || innerWidth < 860;
+    const S = lowMem ? 128 : 256, H = S / 2;
     const c = document.createElement("canvas");
-    c.width = c.height = 256;
+    c.width = c.height = S;
     const g = c.getContext("2d");
-    const rad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    const rad = g.createRadialGradient(H, H, 0, H, H, H);
     rad.addColorStop(0, `rgba(${r},${gr},${b},.95)`);
     rad.addColorStop(.28, `rgba(${r},${gr},${b},.44)`);
     rad.addColorStop(.62, `rgba(${r},${gr},${b},.12)`);
     rad.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = rad; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = rad; g.fillRect(0, 0, S, S);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -51,7 +257,8 @@
     const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
     cam.position.set(0, 0, 5.8);
 
-    let maxDpr = 1.25; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxDpr));
+    const lowMem = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    let maxDpr = lowMem ? 1.0 : 1.25; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxDpr));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.22;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -59,7 +266,7 @@
     let envRT = null;
     function buildEnv(hex) {
       const [r, gr, b] = hexToRgb(hex);
-      const eqW = 512;
+      const eqW = (lowMem || innerWidth < 860) ? 256 : 512;
       const eq = document.createElement("canvas");
       eq.width = eqW; eq.height = eqW / 2;
       const c = eq.getContext("2d");

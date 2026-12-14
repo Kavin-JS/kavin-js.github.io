@@ -1,4 +1,4 @@
-/* Ultra interactive layer (v85):
+/* Ultra interactive layer (v94):
    - Service Worker registration
    - Hardware Web Audio UI Micro-Sounds (opt-in via footer Sound or S key)
    - Navbar Studio Accent Swatch Switcher (Electric Lime · Cyber Cyan · Signal Amber · Plasma Coral)
@@ -349,6 +349,160 @@
       pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
       if (pts.length > 22) pts.shift();
       if (!rraf) rraf = requestAnimationFrame(rDraw);
+    }, { passive: true });
+  }
+
+  /* =======================================================================
+     7. #98 SLIDING MORPHING NAVIGATION PILL (Event-driven, 0% idle CPU)
+     ======================================================================= */
+  (() => {
+    const navUl = document.querySelector("nav ul");
+    if (!navUl) return;
+    const links = [...navUl.querySelectorAll("a")];
+    if (!links.length) return;
+
+    const pill = document.createElement("i");
+    pill.className = "nav-ind";
+    pill.setAttribute("aria-hidden", "true");
+    navUl.prepend(pill);
+
+    let lastTarget = null, hoverTarget = null, hiTarget = null;
+    function movePill(el, instant) {
+      if (hiTarget && hiTarget !== el) hiTarget.classList.remove("ind-hi");
+      hiTarget = el || null;
+      if (!el) {
+        navUl.classList.remove("has-ind");
+        pill.classList.remove("on");
+        return;
+      }
+      const x = el.offsetLeft;
+      const w = el.offsetWidth;
+      if (!w) return;
+      el.classList.add("ind-hi");
+      if (instant) pill.classList.add("no-tr");
+      pill.style.width = `${w}px`;
+      pill.style.transform = `translate3d(${x}px,0,0)`;
+      navUl.classList.add("has-ind");
+      pill.classList.add("on");
+      if (instant) { void pill.offsetWidth; pill.classList.remove("no-tr"); }
+    }
+
+    function syncActive(instant) {
+      const cur = navUl.querySelector("a.cur");
+      if (cur === lastTarget && !instant && !hoverTarget) return;
+      lastTarget = cur;
+      if (!hoverTarget) movePill(cur, instant);
+    }
+
+    if (FINE && !RM) {
+      links.forEach(a => {
+        a.addEventListener("pointerenter", () => {
+          hoverTarget = a;
+          movePill(a, false);
+        }, { passive: true });
+      });
+      navUl.addEventListener("pointerleave", () => {
+        hoverTarget = null;
+        movePill(navUl.querySelector("a.cur"), false);
+      }, { passive: true });
+    }
+
+    /* Watch .cur class mutations driven by v2.js scroll spy */
+    const mo = new MutationObserver(() => syncActive(false));
+    links.forEach(a => mo.observe(a, { attributes: true, attributeFilter: ["class"] }));
+    addEventListener("resize", () => syncActive(true));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncActive(true));
+    syncActive(true);
+  })();
+
+  /* =======================================================================
+     8. #110 DYNAMIC ANIMATED MICRO-TOOLTIPS (Desktop fine-pointer, 0% idle CPU)
+     ======================================================================= */
+  if (FINE) {
+    const tip = document.createElement("div");
+    tip.id = "kjs-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.setAttribute("aria-hidden", "true");
+    document.body.append(tip);
+
+    let curEl = null;
+    function upgradeTitle(el) {
+      const t = el.getAttribute("title");
+      if (t) { el.dataset.tip = t; el.removeAttribute("title"); }
+      return el.dataset.tip || "";
+    }
+
+    function showTip(el) {
+      const txt = upgradeTitle(el);
+      if (!txt) return;
+      curEl = el;
+      tip.textContent = txt;
+      tip.classList.remove("below");
+      tip.classList.add("meas");
+      const tr = tip.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      tip.classList.remove("meas");
+
+      const below = r.top < 78;
+      tip.classList.toggle("below", below);
+      const cx = r.left + r.width * 0.5;
+      const x = Math.max(10, Math.min(innerWidth - tr.width - 10, cx - tr.width * 0.5));
+      const y = below ? (r.bottom + 10) : (r.top - tr.height - 10);
+      tip.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
+      tip.classList.add("on");
+      tip.setAttribute("aria-hidden", "false");
+    }
+
+    function hideTip() {
+      if (!curEl) return;
+      curEl = null;
+      tip.classList.remove("on");
+      tip.setAttribute("aria-hidden", "true");
+    }
+
+    document.addEventListener("pointerover", e => {
+      if (e.pointerType === "touch") return;
+      const t = e.target.closest && e.target.closest("[title], [data-tip]");
+      if (t && t !== curEl) showTip(t);
+    }, { passive: true });
+    document.addEventListener("pointerout", e => {
+      if (!curEl) return;
+      const rel = e.relatedTarget;
+      if (!rel || !curEl.contains(rel)) hideTip();
+    }, { passive: true });
+    document.addEventListener("focusin", e => {
+      const t = e.target.closest && e.target.closest("[title], [data-tip]");
+      if (t) showTip(t);
+    });
+    document.addEventListener("focusout", hideTip);
+    document.addEventListener("pointerdown", hideTip, { passive: true });
+    addEventListener("scroll", hideTip, { passive: true });
+  }
+
+  /* =======================================================================
+     9. #94 POINTER-ORIGIN LIQUID BUTTONS (Pure GPU scale, 0% idle CPU)
+     ======================================================================= */
+  if (FINE && !RM) {
+    const LIQ_SEL = ".btn, .cpb, .cf-cta, .cfd-lab, .f3-cta";
+    const setOrig = (btn, e) => {
+      const r = btn.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const lx = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      const ly = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      btn.style.setProperty("--lx", `${lx.toFixed(1)}%`);
+      btn.style.setProperty("--ly", `${ly.toFixed(1)}%`);
+    };
+    document.addEventListener("pointerover", e => {
+      if (e.pointerType === "touch") return;
+      const btn = e.target.closest && e.target.closest(LIQ_SEL);
+      if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+      setOrig(btn, e);
+    }, { passive: true });
+    document.addEventListener("pointerout", e => {
+      if (e.pointerType === "touch") return;
+      const btn = e.target.closest && e.target.closest(LIQ_SEL);
+      if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+      setOrig(btn, e);
     }, { passive: true });
   }
 })();

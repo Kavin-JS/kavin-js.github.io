@@ -1,18 +1,17 @@
-/* Curated Master List Studio Suite (v72):
-   - #95 URL Personalization (?for=Company)
-   - #94 Visitor Lenses (Standard / Recruiter / Engineer)
-   - #21 Variable-Font Weight Hover Wave (Inter wght 100-900)
-   - #40 Keyboard-only Vim-style Navigation (j/k, [/], /, 0)
-   - #28 Dynamic Tab-Title on Visibility Change
-   - #38 Konami Code Overdrive Easter Egg + #134 Hidden ARG Trail
-   - #70/#101 Live GitHub Commits & Repo Telemetry (1h localStorage cache)
-   - #98 Live Page-Weight & Carbon Meter in GPU HUD
-   - #118 Scroll-Evolving Generative Ambient Audio (opt-in, press A) */
+/* Kavin JS · Studio Interactions & Motion Suite (v94):
+   - URL Personalization (?for=Company) & Dynamic Tab-Title
+   - Variable-Font Weight Hover Wave (Inter wght 100-900)
+   - Keyboard Navigation (j/k, [/], 0, A) & Typed-Word Easter Eggs
+   - Konami Code Overdrive & Live GitHub Commit Telemetry (1h cache)
+   - Scroll-Evolving Generative Ambient Audio (opt-in, press A)
+   - Adaptive FPS Guardian (html.perf-lite)
+   - Animated Signature Draw, Staggered Parallax & Motorsport Shutter Transitions */
 (() => {
   const $ = s => document.querySelector(s);
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const HOME = !!document.querySelector(".hero");
+  delete document.documentElement.dataset.lens;
 
   function notify(msg) {
     let el = $("#u-toast");
@@ -59,72 +58,6 @@
       window.__forCompany = co;
     }
   }
-
-  /* =======================================================================
-     3. #94 VISITOR LENS SWITCHER (standard | recruiter | engineer)
-     ======================================================================= */
-  const LENS_TAGS = {
-    track: "DUAL-TRACK SPLIT SHOWCASE · 0% IDLE CPU",
-    about: "INTER VARIABLE FONT · WEBP + JPEG",
-    work: "UNIFIED 3D COVER-FLOW ARCHIVE + 3D ORBIT",
-    lead: "TIMELINE RAIL · GPU COMPOSITED",
-    skills: "2D RIGID-BODY COLLISIONS + VORTEX",
-    contact: "WEBGL2 NAVIER-STOKES FLUID + VCARD"
-  };
-
-  let curLens = "standard";
-  let recBar = null;
-
-  function ensureEngBadges() {
-    if (!HOME || document.querySelector(".eng-spec")) return;
-    Object.entries(LENS_TAGS).forEach(([id, txt]) => {
-      const bar = document.querySelector(`#${id} .sec-bar`);
-      if (!bar) return;
-      const b = document.createElement("span");
-      b.className = "eng-spec m";
-      b.textContent = "⚙ " + txt;
-      bar.append(b);
-    });
-  }
-
-  function ensureRecBar() {
-    if (recBar) return;
-    recBar = document.createElement("div");
-    recBar.id = "rec-bar";
-    recBar.innerHTML =
-      '<span class="m rb-lbl">Recruiter Lens · High-Signal View</span>' +
-      '<div class="rb-acts">' +
-        '<a class="rb-btn" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>' +
-        '<button type="button" class="rb-btn" id="rb-fit">Role Fit Matcher</button>' +
-        '<a class="rb-btn hot" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">Send Mail ↗</a>' +
-        '<button type="button" class="rb-btn" id="rb-exit">Standard ×</button>' +
-      '</div>';
-    document.body.append(recBar);
-    $("#rb-exit").addEventListener("click", () => setLens("standard"));
-    $("#rb-fit").addEventListener("click", () => {
-      if (window.__openRoleFit) window.__openRoleFit("ai");
-      else location.href = "/?fit=ai";
-    });
-  }
-
-  function setLens(mode, silent) {
-    if (!["standard", "recruiter", "engineer"].includes(mode)) mode = "standard";
-    curLens = mode;
-    if (mode === "standard") delete document.documentElement.dataset.lens;
-    else document.documentElement.dataset.lens = mode;
-    try { localStorage.setItem("kjs-lens", mode); } catch (e) {}
-    if (mode === "engineer") ensureEngBadges();
-    if (mode === "recruiter") ensureRecBar();
-    if (recBar) recBar.classList.toggle("on", mode === "recruiter");
-    document.querySelectorAll("[data-lens-btn]").forEach(b => b.classList.toggle("on", b.dataset.lensBtn === mode));
-    if (!silent) {
-      if (window.__sfx) window.__sfx("mode");
-      notify(mode === "standard" ? "Standard Studio View" : mode === "recruiter" ? "Recruiter Lens ON · High-Signal Mode" : "Engineer Lens ON · Architecture Specs");
-    }
-  }
-  window.__setLens = setLens;
-  window.__getLens = () => curLens;
-  try { const sl = localStorage.getItem("kjs-lens"); if (sl && sl !== "standard") setLens(sl, true); } catch (e) {}
 
   /* =======================================================================
      4. #21 VARIABLE-FONT WEIGHT HOVER WAVE ON .big HEADINGS (Inter wght)
@@ -285,25 +218,6 @@
   }
   if ("requestIdleCallback" in window) requestIdleCallback(loadGitHubLive, { timeout: 2000 });
   else setTimeout(loadGitHubLive, 800);
-
-  /* =======================================================================
-     8. #98 LIVE PAGE-WEIGHT & CARBON METER INSIDE GPU TELEMETRY HUD (G)
-     ======================================================================= */
-  function measureCarbon() {
-    let bytes = 0;
-    try {
-      performance.getEntriesByType("resource").forEach(r => { bytes += (r.transferSize || r.encodedBodySize || 0); });
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav) bytes += (nav.transferSize || nav.encodedBodySize || 0);
-    } catch (e) {}
-    if (!bytes) bytes = 420000;
-    const kb = bytes / 1024;
-    /* Sustainable Web Design v3 estimate (~0.358g CO2 per MB transferred) */
-    const co2 = (bytes / (1024 * 1024)) * 0.358;
-    const grade = kb < 500 ? "A+" : kb < 1000 ? "A" : "B+";
-    return { kb: Math.round(kb), co2: co2.toFixed(2), grade };
-  }
-  window.__measureCarbon = measureCarbon;
 
 
   /* =======================================================================
