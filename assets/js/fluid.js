@@ -96,7 +96,8 @@ window.Fluid=Fluid;
   const cv = host && host.querySelector("canvas");
   if (!host || !cv || RM) return;
 
-  const getAcc = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#d4ff3a");
+  const getPondBg = () => (getComputedStyle(document.documentElement).getPropertyValue("--ct-bg").trim() || "#eceff4");
+  const getPondInk = () => (getComputedStyle(document.documentElement).getPropertyValue("--ct-ink").trim() || "#0b0b0b");
   const mobile = innerWidth < 768;
   const GW = mobile ? 116 : 168, GH = mobile ? 52 : 74;
   let cur = new Float32Array(GW * GH);
@@ -107,10 +108,11 @@ window.Fluid=Fluid;
   /* Paint crisp high-res "Let's talk." pond-bed artwork onto an offscreen canvas */
   const tc = document.createElement("canvas");
   const tctx = tc.getContext("2d");
-  let cW = 1, cH = 1, dpr = 1, accHex = getAcc();
+  let cW = 1, cH = 1, dpr = 1, accHex = getPondBg(), inkHex = getPondInk();
 
   function paintBed() {
-    accHex = getAcc();
+    accHex = getPondBg();
+    inkHex = getPondInk();
     const lowMem = navigator.deviceMemory && navigator.deviceMemory <= 4;
     dpr = Math.min(devicePixelRatio || 1, (mobile || lowMem) ? 1.0 : 1.35);
     cW = Math.max(280, host.clientWidth || 800);
@@ -137,7 +139,7 @@ window.Fluid=Fluid;
     tctx.font = `800 ${fs}px Inter, system-ui, sans-serif`;
     if ("letterSpacing" in tctx) tctx.letterSpacing = `${(-0.07 * fs).toFixed(1)}px`;
     tctx.textBaseline = "middle";
-    tctx.fillStyle = "#0b0b0b";
+    tctx.fillStyle = inkHex;
     tctx.fillText("Let's", -fs * 0.03, cH * 0.27);
     tctx.fillText("talk.", -fs * 0.03, cH * 0.74);
   }

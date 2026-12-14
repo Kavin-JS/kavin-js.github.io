@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kavin JS · Full-stack and AI Developer</title>
 <meta name="description" content="Kavin JS: full-stack and AI developer, B.Tech CSE at Amrita Vishwa Vidyapeetham. FastAPI, React and RAG systems. Open to SDE internships.">
-<meta name="theme-color" content="#08080b">
+<meta name="theme-color" content="#050506">
 <link rel="canonical" href="https://kavinjs.me/">
 <meta property="og:title" content="Kavin JS · Full-stack and AI Developer">
 <meta property="og:description" content="Full-stack and AI developer: FastAPI, React and RAG systems. B.Tech CSE at Amrita Vishwa Vidyapeetham. Open to SDE internships.">
@@ -16,13 +16,13 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var d=document.documentElement;if(localStorage.th=="dark")d.dataset.th="dark";var M={cyan:["#38f9ff","#00b8c4","56,249,255"],amber:["#ffb020","#cc8200","255,176,32"],coral:["#ff4d6d","#d42649","255,77,109"]};var a=M[localStorage.getItem("kjs-acc")];if(a){d.style.setProperty("--lime",a[0]);d.style.setProperty("--lime-dim",a[1]);d.style.setProperty("--lime-rgb",a[2])}}catch(e){}</script>
+<script>try{var d=document.documentElement;if(localStorage.th=="dark")d.dataset.th="dark";var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var M={chrome:["#ff5b2e","#e03600","255,91,46","#b82d00","#eceff4","236,239,244","#eceff4","#050506"],titanium:["#c4cbd6","#8d96a6","196,203,214","#2047b8","#4d7dff","77,125,255","#d6dce6","#0a0b0e"],swiss:["#ff563a","#c82216","255,86,58","#b82014","#d4281b","212,40,27","#f6f4ed","#0a0d14"],lime:["#d4ff3a","#a3cc12","212,255,58","#4a6500","#34f5c5","52,245,197","#d4ff3a","#08080b"]};var k=M[q]?q:(localStorage.getItem("kjs-pal")||"chrome");var a=M[k]||M.chrome;d.dataset.acc=M[k]?k:"chrome";d.style.setProperty("--lime",a[0]);d.style.setProperty("--lime-dim",a[1]);d.style.setProperty("--lime-rgb",a[2]);d.style.setProperty("--acc-ink",a[3]);d.style.setProperty("--acc2",a[4]);d.style.setProperty("--acc2-rgb",a[5]);d.style.setProperty("--ct-bg",a[6]);d.style.setProperty("--ct-ink",a[7])}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kavin JS","url":"https://kavinjs.me/","jobTitle":"Full-stack and AI developer","email":"mailto:kavinjs.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Amrita Vishwa Vidyapeetham"},"sameAs":["https://github.com/Kavin-JS","https://linkedin.com/in/kavinjs","https://leetcode.com/u/KavinJS"]}</script>
-<link rel="stylesheet" href="assets/css/v2.css?v=95">
-<link rel="stylesheet" href="assets/css/sheet.css?v=95">
+<link rel="stylesheet" href="assets/css/v2.css?v=101">
+<link rel="stylesheet" href="assets/css/sheet.css?v=101">
 </head>
 <body>
-<script src="assets/js/intro.js?v=95"></script>
+<script src="assets/js/intro.js?v=101"></script>
 <noscript><style>.name span>i{transform:none}</style></noscript>
 <a class="skip" href="#track">Skip to content</a>
 <div id="cu" aria-hidden="true"></div>
@@ -40,8 +40,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <span class="r">
-      <span class="nav-clk"><i aria-hidden="true"></i><span id="ck">Chennai</span></span>
-      <span class="nav-acc" role="group" aria-label="Studio accent color"><button type="button" data-acc="lime" class="on" aria-pressed="true" aria-label="Electric Lime accent" title="Electric Lime"></button><button type="button" data-acc="cyan" aria-pressed="false" aria-label="Cyber Cyan accent" title="Cyber Cyan"></button><button type="button" data-acc="amber" aria-pressed="false" aria-label="Signal Amber accent" title="Signal Amber"></button><button type="button" data-acc="coral" aria-pressed="false" aria-label="Plasma Coral accent" title="Plasma Coral"></button></span>
+      <span class="nav-clk"><span class="nav-pal"><button type="button" class="nav-dot" aria-label="Color palette options" aria-expanded="false" aria-haspopup="menu" title="Color palette"></button><span class="nav-acc" role="menu" aria-label="Color palette options" hidden><button type="button" role="menuitemradio" data-acc="chrome" class="on" aria-checked="true"><i class="sw" aria-hidden="true"></i><span>Liquid Chrome &amp; Obsidian</span></button><button type="button" role="menuitemradio" data-acc="titanium" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Raw Titanium &amp; Steel</span></button><button type="button" role="menuitemradio" data-acc="swiss" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Swiss Editorial Press</span></button><button type="button" role="menuitemradio" data-acc="lime" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Electric Lime</span></button></span></span><span id="ck">Chennai</span></span>
       <a class="nav-pill" href="#tldr" data-tl>30s Brief</a>
       <button id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark theme">◐</button>
     </span>
@@ -52,8 +51,8 @@
 <header class="hero">
   <canvas id="gl" aria-hidden="true"></canvas>
   <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
-    <defs><path id="bp-c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/></defs>
-    <g class="bry"><text><textPath href="#bp-c">KAVIN JS · FULL-STACK &amp; AI · CHENNAI · 2026 · </textPath></text></g>
+    <defs><path id="bp-c" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/></defs>
+    <g class="bry"><text><textPath href="#bp-c">KAVIN JS · FULL-STACK &amp; AI · CHENNAI · </textPath></text></g>
     <text x="60" y="72" text-anchor="middle" class="bst">✳</text>
   </svg>
   <div class="wrap">
@@ -189,7 +188,7 @@
     </div>
     <div class="abt-grid rv">
       <div class="abt-main">
-        <p class="stmt">An engineer in training who <mark class="hl">ships</mark>.<span>I build FastAPI and React applications and retrieval-augmented generation pipelines, primarily in Python, Java and C++. I lead PR &amp; sponsorships at AMCFOSS, Amrita's free and open source software club, and work in Linux every day.</span></p>
+        <p class="stmt">An engineer who builds &amp; <mark class="hl">ships</mark>.<span>I build FastAPI and React applications and retrieval-augmented generation pipelines, primarily in Python, Java and C++. I lead PR &amp; sponsorships at AMCFOSS, Amrita's free and open source software club, and work in Linux every day.</span></p>
         <div class="ln-sig-wrap rv" data-sig title="Click to replay signature"><svg class="ln-sig" viewBox="0 0 380 104" fill="none" aria-label="Kavin JS signature" role="img"><path class="ln-sp p1" pathLength="1" d="M44 16 C39 36 33 56 26 78 M76 18 C62 32 45 45 36 51 C48 52 57 62 67 74 C70 77 75 76 80 69"/><path class="ln-sp p2" pathLength="1" d="M100 50 C92 47 83 54 81 63 C79 70 86 73 93 67 C98 63 102 55 104 49 C102 58 102 68 107 69 C112 70 117 58 122 50 C123 58 125 69 129 69 C134 69 141 56 146 48 C144 57 143 68 148 69 C153 70 158 60 163 51 C161 60 160 67 162 69 C165 59 173 49 179 51 C182 52 179 64 183 68 C187 72 197 65 206 58"/><path class="ln-sp p2d" pathLength="1" d="M149 36 C150 35 152 35 152 37"/><path class="ln-sp p3" pathLength="1" d="M236 22 C249 18 263 17 272 19 M255 20 C249 44 244 74 233 88 C227 95 217 94 218 85 C219 75 234 67 254 60"/><path class="ln-sp p3b" pathLength="1" d="M308 28 C303 18 287 18 279 27 C272 35 277 43 290 48 C303 53 309 62 300 72 C291 81 273 81 266 72"/><path class="ln-sp p4" pathLength="1" d="M18 89 C104 75 224 72 356 80"/><path class="ln-sp p5" pathLength="1" d="M222 86 C268 83 316 83 348 86"/></svg><span class="m ln-sig-cap">SIGNED · KAVIN JS · CHENNAI</span></div>
         <div class="abt-rows">
           <div><span class="m">Backend &amp; RAG</span><p>FastAPI modular monoliths, pgvector multi-tenancy, hybrid retrieval &amp; reranking.</p></div>
@@ -206,7 +205,7 @@
       <div data-tilt="4"><strong data-n="8.02" data-d="2" data-s="">8.02</strong><span>CGPA · Class of 2028</span><i class="sts-bar" style="--bw:80%" aria-hidden="true"></i></div>
       <div data-tilt="4"><strong data-n="3" data-d="0" data-s="">3</strong><span>RAG &amp; AI systems built</span><i class="sts-bar" style="--bw:72%" aria-hidden="true"></i></div>
       <div data-tilt="4"><strong data-n="8" data-d="0" data-s="">8</strong><span>Case studies, each with a lab</span><i class="sts-bar" style="--bw:100%" aria-hidden="true"></i></div>
-      <div data-tilt="4"><strong data-n="22" data-d="0" data-s="">22</strong><span>Public GitHub repositories</span><i class="sts-bar" style="--bw:88%" aria-hidden="true"></i></div>
+      <div data-tilt="4"><strong data-n="200" data-d="0" data-s="+">200+</strong><span>AMCFOSS builders &amp; PR outreach</span><i class="sts-bar" style="--bw:88%" aria-hidden="true"></i></div>
     </div>
   </div>
 </section>
@@ -231,11 +230,12 @@
 
     <div class="idx-bar rv">
       <div class="idx-left">
-        <h3>Build archive <span>01 — 08</span></h3>
-        <span class="m w-sub">Drag, flick, or filter sleeves · click flanking cards to focus</span>
+        <h3>Flagship builds <span id="w-span">01 — 03</span></h3>
+        <span class="m w-sub">Top 3 centerpieces first · switch to All (8) for full archive</span>
       </div>
       <div class="w-filt" id="wfilt" role="group" aria-label="Filter projects by domain">
-        <button type="button" data-f="all" aria-pressed="true">All (8)</button>
+        <button type="button" data-f="top" aria-pressed="true">Flagship (3)</button>
+        <button type="button" data-f="all" aria-pressed="false">All (8)</button>
         <button type="button" data-f="ai" aria-pressed="false">AI &amp; RAG (4)</button>
         <button type="button" data-f="sys" aria-pressed="false">Systems &amp; IoT (2)</button>
         <button type="button" data-f="cs" aria-pressed="false">Algorithms &amp; FP (2)</button>
@@ -300,7 +300,7 @@
     </div>
     <div class="sec-intro rv">
       <h2 class="big">Tools I<br>ship with</h2>
-      <p class="sec-sub">Three lime segments mark core daily drivers. Drag and throw the spheres in the 2D physics sandbox below to explore the stack interactively.</p>
+      <p class="sec-sub">Three accented segments mark core daily drivers. Drag and throw the spheres in the 2D physics sandbox below to explore the stack interactively.</p>
     </div>
     <div class="sk rv">
       <div><h3>Languages</h3><ul><li data-p="3">Python</li><li data-p="3">SQL</li><li data-p="2">Java</li><li data-p="2">C++</li><li data-p="2">C</li><li data-p="1">Haskell</li><li data-p="1">VHDL</li></ul></div>
@@ -676,17 +676,17 @@
   </div>
 </dialog>
 
-<script src="assets/js/arch-data.js?v=95" defer></script>
-<script src="assets/js/arch3d.js?v=95" defer></script>
-<script src="assets/js/fluid.js?v=95" defer></script>
-<script src="assets/js/skills.js?v=95" defer></script>
-<script src="assets/js/v2.js?v=95" defer></script>
-<script src="assets/js/showcase.js?v=95" defer></script>
-<script src="assets/js/sheet.js?v=95" defer></script>
-<script type="module" src="assets/js/hero3d.js?v=95"></script>
-<script src="assets/js/fx3d.js?v=95" defer></script>
-<script src="assets/js/ultra.js?v=95" defer></script>
-<script src="assets/js/master.js?v=95" defer></script>
-<script src="assets/js/tap.js?v=95" defer></script>
+<script src="assets/js/arch-data.js?v=101" defer></script>
+<script src="assets/js/arch3d.js?v=101" defer></script>
+<script src="assets/js/fluid.js?v=101" defer></script>
+<script src="assets/js/skills.js?v=101" defer></script>
+<script src="assets/js/v2.js?v=101" defer></script>
+<script src="assets/js/showcase.js?v=101" defer></script>
+<script src="assets/js/sheet.js?v=101" defer></script>
+<script type="module" src="assets/js/hero3d.js?v=101"></script>
+<script src="assets/js/fx3d.js?v=101" defer></script>
+<script src="assets/js/ultra.js?v=101" defer></script>
+<script src="assets/js/master.js?v=101" defer></script>
+<script src="assets/js/tap.js?v=101" defer></script>
 </body>
 </html>

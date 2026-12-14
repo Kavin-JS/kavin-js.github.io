@@ -1,4 +1,4 @@
-/* Kavin JS · Core Home Interactions (v94, pruned & mobile-first) */
+/* Kavin JS · Core Home Interactions (v101, pruned & mobile-first) */
 const $=s=>document.querySelector(s);
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!rm;

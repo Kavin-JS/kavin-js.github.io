@@ -28,10 +28,18 @@ S.forEach((s,i)=>{
 
 if(!nav)return;
 let zones=[];
+function isLightHero(){
+  const de=document.documentElement;
+  const acc=de.dataset.acc||"chrome";
+  return acc==="swiss"&&de.dataset.th!=="dark";
+}
 function measure(){
+  const lh=isLightHero();
   zones=[...document.querySelectorAll("main > header, main > section, main > .poster, main > .mq, body > .nx")].map(el=>{
     const r=el.getBoundingClientRect();
-    const tone=el.dataset.tone||(el.classList.contains("hero")||el.classList.contains("ch")||el.classList.contains("work")||el.classList.contains("lab")||el.classList.contains("poster")?"dark":"light");
+    let tone=el.dataset.tone||(el.classList.contains("hero")||el.classList.contains("ch")||el.classList.contains("work")||el.classList.contains("lab")||el.classList.contains("poster")?"dark":"light");
+    if(el.classList.contains("hero")&&lh)tone="light";
+    if(el.classList.contains("mq")&&(document.documentElement.dataset.acc||"chrome")!=="lime")tone="dark";
     return{t:r.top+scrollY,b:r.bottom+scrollY,tone};
   });
 }
@@ -47,6 +55,7 @@ const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
 addEventListener("scroll",kick,{passive:true});
 addEventListener("resize",()=>{measure();update()});
 addEventListener("load",()=>{measure();update()});
-new MutationObserver(()=>{measure();update()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-th"]});
+new MutationObserver(()=>{measure();update()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-th","data-acc"]});
+addEventListener("kjs:accent",()=>{measure();update()});
 measure();update();
 })();

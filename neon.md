@@ -1,16 +1,74 @@
 # NEON — Portfolio Engineering Change Log
 
-Complete record of architectural iterations, visual features, bug fixes, cleanups, and mobile/performance engineering performed on **Kavin JS's Portfolio** (`kavinjs.me`), leading up to the current production build (**`v37` · cache `kjs-v95`**).
+Complete record of architectural iterations, visual features, bug fixes, cleanups, and mobile/performance engineering performed on **Kavin JS's Portfolio** (`kavinjs.me`), leading up to the current production build (**`KJS_Portfolio` (`v43`) · cache `kjs-v101`**).
 
 ---
 
-## Current Release — `v37` (`?v=95` / `kjs-v95`) — Resume Link Update
+## Current Release — `KJS_Portfolio` (`v43` · `?v=101` / `kjs-v101`) — Hero Badge Fix & Final Cleanup
+* **Slowed Hero orbital `.badge` spin & fixed `"CHEKAVIN"` textPath overlap (`index.html`, `assets/css/v2.css`):**
+  * Reduced `.badge .bry` rotation speed from `18s` to **`48s linear infinite`** (nearly 3× slower) for a calm, readable drift.
+  * Fixed the circular SVG `<textPath>` overflow where 46 characters at `10.5px` + `0.23em` (`~401px`) collided on a `276.5px` ring (`r=44`), causing `"CHE"` to collide into `"KAVIN"`. Adjusted the ring to `r=45` (`282.74px` circumference), text to `KAVIN JS · FULL-STACK & AI · CHENNAI · ` (39 chars), and typography to `8.8px` + `0.22em` (`281.42px` exact advance width in JetBrains Mono) for an even 360° ring with zero clipping.
+* **Final dead-CSS & copy cleanup (`assets/css/v2.css`, `index.html`, `404.html`, JS headers):**
+  * Pruned remaining unused legacy selectors from `v2.css` (`.src`, `.seg-sw`, `.fit-ring`, `.fit-chip`, `.fit-proj`, `.bp-dot`, `#bp-tag`, `#bp-exit`) while keeping `.chs` used by `/work/*.html` labs.
+  * Updated `#skills` subtitle from `"Three lime segments"` to palette-agnostic `"Three accented segments"`, updated `404.html` fluid fallback RGB to `255,91,46` (Liquid Chrome default), and aligned JS header comments to `v101`.
+* **Packaging & docs (`README.md`, `neon.md`, `sw.js`):** Packaged cleanly under `KJS_Portfolio/` inside `KJS_Portfolio.zip`, refreshed `README.md`, and bumped `sw.js` (`kjs-v101`) and all HTML query strings to `?v=101`.
+
+---
+
+## Previous Release — `v42` (`?v=101` / `kjs-v101`) — Interactive Dot-Triggered Palette Menu
+* **Turned the glowing navbar dot into a palette picker (`index.html`, `404.html`, `work/*.html`, `ultra.js`, `v2.css`):** Replaced the static indicator dot beside the IST clock with an accessible `<button class="nav-dot">` wrapped in `.nav-pal`. Clicking the dot opens a compact floating menu with **Liquid Chrome & Obsidian**, **Raw Titanium & Steel**, **Swiss Editorial Press**, and **Electric Lime** (each with its swatch dot and active checkmark), while keeping the navbar completely minimal at rest.
+* **Mobile & viewport safety (`v2.css`, `ultra.js`):** Kept the glowing dot visible on `<= 980px` screens (hiding only `#ck` clock text), added automatic horizontal viewport-edge clamping when the menu opens so it never clips on 320–360px phones, and wired outside-click, `Escape`, resize, and scroll dismissal with zero `backdrop-filter` overhead.
+* **CSS polish (`v2.css`):** Removed a stray `saturate(160%);` fragment in `nav` and scoped `opacity: .76` exclusively to `#ck` so the dot and palette menu stay 100% crisp.
+* **Cache sync:** Bumped `sw.js` (`kjs-v100`) and all HTML asset query strings to `?v=100`.
+
+---
+
+## Previous Release — `v41` (`?v=101` / `kjs-v101`) — Liquid Chrome & Obsidian Default + Hidden Alternate Palettes
+* **Set Liquid Chrome & Obsidian (`chrome`) as default (`v2.css`, `ultra.js`, `intro.js`, `hero3d.js`, `sheet.js`, `fluid.js`, `case.js`, `favicon.svg`, all 10 `<head>` boot scripts):** Moved native `:root` tokens and fallback colors to Pitch Obsidian (`#050506`), mirror Liquid Chrome (`#eceff4`), and restrained Signal Red-Orange (`#ff5b2e` / `#b82d00`), and switched persistence to `localStorage("kjs-pal")` so visitors load the new default cleanly.
+* **Removed Anodized Aluminum (`aluminum`) completely:** Stripped all Aluminum CSS rules, JS branches, intro entries, and navbar buttons across the entire site.
+* **Hid the palette switcher & removed numeric labels (`index.html`, `404.html`, `work/*.html`, `ultra.js`, `master.js`, `v2.css`):** Added `hidden` to `.nav-acc` across all 10 pages so the navbar stays uncluttered while keeping **Raw Titanium & Steel**, **Swiss Editorial Press**, and **Electric Lime** intact and switchable anytime via URL query (`?palette=titanium`, `?palette=swiss`, `?palette=lime`, `?palette=chrome`), typing the palette name on the page, or `window.__setPalette(...)`. Removed all `01 ·`, `02 ·`, `04 ·` numeric prefixes from palette names and labels.
+* **Cache sync:** Bumped `sw.js` (`kjs-v99`) and all HTML query strings to `?v=99`.
+
+---
+
+## Previous Release — `v40` (`?v=101` / `kjs-v101`) — 5 Curated Studio Palettes
+* **Replaced generic AI neon trio (Cyan / Amber / Coral) with 4 custom industrial/editorial studio palettes alongside existing Electric Lime (`ultra.js`, `v2.css`, `case.css`, `intro.js`, all 10 HTML pages):**
+  * **Electric Lime (kept):** Original dark obsidian + Electric Lime baseline preserved intact.
+  * **01 · Raw Titanium & Steel (`titanium`):** Deep Space `#0A0B0E` + Brushed Titanium `#C4CBD6` + Laser Steel `#4D7DFF` glint + Cold Titanium `#D6DCE6` Contact Pond.
+  * **02 · Swiss Editorial Press (`swiss`):** Authentic **Light Archival Paper (`#F6F4ED`) Hero** + Deep Ink `#0A0D14` typography + Print Vermilion `#C82216` / `#FF563A` + charcoal print Hero Dock + Archival Paper Contact Pond (switches smoothly to dark ink when `◐` Dark Mode is toggled).
+  * **04 · Liquid Chrome & Obsidian (`chrome`):** Pitch Obsidian `#050506` + pure mirror Liquid Chrome `#ECEFF4` 3D reflections & Contact Pond + restrained Signal Red-Orange `#FF5B2E`.
+  * **12 · Anodized Aluminum & Jet (`aluminum`):** Authentic **Light Anodized Silver (`#E6E8EC`) Hero** + Pure White `#FFFFFF` machined cards + Pitch Jet `#060608` typography & buttons + Liquid Chrome 3D sculpture + Ice Steel `#1F47D6` glint.
+* **Adaptive Light-Hero Navbar & 3D Studio Lighting (`sheet.js`, `hero3d.js`, `fluid.js`):** Updated `sheet.js` to engage `nav.light-nav` automatically on `02 Swiss` and `12 Aluminum` light heroes, updated `hero3d.js` (both WebGL and mobile Canvas2D) with high-contrast photographic studio bounce maps for light heroes and pure mirror chrome for `04`/`12`, and wired `#contact` Pond Ripple to `--ct-bg` / `--ct-ink`.
+* **Cache sync:** Bumped `sw.js` (`kjs-v98`) and all HTML query strings to `?v=98`.
+
+---
+
+## Previous Release — `v39` (`?v=101` / `kjs-v101`) — Perceptual Color Theory & WCAG AA/AAA Harmony
+* **Fixed light-surface accent contrast (`--acc-ink`):** Added perceptually darkened, same-hue ink tokens (`#4a6500` Lime, `#006674` Cyan, `#8c4d00` Amber, `#ad1539` Coral — all **5.9:1–6.4:1 WCAG AA/AAA** on light paper, fixing prior `1.03:1` neon-on-paper invisibility) across light-mode bullets, portrait coordinates, skill proficiency dots, stat progress bars, calligraphic signature underline, and case-study borders.
+* **Lifted Plasma Coral & `#contact` muted ink:** Refined Plasma Coral from `#ff4d6d` to `#ff5c7c` and deepened `#contact --mut` to `rgba(8,8,11,.80)` so every accent theme clears WCAG 2.1 AA (`>= 5.29:1` muted, `>= 6.73:1` primary ink).
+* **Analogous secondary companions (`--acc2` / `--acc2-rgb`):** Paired each primary accent with an analogous neighbor (Lime ↔ Mint Aqua `#34f5c5`, Cyan ↔ Electric Cobalt `#5b8cff`, Amber ↔ Vermilion `#ff6b35`, Coral ↔ Orchid `#b36bff`) across dual-tone ambient glows (`sheet.css`), progress bars, `#contact` / `.nx` tonal gradients, and 3D Hero studio softbox lighting (`hero3d.js`).
+* **Hue-tinted neutrals per `[data-acc]` (`v2.css`, `case.css`, inline `<head>` boot):** Added subtle 2–4% hue-tinted light & dark neutral surfaces (warm stone/moss for Lime, ice/midnight for Cyan, parchment/espresso for Amber, rose-ivory/plum for Coral) so switching accent dots cohesively shifts atmospheric temperature with zero FOUC and zero FPS overhead.
+* **Removed leftover hardcoded olive (`case.css`):** Replaced `#1c230a` on active architecture diagram nodes with `color-mix(in srgb, var(--lime) 15%, var(--obs))`.
+* **Cache sync:** Bumped `sw.js` (`kjs-v97`) and all HTML query strings to `?v=97`.
+
+---
+
+## Previous Release — `v38` (`?v=101` / `kjs-v101`) — Positioning, Flagship-First Deck & Search Hygiene
+* **Dropped "in training" qualifier (`index.html`):** Updated `#about` headline from `"An engineer in training who ships."` to `"An engineer who builds & ships."`.
+* **Replaced vanity repo count (`index.html`):** Swapped `"22 Public GitHub repositories"` in `#about` for verified community scale (`200+ AMCFOSS builders & PR outreach`).
+* **Flagship-first project deck (`index.html`, `assets/js/showcase.js`):** Added a **`Flagship (3)`** filter (`RagForge`, `AIKA`, `StyleMind AI`) as the default active view in `03 Selected Projects`, keeping the remaining 5 projects one click away under **`All (8)`** and domain filters.
+* **Search indexing hygiene (`robots.txt`):** Added `Disallow: /Shonowear-Ver4.0/` and `/shonowear-ver4.0/` alongside `/shonowear/` to keep archived project subpaths out of root domain search results.
+* **Cache sync:** Bumped `sw.js` (`kjs-v96`) and all HTML query strings to `?v=96`.
+
+---
+
+## Previous Release — `v37` (`?v=101` / `kjs-v101`) — Resume Link Update
 * **Updated Resume PDF links (`index.html`):** Replaced all 5 occurrences of `https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/resume.pdf` (Hero CTA, Dual Track ON TRACK card, Contact Resume card, Footer Direct Enquiries, and `30s Brief` modal) with `https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf`.
 * **Cache sync:** Bumped `sw.js` (`kjs-v95`) and all HTML asset query strings to `?v=95`.
 
 ---
 
-## Previous Release — `v36` (`?v=95` / `kjs-v95`) — Final Clean Sweep
+## Previous Release — `v36` (`?v=101` / `kjs-v101`) — Final Clean Sweep
 * **Fixed broken `perf-lite` CSS selector (`assets/css/v2.css`):** Repaired the malformed `html.perf-lite #ctrail,html.perf-lite html.perf-lite *` rule so the Adaptive FPS Guardian cleanly hides `#ctrail` and zeroes animations on constrained devices.
 * **Pruned remaining dead accordion CSS (`assets/css/v2.css`):** Removed unused legacy project-list selectors (`.pr`, `.ph`, `.pb`, `.pi`, `.pt`, `.ptk`, `.fc-acts`, `.vz`, `.pm`, `.pl`, `.tg`) and the dead `--sk` skew transform rule.
 * **Eliminated per-frame `getComputedStyle()` inside `/work/*.html` constellation canvas (`assets/js/case.js`):** Cached `--lime` / `--lime-rgb` once (syncing on `kjs:accent`), lowered mobile/low-RAM particle count and DPR, and added `window.__perfLite` pause support so all 8 case-study pages stay smooth on 4 GB phones and 8 GB laptops.
@@ -18,7 +76,7 @@ Complete record of architectural iterations, visual features, bug fixes, cleanup
 
 ---
 
-## Previous Release — `v35` (`?v=95` / `kjs-v95`)
+## Previous Release — `v35` (`?v=101` / `kjs-v101`)
 
 ### 1. Christopher Nolan-Inspired IMAX Cinema Intro (`assets/js/intro.js`)
 * Replaced the standard tech boot sequence with a 5-act, 11.6-second personal cinema title sequence modeled on *Interstellar*, *Inception*, *Tenet*, *Dunkirk*, and *Oppenheimer*:
@@ -94,8 +152,8 @@ Complete record of architectural iterations, visual features, bug fixes, cleanup
 
 ---
 
-## Automated Verification Baseline (`v37`)
+## Automated Verification Baseline (`KJS_Portfolio` · `v43`)
 * All 11 HTML files validated via `HTMLParser` + `lxml.html` (0 unclosed tags, 0 duplicate IDs, 0 broken local links).
 * All CSS files verified for balanced `{}` / `()` and zero `backdrop-filter` / malformed properties.
-* All JS files and `sw.js` verified for balanced delimiters (`()`, `[]`, `{}`) and unified `?v=95` / `kjs-v95` cache sync.
+* All JS files and `sw.js` verified for balanced delimiters (`()`, `[]`, `{}`) and unified `?v=101` / `kjs-v101` cache sync.
 * ZIP integrity verified via Python `zipfile.testzip() == None`.

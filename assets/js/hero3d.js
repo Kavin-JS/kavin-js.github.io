@@ -6,8 +6,12 @@
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slowNet = navigator.connection && (navigator.connection.saveData || /^(slow-)?2g$/.test(navigator.connection.effectiveType || ""));
   if (rm || slowNet) { cv.remove(); return; }
-  const getAccentHex = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#d4ff3a");
+  const getAccentHex = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#ff5b2e");
+  const getAcc2Hex = () => (getComputedStyle(document.documentElement).getPropertyValue("--acc2").trim() || "#eceff4");
   let accentHex = getAccentHex();
+  let acc2Hex = getAcc2Hex();
+  const getAccKey = () => document.documentElement.dataset.acc || "chrome";
+  const isLightHero = () => getAccKey() === "swiss" && document.documentElement.dataset.th !== "dark";
   const hexToRgb = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); return [parseInt(h.slice(0, 2), 16) || 212, parseInt(h.slice(2, 4), 16) || 255, parseInt(h.slice(4, 6), 16) || 58]; };
   let LIME = parseInt(accentHex.replace("#", ""), 16) || 0xd4ff3a;
 
@@ -69,15 +73,22 @@
       const cy = phone ? H * .26 : H * .36;
       const sc = phone ? .62 : .84;
       const [rC, gC, bC] = rgb;
-      const isWire = curMat === 1, isObs = curMat === 2;
+      const [r2, g2, b2] = hexToRgb(acc2Hex);
+      const accKey = getAccKey();
+      const lightH = isLightHero();
+      const isWire = curMat === 1 || (lightH && accKey === "swiss" && curMat === 0);
+      const isObs = curMat === 2;
 
-      /* Subtle radial accent glow */
-      const radG = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(W, H) * .42);
-      radG.addColorStop(0, `rgba(${rC},${gC},${bC},.22)`);
-      radG.addColorStop(.55, `rgba(${rC},${gC},${bC},.05)`);
-      radG.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = radG;
-      ctx.beginPath(); ctx.arc(cx, cy, Math.min(W, H) * .42, 0, Math.PI * 2); ctx.fill();
+      /* Subtle radial glow only on dark heroes (Swiss editorial hero stays crisp archival paper) */
+      if (!lightH) {
+        const radG = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(W, H) * .42);
+        const glowAl = (accKey === "chrome" || accKey === "titanium") ? .12 : .22;
+        radG.addColorStop(0, `rgba(${rC},${gC},${bC},${glowAl})`);
+        radG.addColorStop(.55, `rgba(${r2},${g2},${b2},.07)`);
+        radG.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = radG;
+        ctx.beginPath(); ctx.arc(cx, cy, Math.min(W, H) * .42, 0, Math.PI * 2); ctx.fill();
+      }
 
       /* Dust particles + burst expansion */
       const bAge = t - burstAt;
@@ -85,7 +96,7 @@
       for (let i = 0; i < DUST.length; i++) {
         const d = DUST[i];
         const p = proj(d[0] * bSc, d[1] * bSc, d[2] * bSc, -t * .08, .12, sc, cx, cy);
-        ctx.fillStyle = d[3] ? `rgba(${rC},${gC},${bC},.55)` : "rgba(243,242,237,.35)";
+        ctx.fillStyle = lightH ? (d[3] ? (accKey === "swiss" ? "rgba(212,40,27,.45)" : "rgba(6,6,8,.35)") : "rgba(6,6,8,.18)") : (d[3] ? `rgba(${rC},${gC},${bC},.55)` : "rgba(243,242,237,.35)");
         ctx.fillRect(p[0], p[1], 2, 2);
       }
 
@@ -104,16 +115,17 @@
           const s = segs[i], dp = Math.max(0, Math.min(1, (s[4] + 2) / 4));
           const lw = Math.max(2, (3.5 + dp * 9.5) * (s[5] / 120));
           if (isWire) {
-            ctx.strokeStyle = `rgba(${rC},${gC},${bC},${(.25 + dp * .65).toFixed(2)})`;
-            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = lightH && accKey === "swiss" ? `rgba(212,40,27,${(.32 + dp * .64).toFixed(2)})` : (lightH ? `rgba(6,6,8,${(.28 + dp * .62).toFixed(2)})` : `rgba(${rC},${gC},${bC},${(.25 + dp * .65).toFixed(2)})`);
+            ctx.lineWidth = lightH ? 1.5 : 1.4;
           } else {
-            const baseV = isObs ? Math.round(14 + dp * 48) : Math.round(45 + dp * 145);
-            ctx.strokeStyle = `rgba(${baseV},${baseV + 2},${baseV + 8},${(.42 + dp * .54).toFixed(2)})`;
+            const baseV = isObs ? Math.round(14 + dp * 48) : (lightH ? Math.round(35 + dp * 155) : Math.round(45 + dp * 145));
+            ctx.strokeStyle = `rgba(${baseV},${baseV + 2},${baseV + 8},${(.48 + dp * .5).toFixed(2)})`;
             ctx.lineWidth = lw;
           }
           ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
           if (!isWire && dp > .42) {
-            ctx.strokeStyle = `rgba(${rC},${gC},${bC},${((dp - .42) * 1.15).toFixed(2)})`;
+            const rimCol = lightH ? "255,255,255" : ((accKey === "chrome" || accKey === "titanium") ? "236,239,244" : `${rC},${gC},${bC}`);
+            ctx.strokeStyle = `rgba(${rimCol},${((dp - .42) * 1.15).toFixed(2)})`;
             ctx.lineWidth = Math.max(1.1, lw * .26);
             ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
           }
@@ -204,9 +216,11 @@
 
     addEventListener("kjs:accent", e => {
       accentHex = (e.detail && e.detail.hex) || getAccentHex();
+      acc2Hex = (e.detail && e.detail.acc2) || getAcc2Hex();
       rgb = hexToRgb(accentHex);
       if (locked) drawOne(lockAt);
     });
+    new MutationObserver(() => { if (locked) drawOne(lockAt); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-th", "data-acc"] });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(hero);
     document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) wake(); });
     drawOne(performance.now());
@@ -271,14 +285,31 @@
       eq.width = eqW; eq.height = eqW / 2;
       const c = eq.getContext("2d");
       c.scale(eqW / 1024, eqW / 1024);
+      const k = getAccKey(), lh = isLightHero();
+      const [r2, g2, b2] = hexToRgb(acc2Hex);
       const g = c.createLinearGradient(0, 0, 0, 512);
-      g.addColorStop(0, "#383e47"); g.addColorStop(.38, "#16181c"); g.addColorStop(.55, "#050506"); g.addColorStop(1, "#000");
+      if (lh) {
+        /* High-contrast photographic studio box for bright archival paper hero */
+        g.addColorStop(0, "#f8f9fb"); g.addColorStop(.36, "#9aa2ae"); g.addColorStop(.52, "#15181e"); g.addColorStop(1, "#08090c");
+      } else {
+        g.addColorStop(0, "#383e47"); g.addColorStop(.38, "#16181c"); g.addColorStop(.55, "#050506"); g.addColorStop(1, "#000");
+      }
       c.fillStyle = g; c.fillRect(0, 0, 1024, 512);
       c.fillStyle = "#ffffff";
       c.fillRect(80, 44, 340, 125); c.fillRect(590, 28, 145, 240); c.fillRect(765, 290, 220, 82);
-      c.fillStyle = "rgba(238,238,232,.48)"; c.fillRect(380, 16, 175, 95);
-      c.fillStyle = hex; c.fillRect(0, 390, 1024, 46);
-      c.fillStyle = `rgba(${r},${gr},${b},.68)`; c.fillRect(0, 352, 1024, 14);
+      c.fillStyle = lh ? "rgba(10,12,16,.85)" : "rgba(238,238,232,.48)"; c.fillRect(380, 16, 175, 95);
+      if (k === "chrome") {
+        /* Pure liquid mirror chrome with subtle signal specular rim */
+        c.fillStyle = "#eceff4"; c.fillRect(0, 390, 1024, 44);
+        c.fillStyle = `rgba(${r},${gr},${b},.42)`; c.fillRect(0, 356, 1024, 12);
+      } else if (k === "titanium") {
+        c.fillStyle = "#c4cbd6"; c.fillRect(0, 390, 1024, 42);
+        c.fillStyle = `rgba(${r2},${g2},${b2},.46)`; c.fillRect(0, 352, 1024, 14);
+      } else {
+        c.fillStyle = hex; c.fillRect(0, 390, 1024, 46);
+        c.fillStyle = `rgba(${r},${gr},${b},.68)`; c.fillRect(0, 352, 1024, 14);
+        c.fillStyle = `rgba(${r2},${g2},${b2},.44)`; c.fillRect(0, 14, 1024, 24);
+      }
       const envTex = new THREE.CanvasTexture(eq);
       envTex.mapping = THREE.EquirectangularReflectionMapping;
       envTex.colorSpace = THREE.SRGBColorSpace;
@@ -538,6 +569,7 @@
     /* Dynamic Studio Accent Color Sync */
     addEventListener("kjs:accent", (e) => {
       accentHex = (e.detail && e.detail.hex) || getAccentHex();
+      acc2Hex = (e.detail && e.detail.acc2) || getAcc2Hex();
       LIME = parseInt(accentHex.replace("#", ""), 16) || 0xd4ff3a;
       const nc = new THREE.Color(LIME);
       [wire.material, polyCage.material, nodeMat, gCore.material, gHalo.material, reticle.material, satMat, shell.material, pulseMat].forEach(m => { if (m && m.color) m.color.copy(nc); });
@@ -552,8 +584,11 @@
       const gca = galGeo.attributes.color.array;
       for (let i = 0; i < GN; i++) { if (i % 2 === 0) { gca[i * 3] = nc.r; gca[i * 3 + 1] = nc.g; gca[i * 3 + 2] = nc.b; } }
       galGeo.attributes.color.needsUpdate = true;
+      halo.visible = !isLightHero();
       if (locked) renderer.render(scene, cam);
     });
+    halo.visible = !isLightHero();
+    new MutationObserver(() => { buildEnv(accentHex); halo.visible = !isLightHero(); if (locked) renderer.render(scene, cam); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-th"] });
 
     /* Interactive drag-to-spin with angular inertia + click-to-pulse shockwave */
     let dragging = false, dMoved = 0, lastDX = 0, lastDY = 0, spinY = 0, spinX = 0, velY = 0, velX = 0, pulseAt = -10;

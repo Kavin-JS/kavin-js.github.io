@@ -1,4 +1,4 @@
-/* Ultra interactive layer (v94):
+/* Ultra interactive layer (v101):
    - Service Worker registration
    - Hardware Web Audio UI Micro-Sounds (opt-in via footer Sound or S key)
    - Navbar Studio Accent Swatch Switcher (Electric Lime · Cyber Cyan · Signal Amber · Plasma Coral)
@@ -117,47 +117,111 @@
   }, { passive: true });
 
   /* =======================================================================
-     2. STUDIO ACCENT PALETTE ENGINE (Navbar Swatch Bar · Lime / Cyan / Amber / Coral)
+     2. STUDIO PALETTE ENGINE (Default: Liquid Chrome & Obsidian; hidden alternates)
      ======================================================================= */
   const ACCENTS = {
-    lime:  { hex: "#d4ff3a", dim: "#a3cc12", rgb: "212,255,58", name: "Electric Lime" },
-    cyan:  { hex: "#38f9ff", dim: "#00b8c4", rgb: "56,249,255", name: "Cyber Cyan" },
-    amber: { hex: "#ffb020", dim: "#cc8200", rgb: "255,176,32", name: "Signal Amber" },
-    coral: { hex: "#ff4d6d", dim: "#d42649", rgb: "255,77,109", name: "Plasma Coral" }
+    chrome:   { hex: "#ff5b2e", dim: "#e03600", rgb: "255,91,46",   ink: "#b82d00", acc2: "#eceff4", acc2Rgb: "236,239,244", ctBg: "#eceff4", ctInk: "#050506", name: "Liquid Chrome & Obsidian" },
+    titanium: { hex: "#c4cbd6", dim: "#8d96a6", rgb: "196,203,214", ink: "#2047b8", acc2: "#4d7dff", acc2Rgb: "77,125,255",  ctBg: "#d6dce6", ctInk: "#0a0b0e", name: "Raw Titanium & Steel" },
+    swiss:    { hex: "#ff563a", dim: "#c82216", rgb: "255,86,58",   ink: "#b82014", acc2: "#d4281b", acc2Rgb: "212,40,27",   ctBg: "#f6f4ed", ctInk: "#0a0d14", name: "Swiss Editorial Press" },
+    lime:     { hex: "#d4ff3a", dim: "#a3cc12", rgb: "212,255,58",  ink: "#4a6500", acc2: "#34f5c5", acc2Rgb: "52,245,197",  ctBg: "#d4ff3a", ctInk: "#08080b", name: "Electric Lime" }
   };
 
-  let curAccKey = "lime";
+  let curAccKey = "chrome";
   function setAccent(key, silent) {
-    const k = ACCENTS[key] ? key : "lime";
+    const k = ACCENTS[key] ? key : "chrome";
     const a = ACCENTS[k];
     curAccKey = k;
-    document.documentElement.style.setProperty("--lime", a.hex);
-    document.documentElement.style.setProperty("--lime-dim", a.dim);
-    document.documentElement.style.setProperty("--lime-rgb", a.rgb);
-    try { localStorage.setItem("kjs-acc", k); } catch (e) {}
+    const st = document.documentElement.style;
+    document.documentElement.dataset.acc = k;
+    st.setProperty("--lime", a.hex);
+    st.setProperty("--lime-dim", a.dim);
+    st.setProperty("--lime-rgb", a.rgb);
+    st.setProperty("--acc-ink", a.ink);
+    st.setProperty("--acc2", a.acc2);
+    st.setProperty("--acc2-rgb", a.acc2Rgb);
+    st.setProperty("--ct-bg", a.ctBg);
+    st.setProperty("--ct-ink", a.ctInk);
+    try { localStorage.setItem("kjs-pal", k); } catch (e) {}
     document.querySelectorAll(".nav-acc button[data-acc]").forEach(b => {
       const on = b.dataset.acc === k;
       b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-checked", on ? "true" : "false");
     });
-    dispatchEvent(new CustomEvent("kjs:accent", { detail: { key: k, hex: a.hex, rgb: a.rgb } }));
-    if (!silent) { playSfx("mode"); toast(`Accent → ${a.name}`); }
+    dispatchEvent(new CustomEvent("kjs:accent", { detail: { key: k, hex: a.hex, rgb: a.rgb, acc2: a.acc2, acc2Rgb: a.acc2Rgb, ctBg: a.ctBg, ctInk: a.ctInk } }));
+    if (!silent) { playSfx("mode"); toast(`Palette → ${a.name}`); }
   }
+
+  /* Dot-triggered floating palette menu (clean navbar at rest, 0% idle CPU) */
+  const palWrap = document.querySelector(".nav-pal");
+  const palDot = palWrap && palWrap.querySelector(".nav-dot");
+  const palMenu = palWrap && palWrap.querySelector(".nav-acc");
+
+  function closePal(refocus) {
+    if (!palMenu || palMenu.hidden) return;
+    palMenu.classList.remove("open");
+    palMenu.hidden = true;
+    palMenu.style.left = "";
+    palMenu.style.right = "";
+    if (palDot) {
+      palDot.setAttribute("aria-expanded", "false");
+      if (refocus) palDot.focus({ preventScroll: true });
+    }
+  }
+
+  function openPal() {
+    if (!palMenu || !palDot) return;
+    palMenu.hidden = false;
+    palMenu.style.left = "0px";
+    palMenu.style.right = "auto";
+    const r = palMenu.getBoundingClientRect();
+    if (r.right > innerWidth - 10) {
+      palMenu.style.left = `${Math.round((innerWidth - 10) - r.right)}px`;
+    } else if (r.left < 10) {
+      palMenu.style.left = `${Math.round(10 - r.left)}px`;
+    }
+    const r2 = palMenu.getBoundingClientRect();
+    if (r2.left < 10) palMenu.style.left = `${Math.round(parseFloat(palMenu.style.left || "0") + (10 - r2.left))}px`;
+    requestAnimationFrame(() => palMenu.classList.add("open"));
+    palDot.setAttribute("aria-expanded", "true");
+    playSfx("click");
+  }
+
+  if (palDot && palMenu) {
+    palDot.addEventListener("click", e => {
+      e.stopPropagation();
+      if (palMenu.hidden) openPal(); else closePal(false);
+    });
+    document.addEventListener("pointerdown", e => {
+      if (!palMenu.hidden && !palWrap.contains(e.target)) closePal(false);
+    }, { passive: true });
+    addEventListener("keydown", e => {
+      if (e.key === "Escape" && !palMenu.hidden) { e.preventDefault(); closePal(true); }
+    });
+    addEventListener("resize", () => closePal(false));
+    addEventListener("scroll", () => closePal(false), { passive: true });
+  }
+
   document.querySelectorAll(".nav-acc button[data-acc]").forEach(b => {
-    b.addEventListener("click", () => setAccent(b.dataset.acc));
+    b.addEventListener("click", e => {
+      e.stopPropagation();
+      setAccent(b.dataset.acc);
+      closePal(false);
+    });
   });
   try {
-    const savedAcc = localStorage.getItem("kjs-acc");
-    setAccent(savedAcc && ACCENTS[savedAcc] ? savedAcc : "lime", true);
-  } catch (e) { setAccent("lime", true); }
+    const qp = (new URLSearchParams(location.search).get("palette") || "").toLowerCase();
+    const savedAcc = ACCENTS[qp] ? qp : localStorage.getItem("kjs-pal");
+    setAccent(savedAcc && ACCENTS[savedAcc] ? savedAcc : "chrome", true);
+  } catch (e) { setAccent("chrome", true); }
   window.__setAccent = setAccent;
+  window.__setPalette = setAccent;
 
   /* =======================================================================
      3. CONTEXTUAL CURSOR RETICLE + CLICK SHOCKWAVE + COPY CONFETTI
      ======================================================================= */
   function spawnConfetti(x, y) {
     if (RM) return;
-    const acc = ACCENTS[curAccKey] || ACCENTS.lime;
+    const acc = ACCENTS[curAccKey] || ACCENTS.chrome;
     const cols = [acc.hex, "#08080b", "#f3f2ed", acc.dim];
     for (let i = 0; i < 16; i++) {
       const p = document.createElement("i");
@@ -312,7 +376,7 @@
     document.body.append(rcv);
     const rctx = rcv.getContext("2d");
     let RW = 1, RH = 1, rraf = 0;
-    let trailRgb = (ACCENTS[curAccKey] || ACCENTS.lime).rgb;
+    let trailRgb = (ACCENTS[curAccKey] || ACCENTS.chrome).rgb;
     addEventListener("kjs:accent", (e) => { if (e.detail && e.detail.rgb) trailRgb = e.detail.rgb; });
     const pts = [];
     function rSize() {

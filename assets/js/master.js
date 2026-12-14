@@ -1,4 +1,4 @@
-/* Kavin JS · Studio Interactions & Motion Suite (v94):
+/* Kavin JS · Studio Interactions & Motion Suite (v101):
    - URL Personalization (?for=Company) & Dynamic Tab-Title
    - Variable-Font Weight Hover Wave (Inter wght 100-900)
    - Keyboard Navigation (j/k, [/], 0, A) & Typed-Word Easter Eggs
@@ -372,11 +372,26 @@
       if (window.__heroBurst) window.__heroBurst();
       if (window.__sfx) window.__sfx("chime");
       notify("🚀 SHIPPING MODE · 8 Live Labs & Systems Ready");
+    } else if (wordBuf.endsWith("chrome")) {
+      wordBuf = "";
+      if (window.__setAccent) window.__setAccent("chrome", true);
+      flashAccentPulse();
+      notify("Palette → Liquid Chrome & Obsidian");
+    } else if (wordBuf.endsWith("titanium")) {
+      wordBuf = "";
+      if (window.__setAccent) window.__setAccent("titanium", true);
+      flashAccentPulse();
+      notify("Palette → Raw Titanium & Steel");
+    } else if (wordBuf.endsWith("swiss")) {
+      wordBuf = "";
+      if (window.__setAccent) window.__setAccent("swiss", true);
+      flashAccentPulse();
+      notify("Palette → Swiss Editorial Press");
     } else if (wordBuf.endsWith("lime")) {
       wordBuf = "";
-      if (window.__setAccent) window.__setAccent("lime");
+      if (window.__setAccent) window.__setAccent("lime", true);
       flashAccentPulse();
-      notify("⚡ ELECTRIC LIME LOCKED · #D4FF3A");
+      notify("Palette → Electric Lime");
     } else if (wordBuf.endsWith("lando")) {
       wordBuf = "";
       flashAccentPulse();

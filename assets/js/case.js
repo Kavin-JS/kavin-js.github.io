@@ -26,7 +26,7 @@ if(fine){
   if(!th||!window.Fluid)return;
   Fluid({
     host:th,cv:th.querySelector("canvas"),start:"vis",
-    liquid:()=>((getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"212,255,58").split(",").map(n=>(+n||0)/255)),
+    liquid:()=>((getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"255,91,46").split(",").map(n=>(+n||0)/255)),
     key:()=>"obs",
     bg:()=>[.035,.039,.055],
     draw(tx,W,H){
@@ -62,8 +62,8 @@ if(fine){
   let W=1,H=1,dpr=1,vis=true,raf=0,mx=-999,my=-999;
   const lowMem=(navigator.deviceMemory&&navigator.deviceMemory<=4)||innerWidth<860;
   const N=lowMem?20:42;
-  let cRgb=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"212,255,58";
-  let cHex=getComputedStyle(document.documentElement).getPropertyValue("--lime").trim()||"#d4ff3a";
+  let cRgb=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"255,91,46";
+  let cHex=getComputedStyle(document.documentElement).getPropertyValue("--lime").trim()||"#ff5b2e";
   addEventListener("kjs:accent",e=>{if(e.detail&&e.detail.rgb)cRgb=e.detail.rgb;if(e.detail&&e.detail.hex)cHex=e.detail.hex});
   const pts=Array.from({length:N},(_,i)=>({
     x:Math.random(),y:Math.random(),

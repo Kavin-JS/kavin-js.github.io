@@ -1,4 +1,4 @@
-/* Kavin JS · Studio Showcase Suite (v94):
+/* Kavin JS · Studio Showcase Suite (v101):
    1. Section 01: Dual Track — Interactive "On Track / Off Track" Split Showcase (#track)
    2. Section 03: Unified Selected Projects — 3D Cover-Flow Archive with Edition / Livery Tags + 3D Orbit (#work-cf)
    */
@@ -235,7 +235,9 @@
     }
 
     function renderDeck(filter) {
-      list = filter === "all" ? ALL_PROJECTS.slice() : ALL_PROJECTS.filter(p => p.cat === filter);
+      list = filter === "all" ? ALL_PROJECTS.slice() : (filter === "top" ? ALL_PROJECTS.slice(0, 3) : ALL_PROJECTS.filter(p => p.cat === filter));
+      const wSpan = $("#w-span");
+      if (wSpan) wSpan.textContent = `01 — ${String(list.length).padStart(2, "0")}`;
       pos = 0; target = 0; lastIdx = -1;
       host.innerHTML =
         `<div class="cf-wrap">` +
@@ -335,7 +337,7 @@
     });
 
     addEventListener("resize", () => { if (cards.length) layout(); });
-    renderDeck("all");
+    renderDeck("top");
   })();
 
 

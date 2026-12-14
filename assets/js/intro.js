@@ -1,4 +1,4 @@
-/* Kavin JS · Nolan-Inspired IMAX Cinema Title Sequence (v94)
+/* Kavin JS · Nolan-Inspired IMAX Cinema Title Sequence (v101)
    5-Act Personal Film (~11.6s) — Interstellar Gargantua Horizon + Inception Folding Corridors
    + Tenet Dual Forward/Inverted Timecode & Mid-Film Entropy Reversal + 70mm IMAX Expansion.
    Zero WebGL clash, valid document.body mount, mobile-first DPR & 4GB RAM safe. */
@@ -15,13 +15,17 @@
   var SC = [0, 2.2, 4.8, 7.45, 9.65, 99];
   var ACTS = ["I · PROLOGUE", "II · THE ARCHITECT", "III · THE CONSTRUCT", "IV · INVERSION", "V · 70MM IMAX"];
   var ACC_MAP = {
-    lime:  { hex: "#d4ff3a", rgb: "212,255,58", inv: "#38f9ff", invRgb: "56,249,255" },
-    cyan:  { hex: "#38f9ff", rgb: "56,249,255", inv: "#ffb020", invRgb: "255,176,32" },
-    amber: { hex: "#ffb020", rgb: "255,176,32", inv: "#38f9ff", invRgb: "56,249,255" },
-    coral: { hex: "#ff4d6d", rgb: "255,77,109", inv: "#38f9ff", invRgb: "56,249,255" }
+    chrome:   { hex: "#ff5b2e", rgb: "255,91,46",   inv: "#eceff4", invRgb: "236,239,244" },
+    titanium: { hex: "#c4cbd6", rgb: "196,203,214", inv: "#4d7dff", invRgb: "77,125,255" },
+    swiss:    { hex: "#ff563a", rgb: "255,86,58",   inv: "#f6f4ed", invRgb: "246,244,237" },
+    lime:     { hex: "#d4ff3a", rgb: "212,255,58",  inv: "#34f5c5", invRgb: "52,245,197" }
   };
-  var accKey = "lime"; try { accKey = localStorage.getItem("kjs-acc") || "lime"; } catch (e) {}
-  var ACC = ACC_MAP[accKey] || ACC_MAP.lime;
+  var accKey = "chrome";
+  try {
+    var qpAcc = (new URLSearchParams(location.search).get("palette") || "").toLowerCase();
+    accKey = ACC_MAP[qpAcc] ? qpAcc : (localStorage.getItem("kjs-pal") || "chrome");
+  } catch (e) {}
+  var ACC = ACC_MAP[accKey] || ACC_MAP.chrome;
   var company = "";
   try { company = (new URLSearchParams(location.search).get("for") || "").replace(/[^a-zA-Z0-9 .&+-]/g, "").trim().slice(0, 28); } catch (e) {}
 
