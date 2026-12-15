@@ -15,7 +15,7 @@ Zero build step, zero npm dependencies, and zero third-party tracking—plain se
 | :--- | :--- |
 | **IMAX Cinema Intro (`assets/js/intro.js`)** | 5-act Christopher Nolan-inspired title sequence (*Interstellar* Gargantua accretion horizon, *Inception* folding tesseract grids, *Tenet* forward/inverted dual timecodes + mid-film entropy reversal, 70mm IMAX bar expansion, and opt-in watch-tick + BRAAAM/organ Web Audio score). Plays once per session; replay via `/?intro` or skip via `/?nointro`. |
 | **3D Studio Hero (`assets/js/hero3d.js`)** | 4 switchable 3D forms (`01 Knot`, `02 Lattice`, `03 Gyro`, `04 Galaxy`), 3 finishes (`Chrome`, `Wire HUD`, `Obsidian`), `Burst ✳`, `Lock ⏸` (`L`), and a calm orbital stamp (`.badge`). Uses full **Three.js r169** with live palette-synced PMREM chrome reflections on desktops and an instant zero-dependency **Canvas2D 3D engine** on phones / `<= 4 GB` RAM devices. |
-| **Navbar & Dot Palette Picker (`assets/js/ultra.js`)** | **Liquid Chrome & Obsidian** default palette with a clean **dot-triggered palette menu** beside the IST clock (`Liquid Chrome & Obsidian`, `Raw Titanium & Steel`, `Swiss Editorial Press`, `Electric Lime`), sliding active nav pill, animated micro-tooltips, `30s Brief` modal (`T`), and circular View Transition Light/Dark toggle (`◐`). |
+| **Navbar & Dot Palette Picker (`assets/js/ultra.js`)** | **Adaptive Studio Default** (Bright Mode = **Raw Titanium & Steel**, Dark Mode = **Swiss Editorial Press**) paired with a **dot-triggered palette picker** beside the IST clock (`Titanium · Swiss`, `Iron Man`, `Captain America`, `Precision Emerald`, `Carbon & Cadmium`) with an on-demand **Tempered Glass Break** shatter transition (+ Web Audio glass SFX when Sound is on), sliding active nav pill, animated micro-tooltips, `30s Brief` modal (`T`), and circular View Transition Light/Dark toggle (`◐`). |
 | **`01` Dual Track (`#track`)** | Interactive **ON TRACK** (AI/RAG, FastAPI, IEEE semantic caching research) vs. **OFF TRACK** (AMCFOSS PR Lead, CachyOS Linux, creative web craft) split showcase with topographic contours and staggered parallax moments. |
 | **`02` About (`#about`)** | Scroll-scrubbed statement illumination, self-drawing calligraphic `Kavin JS` signature (click to replay), framed portrait with subtle inner-crop parallax, and verified highlights. |
 | **`03` Selected Projects (`#work`)** | Unified **Build Archive 3D Cover-Flow** across 8 engineered systems defaulting to **`Flagship (3)`** (`RagForge`, `AIKA`, `StyleMind AI`) plus `All (8)`, `AI & RAG`, `Systems & IoT`, `Algorithms & FP`, collector edition tags, and on-demand **3D Architecture Orbit Explorer** (`assets/js/arch3d.js`). |
@@ -39,7 +39,7 @@ Then open:
 * **Main site:** `http://localhost:8000`
 * **Replay Nolan IMAX intro:** `http://localhost:8000/?intro`
 * **Skip intro directly:** `http://localhost:8000/?nointro`
-* **Preview specific palette:** `http://localhost:8000/?palette=chrome|titanium|swiss|lime`
+* **Preview specific palette:** `http://localhost:8000/?palette=studio|ironman|cap|emerald|cadmium`
 * **Personalized recruiter link:** `http://localhost:8000/?for=CompanyName`
 
 On Windows, use `py -m http.server 8000` if `python3` is unavailable.
@@ -53,7 +53,7 @@ KJS_Portfolio/
 ├── index.html                  # Home page (6 unified sections + 30s Brief dialog)
 ├── 404.html                    # Custom 404 page with interactive fluid title
 ├── CNAME                       # Custom domain (kavinjs.me)
-├── sw.js                       # Service Worker (kjs-v101 · Network-First HTML, SWR assets)
+├── sw.js                       # Service Worker (kjs-v105 · Network-First HTML, SWR assets)
 ├── robots.txt / sitemap.xml    # Search indexing metadata & archived-subpath disallow rules
 ├── site.webmanifest            # PWA icons & theme config
 ├── README.md                   # Project documentation (this file)
@@ -70,9 +70,10 @@ KJS_Portfolio/
 │   └── dsa.html
 └── assets/
     ├── css/
-    │   ├── v2.css              # Core design system, 4 palettes, responsive & mobile rules
+    │   ├── v2.css              # Core design system, 5 palettes, responsive & mobile rules
     │   ├── sheet.css           # Drafting-paper grid & section title stamps
-    │   └── case.css            # Case study & interactive lab styles
+    │   ├── case.css            # Case study & interactive lab styles
+    │   └── mobile.css          # Dedicated mobile layout layer (media <= 740px; desktop untouched)
     ├── fonts/                  # Self-hosted Inter (variable) & JetBrains Mono WOFF2
     ├── img/                    # Portrait (WebP/JPG), OG preview, icons, tiled film grain
     ├── vendor/
@@ -101,12 +102,12 @@ KJS_Portfolio/
 ## Deploying to GitHub Pages
 
 1. Copy the contents of `KJS_Portfolio/` into the root of `Kavin-JS/kavin-js.github.io` (preserving `CNAME` set to `kavinjs.me`).
-2. Bump `?v=101` query strings and `CACHE = "kjs-v101"` in `sw.js` whenever updating cached assets.
+2. Bump `?v=105` query strings and `CACHE = "kjs-v105"` in `sw.js` whenever updating cached assets.
 3. Commit and push to `main`:
 
 ```bash
 git add -A
-git commit -m "Deploy KJS_Portfolio (Liquid Chrome default, calm badge, clean CSS/JS)"
+git commit -m "Deploy KJS_Portfolio (Titanium Light / Swiss Dark default, Iron Man & Captain America palettes)"
 git push origin main
 ```
 

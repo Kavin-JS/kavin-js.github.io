@@ -1,4 +1,4 @@
-/* Kavin JS · Studio Showcase Suite (v101):
+/* Kavin JS · Studio Showcase Suite (v105):
    1. Section 01: Dual Track — Interactive "On Track / Off Track" Split Showcase (#track)
    2. Section 03: Unified Selected Projects — 3D Cover-Flow Archive with Edition / Livery Tags + 3D Orbit (#work-cf)
    */

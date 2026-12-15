@@ -1,4 +1,4 @@
-/* Ultra interactive layer (v101):
+/* Ultra interactive layer (v105):
    - Service Worker registration
    - Hardware Web Audio UI Micro-Sounds (opt-in via footer Sound or S key)
    - Navbar Studio Accent Swatch Switcher (Electric Lime · Cyber Cyan · Signal Amber · Plasma Coral)
@@ -77,6 +77,35 @@
           g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(0.04, st + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, st + 0.14);
           o.connect(g); g.connect(ctx.destination); o.start(st); o.stop(st + 0.16);
         });
+      } else if (type === "shatter") {
+        /* Crisp impact crack burst (filtered noise) */
+        const len = Math.floor(ctx.sampleRate * 0.09);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = "highpass"; hp.frequency.value = 1900;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.11, t);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.088);
+        src.connect(hp); hp.connect(ng); ng.connect(ctx.destination);
+        src.start(t);
+        /* Staggered crystalline glass shard pings */
+        [2480, 3190, 3920, 4650, 5280, 3540, 6120].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          const st = t + 0.015 + i * 0.022 + Math.random() * 0.014;
+          const dur = 0.065 + Math.random() * 0.075;
+          o.type = i % 2 === 0 ? "sine" : "triangle";
+          o.frequency.setValueAtTime(f + (Math.random() - 0.5) * 260, st);
+          o.frequency.exponentialRampToValueAtTime(f * 0.88, st + dur);
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.linearRampToValueAtTime(0.026 / (1 + i * 0.12), st + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(st); o.stop(st + dur + 0.01);
+        });
       }
     } catch (e) {}
   }
@@ -117,19 +146,259 @@
   }, { passive: true });
 
   /* =======================================================================
-     2. STUDIO PALETTE ENGINE (Default: Liquid Chrome & Obsidian; hidden alternates)
+     2. STUDIO PALETTE ENGINE (Default: Bright = Raw Titanium & Steel · Dark = Swiss Editorial Press)
      ======================================================================= */
+  const STUDIO_MODES = {
+    light: { hex: "#c4cbd6", dim: "#8d96a6", rgb: "196,203,214", ink: "#2047b8", acc2: "#4d7dff", acc2Rgb: "77,125,255",  ctBg: "#d6dce6", ctInk: "#0a0b0e", name: "Raw Titanium & Steel" },
+    dark:  { hex: "#ff563a", dim: "#c82216", rgb: "255,86,58",   ink: "#b82014", acc2: "#ff8a6e", acc2Rgb: "255,138,110", ctBg: "#f6f4ed", ctInk: "#0a0d14", name: "Swiss Editorial Press" }
+  };
   const ACCENTS = {
-    chrome:   { hex: "#ff5b2e", dim: "#e03600", rgb: "255,91,46",   ink: "#b82d00", acc2: "#eceff4", acc2Rgb: "236,239,244", ctBg: "#eceff4", ctInk: "#050506", name: "Liquid Chrome & Obsidian" },
-    titanium: { hex: "#c4cbd6", dim: "#8d96a6", rgb: "196,203,214", ink: "#2047b8", acc2: "#4d7dff", acc2Rgb: "77,125,255",  ctBg: "#d6dce6", ctInk: "#0a0b0e", name: "Raw Titanium & Steel" },
-    swiss:    { hex: "#ff563a", dim: "#c82216", rgb: "255,86,58",   ink: "#b82014", acc2: "#d4281b", acc2Rgb: "212,40,27",   ctBg: "#f6f4ed", ctInk: "#0a0d14", name: "Swiss Editorial Press" },
-    lime:     { hex: "#d4ff3a", dim: "#a3cc12", rgb: "212,255,58",  ink: "#4a6500", acc2: "#34f5c5", acc2Rgb: "52,245,197",  ctBg: "#d4ff3a", ctInk: "#08080b", name: "Electric Lime" }
+    studio:  { adaptive: true, name: "Titanium · Swiss" },
+    ironman: { hex: "#f5b82e", dim: "#c98a00", rgb: "245,184,46",  ink: "#a81919", acc2: "#ff463a", acc2Rgb: "255,70,58",   ctBg: "#f2cf74", ctInk: "#0e0809", name: "Iron Man" },
+    cap:     { hex: "#68a4ff", dim: "#2b6be6", rgb: "104,164,255", ink: "#183c8c", acc2: "#f04452", acc2Rgb: "240,68,82",   ctBg: "#dce6f5", ctInk: "#070b14", name: "Captain America" },
+    emerald: { hex: "#34d88f", dim: "#009e60", rgb: "52,216,143",  ink: "#086640", acc2: "#66e8b8", acc2Rgb: "102,232,184", ctBg: "#d5ebe0", ctInk: "#080d0b", name: "Precision Emerald" },
+    cadmium: { hex: "#f5c400", dim: "#c49b00", rgb: "245,196,0",   ink: "#7c5800", acc2: "#ff8f24", acc2Rgb: "255,143,36",  ctBg: "#f2cf46", ctInk: "#0b0b0d", name: "Carbon & Cadmium" }
   };
 
-  let curAccKey = "chrome";
-  function setAccent(key, silent) {
-    const k = ACCENTS[key] ? key : "chrome";
-    const a = ACCENTS[k];
+  let curAccKey = "studio";
+  function resolvePalette(key) {
+    const k = ACCENTS[key] ? key : "studio";
+    if (k === "studio") {
+      const dark = document.documentElement.dataset.th === "dark";
+      return { k, ...(dark ? STUDIO_MODES.dark : STUDIO_MODES.light), modeKey: dark ? "swiss" : "titanium" };
+    }
+    return { k, ...ACCENTS[k], modeKey: k };
+  }
+
+  /* On-demand Tempered Glass Break Transition (0% idle CPU, 4GB RAM safe, auto-teardown) */
+  let shatterState = null;
+  function stopShatter() {
+    if (!shatterState) return;
+    cancelAnimationFrame(shatterState.raf);
+    try {
+      shatterState.cv.width = 0;
+      shatterState.cv.height = 0;
+      shatterState.cv.remove();
+    } catch (e) {}
+    shatterState = null;
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopShatter(); });
+
+  function triggerGlassBreak(ox, oy, prevPal, nextPal) {
+    if (RM || window.__perfLite || document.hidden) return;
+    stopShatter();
+    const W = innerWidth || 1, H = innerHeight || 1;
+    const lowMem = W < 768 || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    const dpr = Math.min(devicePixelRatio || 1, lowMem ? 1.0 : 1.25);
+
+    const cv = document.createElement("canvas");
+    cv.id = "kjs-shatter";
+    cv.setAttribute("aria-hidden", "true");
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none;display:block";
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    document.body.append(cv);
+
+    const cx0 = Number.isFinite(ox) ? Math.max(24, Math.min(W - 24, ox)) : W * 0.5;
+    const cy0 = Number.isFinite(oy) ? Math.max(24, Math.min(H - 24, oy)) : Math.min(H * 0.22, 160);
+    const maxR = Math.hypot(Math.max(cx0, W - cx0), Math.max(cy0, H - cy0)) + 48;
+
+    const SEGS = lowMem ? 9 : 12;
+    const RINGS = lowMem ? 3 : 4;
+    const ringFrac = lowMem ? [0.22, 0.56, 1.05] : [0.16, 0.38, 0.70, 1.06];
+
+    /* Build radial-concentric jagged fracture mesh centered on impact point */
+    const baseAngles = [];
+    for (let s = 0; s < SEGS; s++) {
+      baseAngles.push((s / SEGS) * Math.PI * 2 + (Math.random() - 0.5) * (Math.PI / SEGS) * 0.58);
+    }
+    const grid = [];
+    for (let r = 0; r < RINGS; r++) {
+      const row = [];
+      const rad = maxR * ringFrac[r];
+      for (let s = 0; s < SEGS; s++) {
+        const ang = baseAngles[s] + (Math.random() - 0.5) * (r === 0 ? 0.14 : 0.2);
+        const rr = rad * (0.86 + Math.random() * 0.28);
+        row.push([cx0 + Math.cos(ang) * rr, cy0 + Math.sin(ang) * rr]);
+      }
+      grid.push(row);
+    }
+
+    const darkBg = document.documentElement.dataset.th === "dark" || scrollY < H * 0.85;
+    const prevRgb = (prevPal && prevPal.rgb) || "196,203,214";
+    const nextRgb = (nextPal && nextPal.rgb) || "255,86,58";
+    const nextHex = (nextPal && nextPal.hex) || "#ff563a";
+
+    /* Precompute local-space shard polygons + blast physics (zero per-frame alloc) */
+    const shards = [];
+    function pushShard(pts, ringIdx) {
+      let mx = 0, my = 0;
+      for (let i = 0; i < pts.length; i++) { mx += pts[i][0]; my += pts[i][1]; }
+      mx /= pts.length; my /= pts.length;
+      const local = pts.map(p => [p[0] - mx, p[1] - my]);
+      const dx = mx - cx0, dy = my - cy0;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist, uy = dy / dist;
+      const blast = (lowMem ? 240 : 310) + (1 - Math.min(1, dist / maxR)) * 340 + Math.random() * 160;
+      shards.push({
+        x: mx, y: my, pts: local,
+        vx: ux * blast + (Math.random() - 0.5) * 140,
+        vy: uy * blast - 95 - Math.random() * 140,
+        rot: 0, vrot: (Math.random() - 0.5) * 6.8,
+        tumble: Math.random() * Math.PI, vtumble: 4.5 + Math.random() * 5.2,
+        delay: 0.088 + ringIdx * 0.02 + Math.random() * 0.022,
+        tint: 0.07 + Math.random() * 0.10,
+        baseAlpha: (darkBg ? 0.54 : 0.44) + Math.random() * 0.14
+      });
+    }
+
+    for (let s = 0; s < SEGS; s++) {
+      const s2 = (s + 1) % SEGS;
+      pushShard([[cx0, cy0], grid[0][s], grid[0][s2]], 0);
+      for (let r = 1; r < RINGS; r++) {
+        pushShard([grid[r - 1][s], grid[r][s], grid[r][s2], grid[r - 1][s2]], r);
+      }
+    }
+
+    const CRACK_DUR = 0.115;
+    const TOTAL_DUR = lowMem ? 0.72 : 0.80;
+    const t0 = performance.now();
+    let prevT = t0;
+    const state = { cv, raf: 0 };
+    shatterState = state;
+
+    function drawFrame(now) {
+      if (shatterState !== state) return;
+      const elapsed = (now - t0) / 1000;
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevT) / 1000));
+      prevT = now;
+
+      if (elapsed >= TOTAL_DUR) { stopShatter(); return; }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      if (elapsed < CRACK_DUR) {
+        /* Stage 1: Impact flash + spiderweb glass fracture lines snapping outward */
+        const k = elapsed / CRACK_DUR;
+        const paneAlpha = (darkBg ? 0.48 : 0.36) * (1 - k * 0.25);
+        ctx.fillStyle = darkBg ? `rgba(10,12,18,${paneAlpha.toFixed(3)})` : `rgba(242,244,248,${paneAlpha.toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Subtle previous-accent glass tint wash */
+        ctx.fillStyle = `rgba(${prevRgb},${(0.10 * (1 - k * 0.3)).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Radial shockwave impact ring */
+        const rWave = 14 + k * Math.min(W, H) * 0.38;
+        ctx.strokeStyle = `rgba(${nextRgb},${((1 - k * 0.55) * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(cx0, cy0, rWave, 0, Math.PI * 2); ctx.stroke();
+
+        /* White-hot spiderweb fracture rays & concentric rings */
+        const reach = Math.min(RINGS, Math.ceil((k * 1.15) * RINGS));
+        ctx.lineCap = "round";
+        ctx.strokeStyle = `rgba(255,255,255,${(0.75 + k * 0.2).toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let s = 0; s < SEGS; s++) {
+          ctx.moveTo(cx0, cy0);
+          for (let r = 0; r < reach; r++) ctx.lineTo(grid[r][s][0], grid[r][s][1]);
+        }
+        for (let r = 0; r < reach; r++) {
+          ctx.moveTo(grid[r][0][0], grid[r][0][1]);
+          for (let s = 1; s <= SEGS; s++) ctx.lineTo(grid[r][s % SEGS][0], grid[r][s % SEGS][1]);
+        }
+        ctx.stroke();
+
+        /* Impact core star flash */
+        const grd = ctx.createRadialGradient(cx0, cy0, 0, cx0, cy0, 96);
+        grd.addColorStop(0, "rgba(255,255,255,.92)");
+        grd.addColorStop(0.28, `rgba(${nextRgb},.55)`);
+        grd.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grd;
+        ctx.beginPath(); ctx.arc(cx0, cy0, 96, 0, Math.PI * 2); ctx.fill();
+      } else {
+        /* Stage 2: Detached tempered glass shards bursting outward & falling under gravity */
+        const p2 = (elapsed - CRACK_DUR) / (TOTAL_DUR - CRACK_DUR);
+        const fade = p2 > 0.55 ? Math.max(0, 1 - (p2 - 0.55) / 0.45) : 1;
+
+        for (let i = 0; i < shards.length; i++) {
+          const sh = shards[i];
+          const age = elapsed - sh.delay;
+          if (age > 0) {
+            sh.vy += 1820 * dt;
+            sh.vx *= (1 - 0.85 * dt);
+            sh.x += sh.vx * dt;
+            sh.y += sh.vy * dt;
+            sh.rot += sh.vrot * dt;
+            sh.tumble += sh.vtumble * dt;
+          }
+          if (sh.y > H + 260 || sh.x < -260 || sh.x > W + 260) continue;
+
+          const glint = age > 0 ? Math.pow(Math.abs(Math.sin(sh.tumble)), 3) : 0;
+          const sy = age > 0 ? (0.38 + 0.62 * Math.abs(Math.cos(sh.tumble))) : 1;
+
+          ctx.save();
+          ctx.translate(sh.x, sh.y);
+          ctx.rotate(sh.rot);
+          ctx.scale(1, sy);
+
+          ctx.beginPath();
+          ctx.moveTo(sh.pts[0][0], sh.pts[0][1]);
+          for (let j = 1; j < sh.pts.length; j++) ctx.lineTo(sh.pts[j][0], sh.pts[j][1]);
+          ctx.closePath();
+
+          /* Glass shard body (smoked glass + brief light-catching specular flash) */
+          const bodyA = sh.baseAlpha * fade;
+          if (glint > 0.52) {
+            ctx.fillStyle = `rgba(255,255,255,${((glint - 0.35) * 0.58 * fade).toFixed(3)})`;
+          } else {
+            ctx.fillStyle = darkBg
+              ? `rgba(14,17,24,${bodyA.toFixed(3)})`
+              : `rgba(244,246,250,${bodyA.toFixed(3)})`;
+          }
+          ctx.fill();
+
+          /* Subtle old-theme glass tint */
+          ctx.fillStyle = `rgba(${prevRgb},${(sh.tint * fade).toFixed(3)})`;
+          ctx.fill();
+
+          /* Razor-sharp specular glass fracture bevel */
+          ctx.strokeStyle = i % 3 === 0
+            ? `rgba(${nextRgb},${(0.68 * fade).toFixed(3)})`
+            : `rgba(255,255,255,${(0.72 * fade).toFixed(3)})`;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        /* Lingering faint impact ring fade */
+        if (p2 < 0.28) {
+          const rf = 1 - p2 / 0.28;
+          ctx.strokeStyle = nextHex;
+          ctx.globalAlpha = rf * 0.45;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(cx0, cy0, 14 + (1 + p2 * 2.2) * Math.min(W, H) * 0.38, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      state.raf = requestAnimationFrame(drawFrame);
+    }
+    state.raf = requestAnimationFrame(drawFrame);
+  }
+  window.__glassBreak = triggerGlassBreak;
+
+  function setAccent(key, silent, opts) {
+    const prevKey = curAccKey;
+    const prevPal = resolvePalette(prevKey);
+    const a = resolvePalette(key);
+    const k = a.k;
+    const changed = k !== prevKey;
     curAccKey = k;
     const st = document.documentElement.style;
     document.documentElement.dataset.acc = k;
@@ -141,15 +410,32 @@
     st.setProperty("--acc2-rgb", a.acc2Rgb);
     st.setProperty("--ct-bg", a.ctBg);
     st.setProperty("--ct-ink", a.ctInk);
-    try { localStorage.setItem("kjs-pal", k); } catch (e) {}
+    try { localStorage.setItem("kjs-pal2", k); } catch (e) {}
     document.querySelectorAll(".nav-acc button[data-acc]").forEach(b => {
       const on = b.dataset.acc === k;
       b.classList.toggle("on", on);
       b.setAttribute("aria-checked", on ? "true" : "false");
     });
-    dispatchEvent(new CustomEvent("kjs:accent", { detail: { key: k, hex: a.hex, rgb: a.rgb, acc2: a.acc2, acc2Rgb: a.acc2Rgb, ctBg: a.ctBg, ctInk: a.ctInk } }));
-    if (!silent) { playSfx("mode"); toast(`Palette → ${a.name}`); }
+    dispatchEvent(new CustomEvent("kjs:accent", { detail: { key: k, modeKey: a.modeKey, hex: a.hex, rgb: a.rgb, acc2: a.acc2, acc2Rgb: a.acc2Rgb, ctBg: a.ctBg, ctInk: a.ctInk } }));
+    if (!silent) {
+      const wantShatter = (opts && opts.shatter !== undefined) ? opts.shatter : changed;
+      if (wantShatter) {
+        let ox = opts && opts.x, oy = opts && opts.y;
+        if (!Number.isFinite(ox) || !Number.isFinite(oy)) {
+          const dot = document.querySelector(".nav-dot");
+          const dr = dot && dot.getBoundingClientRect();
+          if (dr && dr.width) { ox = dr.left + dr.width * 0.5; oy = dr.top + dr.height * 0.5; }
+        }
+        triggerGlassBreak(ox, oy, prevPal, a);
+        playSfx("shatter");
+      } else {
+        playSfx("mode");
+      }
+      if (!(opts && opts.noToast)) toast(`Palette → ${a.name}`);
+    }
   }
+  const syncPalette = () => setAccent(curAccKey, true);
+  window.__syncPalette = syncPalette;
 
   /* Dot-triggered floating palette menu (clean navbar at rest, 0% idle CPU) */
   const palWrap = document.querySelector(".nav-pal");
@@ -204,15 +490,18 @@
   document.querySelectorAll(".nav-acc button[data-acc]").forEach(b => {
     b.addEventListener("click", e => {
       e.stopPropagation();
-      setAccent(b.dataset.acc);
+      const r = b.getBoundingClientRect();
+      const ox = e.clientX || (r.left + r.width * 0.5);
+      const oy = e.clientY || (r.top + r.height * 0.5);
       closePal(false);
+      setAccent(b.dataset.acc, false, { x: ox, y: oy });
     });
   });
   try {
     const qp = (new URLSearchParams(location.search).get("palette") || "").toLowerCase();
-    const savedAcc = ACCENTS[qp] ? qp : localStorage.getItem("kjs-pal");
-    setAccent(savedAcc && ACCENTS[savedAcc] ? savedAcc : "chrome", true);
-  } catch (e) { setAccent("chrome", true); }
+    const savedAcc = ACCENTS[qp] ? qp : localStorage.getItem("kjs-pal2");
+    setAccent(savedAcc && ACCENTS[savedAcc] ? savedAcc : "studio", true);
+  } catch (e) { setAccent("studio", true); }
   window.__setAccent = setAccent;
   window.__setPalette = setAccent;
 
@@ -221,7 +510,7 @@
      ======================================================================= */
   function spawnConfetti(x, y) {
     if (RM) return;
-    const acc = ACCENTS[curAccKey] || ACCENTS.chrome;
+    const acc = resolvePalette(curAccKey);
     const cols = [acc.hex, "#08080b", "#f3f2ed", acc.dim];
     for (let i = 0; i < 16; i++) {
       const p = document.createElement("i");
@@ -268,6 +557,7 @@
       if (!el || !el.closest) return "";
       if (el.closest("#pit")) return "DRAG";
       if (el.closest("#contact .cfx.fx")) return "DROP RIPPLE";
+      if (el.closest(".cfx.pond")) return "TAP / RIPPLE";
       if (el.closest(".cfx.fx")) return "SWIPE FLUID";
       if (el.closest(".ph2")) return "INSPECT";
       if (el.closest("[data-copy]")) return "COPY";
@@ -321,6 +611,7 @@
     let rq = 0;
     const updRail = () => {
       rq = 0;
+      if (innerWidth <= 1240) return;
       const y = innerHeight * .42;
       let cur = 0;
       targets.forEach((el, i) => {
@@ -330,7 +621,7 @@
       });
       links.forEach((a, i) => a.classList.toggle("on", i === cur));
     };
-    addEventListener("scroll", () => { if (!rq) rq = requestAnimationFrame(updRail); }, { passive: true });
+    addEventListener("scroll", () => { if (innerWidth <= 1240 || rq) return; rq = requestAnimationFrame(updRail); }, { passive: true });
     addEventListener("resize", updRail);
     updRail();
   }
@@ -356,6 +647,7 @@
       const vt = document.startViewTransition(() => {
         root.dataset.th = next;
         try { localStorage.th = next; } catch (err) {}
+        syncPalette();
       });
       vt.ready.then(() => {
         root.animate(
@@ -376,7 +668,7 @@
     document.body.append(rcv);
     const rctx = rcv.getContext("2d");
     let RW = 1, RH = 1, rraf = 0;
-    let trailRgb = (ACCENTS[curAccKey] || ACCENTS.chrome).rgb;
+    let trailRgb = (resolvePalette(curAccKey)).rgb;
     addEventListener("kjs:accent", (e) => { if (e.detail && e.detail.rgb) trailRgb = e.detail.rgb; });
     const pts = [];
     function rSize() {
@@ -569,4 +861,52 @@
       setOrig(btn, e);
     }, { passive: true });
   }
+
+  /* =======================================================================
+     10. MOBILE DRAWER & COLLAPSIBLE 3D CONTROLS (Active on <= 740px only)
+     ======================================================================= */
+  (() => {
+    const nav = document.getElementById("topnav");
+    const mobBtn = document.getElementById("nav-mob-btn");
+    if (nav && mobBtn) {
+      const closeNav = (refocus) => {
+        if (!nav.classList.contains("mob-open")) return;
+        nav.classList.remove("mob-open");
+        mobBtn.setAttribute("aria-expanded", "false");
+        mobBtn.textContent = "☰";
+        if (refocus) mobBtn.focus({ preventScroll: true });
+      };
+      const openNav = () => {
+        closePal(false);
+        nav.classList.add("mob-open");
+        mobBtn.setAttribute("aria-expanded", "true");
+        mobBtn.textContent = "×";
+        playSfx("click");
+      };
+      mobBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        if (nav.classList.contains("mob-open")) closeNav(false);
+        else openNav();
+      });
+      if (palDot) palDot.addEventListener("click", () => closeNav(false));
+      nav.querySelectorAll("ul a").forEach(a => a.addEventListener("click", () => closeNav(false)));
+      document.addEventListener("pointerdown", e => {
+        if (nav.classList.contains("mob-open") && !nav.contains(e.target)) closeNav(false);
+      }, { passive: true });
+      addEventListener("keydown", e => {
+        if (e.key === "Escape" && nav.classList.contains("mob-open")) { e.preventDefault(); closeNav(true); }
+      });
+      addEventListener("resize", () => { if (innerWidth > 740) closeNav(false); });
+    }
+
+    const hmBtn = document.getElementById("hm-mob-btn");
+    const hmBar = document.getElementById("hero-modes");
+    if (hmBtn && hmBar) {
+      hmBtn.addEventListener("click", () => {
+        const open = hmBar.classList.toggle("mob-open");
+        hmBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        playSfx("click");
+      });
+    }
+  })();
 })();

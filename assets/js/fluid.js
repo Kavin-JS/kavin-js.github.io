@@ -3,7 +3,7 @@
 (()=>{
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const T=document.createElement("canvas").getContext("webgl2");
-const COARSE=matchMedia("(hover:none) and (pointer:coarse)").matches||innerWidth<768||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
+const COARSE=matchMedia("(hover:none) and (pointer:coarse)").matches||innerWidth<768||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
 const OK=!RM&&!COARSE&&T&&(T.getExtension("EXT_color_buffer_float")||T.getExtension("EXT_color_buffer_half_float"));
 function Fluid(o){if(!OK||!o.host||!o.cv)return false;let cv=o.cv;try{return init(cv,o)}catch(e){console.warn("fluid fallback",e);const n=o.cv.cloneNode();o.cv.replaceWith(n);return false}}
 function init(cv,o){
@@ -44,7 +44,7 @@ let offX=0,offY=0,csW=0,csH=0,scF=1;
 function updRect(){const r=cv.getBoundingClientRect();offX=r.left+scrollX;offY=r.top+scrollY;csW=cv.clientWidth||r.width;csH=cv.clientHeight||r.height;scF=csW?cv.width/csW:1}
 const tex=(f,i,loc)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,f.t);gl.uniform1i(loc,i)};
 const blit=f=>{gl.bindFramebuffer(gl.FRAMEBUFFER,f?f.b:null);gl.viewport(0,0,f?f.w:cv.width,f?f.h:cv.height);gl.drawArrays(gl.TRIANGLES,0,3)};
-let V,Pr,Dv,Cu,D,W,Hh,TT={t:gl.createTexture()},bg=[.91,.91,.89],key=o.key();
+let V,Pr,Dv,Cu,D,W,Hh,TT={t:gl.createTexture()},bg=[.91,.91,.89],key=o.key(),cachedLv=typeof o.liquid==="function"?o.liquid():o.liquid;
 const tc=document.createElement("canvas"),tx=tc.getContext("2d");
 function drawText(){key=o.key();bg=o.bg();const dpr=cv.width/W;tc.width=cv.width;tc.height=cv.height;tx.setTransform(dpr,0,0,dpr,0,0);tx.clearRect(0,0,W,Hh);o.draw(tx,W,Hh);
  gl.bindTexture(gl.TEXTURE_2D,TT.t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
@@ -63,7 +63,7 @@ function step(dt){let u=use("curl");gl.uniform2fv(u.texelSize,V.r.tx);tex(V.r,0,
  u=use("grad");gl.uniform2fv(u.texelSize,V.r.tx);tex(Pr.r,0,u.uP);tex(V.r,1,u.uV);blit(V.w);V.sw();
  u=use("adv");gl.uniform2fv(u.texelSize,V.r.tx);gl.uniform1f(u.dt,dt);tex(V.r,0,u.uV);tex(V.r,1,u.uS);gl.uniform1f(u.diss,1.0);blit(V.w);V.sw();
  tex(V.r,0,u.uV);tex(D.r,1,u.uS);gl.uniform1f(u.diss,3.0);blit(D.w);D.sw()}
-function show(){const u=use("show");tex(TT,0,u.uTx);tex(V.r,1,u.uVel);tex(D.r,2,u.uDye);gl.uniform2fv(u.uTexel,D.r.tx);gl.uniform3f(u.uBg,bg[0],bg[1],bg[2]);const lv=typeof o.liquid==="function"?o.liquid():o.liquid;gl.uniform3f(u.uLime,lv[0],lv[1],lv[2]);{const lum=bg[0]*.3+bg[1]*.59+bg[2]*.11;gl.uniform2f(u.uCs,csW,csH);gl.uniform2f(u.uOff,offX,offY);gl.uniform1f(u.uSc,scF);if(lum>.5)gl.uniform3f(u.uGc,.04,.04,.04);else gl.uniform3f(u.uGc,.91,.91,.89)}blit(null)}
+function show(){const u=use("show");tex(TT,0,u.uTx);tex(V.r,1,u.uVel);tex(D.r,2,u.uDye);gl.uniform2fv(u.uTexel,D.r.tx);gl.uniform3f(u.uBg,bg[0],bg[1],bg[2]);gl.uniform3f(u.uLime,cachedLv[0],cachedLv[1],cachedLv[2]);{const lum=bg[0]*.3+bg[1]*.59+bg[2]*.11;gl.uniform2f(u.uCs,csW,csH);gl.uniform2f(u.uOff,offX,offY);gl.uniform1f(u.uSc,scF);if(lum>.5)gl.uniform3f(u.uGc,.04,.04,.04);else gl.uniform3f(u.uGc,.91,.91,.89)}blit(null)}
 setup();
 let px=null,py=null,vis=false,last=performance.now(),fr=0,t0=-1,ip=null,ni=performance.now()+5200,idle=null,fraf=0,slowF=0,halted=false;
 const wake=()=>{if(!fraf&&vis&&!document.hidden&&!halted){last=performance.now();fraf=requestAnimationFrame(loop)}};
@@ -73,11 +73,12 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&vis)wake(
 addEventListener("pointermove",e=>{if(!vis||halted||e.pointerType==="touch")return;if(!csW){updRect()}const x=(e.clientX+scrollX-offX)/csW,y=1-(e.clientY+scrollY-offY)/csH;if(x<0||x>1||y<0||y>1){px=null;return}if(px!==null)move(x,y,px,py);px=x;py=y;ni=performance.now()+6000;wake()},{passive:true});
 addEventListener("pointerdown",e=>{if(!vis||halted)return;if(!csW){updRect()}const x=(e.clientX+scrollX-offX)/csW,y=1-(e.clientY+scrollY-offY)/csH;if(x<0||x>1||y<0||y>1)return;for(let i=0;i<6;i++){const a=i/6*6.283;splat(x,y,Math.cos(a)*700,Math.sin(a)*700,.28)}wake()});
 let sq=0;addEventListener("scroll",()=>{if(!vis||sq)return;sq=requestAnimationFrame(()=>{sq=0;updRect()})},{passive:true});
+addEventListener("kjs:accent",()=>{cachedLv=typeof o.liquid==="function"?o.liquid():o.liquid;if(W&&Hh)show()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(W&&Hh){drawText();show()}});
 cv.addEventListener("webglcontextlost",e=>{e.preventDefault();vis=false;cancelAnimationFrame(fraf);fraf=0});
 cv.addEventListener("webglcontextrestored",()=>{vis=true;setup();wake()});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{setup();show()},200)});
-function loop(now){fraf=0;if(!vis||document.hidden||halted)return;
+function loop(now){fraf=0;if(!vis||document.hidden||halted||window.__perfLite)return;
  const rawDt=now-last;last=now;
  if(rawDt>36&&rawDt<250){if(++slowF>=10){halted=true;show();return}}else if(slowF>0)slowF--;
  const dt=Math.min(rawDt/1000,.0167);
@@ -96,7 +97,7 @@ window.Fluid=Fluid;
   const cv = host && host.querySelector("canvas");
   if (!host || !cv || RM) return;
 
-  const getPondBg = () => (getComputedStyle(document.documentElement).getPropertyValue("--ct-bg").trim() || "#eceff4");
+  const getPondBg = () => (getComputedStyle(document.documentElement).getPropertyValue("--ct-bg").trim() || "#d6dce6");
   const getPondInk = () => (getComputedStyle(document.documentElement).getPropertyValue("--ct-ink").trim() || "#0b0b0b");
   const mobile = innerWidth < 768;
   const GW = mobile ? 116 : 168, GH = mobile ? 52 : 74;

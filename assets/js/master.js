@@ -1,4 +1,4 @@
-/* Kavin JS · Studio Interactions & Motion Suite (v101):
+/* Kavin JS · Studio Interactions & Motion Suite (v105):
    - URL Personalization (?for=Company) & Dynamic Tab-Title
    - Variable-Font Weight Hover Wave (Inter wght 100-900)
    - Keyboard Navigation (j/k, [/], 0, A) & Typed-Word Easter Eggs
@@ -334,15 +334,19 @@
       } else if (gSlow > 0) gSlow--;
       gRaf = requestAnimationFrame(gStep);
     };
+    let lastPoke = 0;
     const poke = () => {
       if (window.__perfLite) return;
+      const now = performance.now();
+      if (gActive && now - lastPoke < 400) return;
+      lastPoke = now;
       gActive = true;
       if (!gRaf) { gLast = 0; gRaf = requestAnimationFrame(gStep); }
       clearTimeout(gStopT);
       gStopT = setTimeout(() => { gActive = false; }, 1200);
     };
     addEventListener("scroll", poke, { passive: true });
-    addEventListener("pointermove", poke, { passive: true });
+    if (FINE) addEventListener("pointermove", poke, { passive: true });
   }
 
   /* =======================================================================
@@ -372,26 +376,31 @@
       if (window.__heroBurst) window.__heroBurst();
       if (window.__sfx) window.__sfx("chime");
       notify("🚀 SHIPPING MODE · 8 Live Labs & Systems Ready");
-    } else if (wordBuf.endsWith("chrome")) {
+    } else if (wordBuf.endsWith("studio") || wordBuf.endsWith("titanium") || wordBuf.endsWith("swiss")) {
       wordBuf = "";
-      if (window.__setAccent) window.__setAccent("chrome", true);
+      if (window.__setAccent) window.__setAccent("studio", false, { noToast: true, shatter: true });
       flashAccentPulse();
-      notify("Palette → Liquid Chrome & Obsidian");
-    } else if (wordBuf.endsWith("titanium")) {
+      notify("Palette → Titanium · Swiss (Default)");
+    } else if (wordBuf.endsWith("ironman") || wordBuf.endsWith("stark")) {
       wordBuf = "";
-      if (window.__setAccent) window.__setAccent("titanium", true);
+      if (window.__setAccent) window.__setAccent("ironman", false, { noToast: true, shatter: true });
       flashAccentPulse();
-      notify("Palette → Raw Titanium & Steel");
-    } else if (wordBuf.endsWith("swiss")) {
+      notify("Palette → Iron Man · Mark LXXXV");
+    } else if (wordBuf.endsWith("captain") || wordBuf.endsWith("shield")) {
       wordBuf = "";
-      if (window.__setAccent) window.__setAccent("swiss", true);
+      if (window.__setAccent) window.__setAccent("cap", false, { noToast: true, shatter: true });
       flashAccentPulse();
-      notify("Palette → Swiss Editorial Press");
-    } else if (wordBuf.endsWith("lime")) {
+      notify("Palette → Captain America · Vibranium");
+    } else if (wordBuf.endsWith("emerald")) {
       wordBuf = "";
-      if (window.__setAccent) window.__setAccent("lime", true);
+      if (window.__setAccent) window.__setAccent("emerald", false, { noToast: true, shatter: true });
       flashAccentPulse();
-      notify("Palette → Electric Lime");
+      notify("Palette → Precision Emerald");
+    } else if (wordBuf.endsWith("cadmium")) {
+      wordBuf = "";
+      if (window.__setAccent) window.__setAccent("cadmium", false, { noToast: true, shatter: true });
+      flashAccentPulse();
+      notify("Palette → Carbon & Cadmium");
     } else if (wordBuf.endsWith("lando")) {
       wordBuf = "";
       flashAccentPulse();

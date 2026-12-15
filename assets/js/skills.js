@@ -10,7 +10,7 @@ sk.querySelectorAll(":scope>div").forEach((g,gi)=>g.querySelectorAll("li").forEa
 if(!data.length)return;
 
 const PAD=8;
-let W=pit.clientWidth||960,H=pit.clientHeight||340,run=false,drag=null,started=0,t0=0,last=0,dv=[0,0],sraf=0;
+let W=pit.clientWidth||960,H=pit.clientHeight||340,run=false,drag=null,started=0,t0=0,last=0,dv=[0,0],sraf=0,pitRect=null;
 let gravity=false,magnet=false,magX=-999,magY=-999,downX=0,downY=0,moved=0;
 const well=document.createElement("i");well.id="pit-well";well.setAttribute("aria-hidden","true");pit.append(well);
 const fit=()=>Math.max(.68,Math.min(1.12,W/980));
@@ -38,11 +38,18 @@ const clampAll=()=>{
     b.x=Math.min(Math.max(b.x,b.r+PAD),Math.max(b.r+PAD,W-b.r-PAD));
     b.y=Math.min(Math.max(b.y,b.r+PAD),Math.max(b.r+PAD,H-b.r-PAD));
   });
-  for(const b of B){if(Math.abs(b.sx-1)>.003||Math.abs(b.sy-1)>.003){b.sx+=(1-b.sx)*.22;b.sy+=(1-b.sy)*.22}else{b.sx=1;b.sy=1}}
+  pitRect=pit.getBoundingClientRect();
+  let moving=!!drag||(magnet&&magX>0);
+  for(const b of B){
+    if(Math.abs(b.sx-1)>.003||Math.abs(b.sy-1)>.003){b.sx+=(1-b.sx)*.22;b.sy+=(1-b.sy)*.22;moving=true}
+    else{b.sx=1;b.sy=1}
+    if(b.vx*b.vx+b.vy*b.vy>9)moving=true;
+  }
   render();
+  if(moving)sraf=requestAnimationFrame(tick);
 };
 
-function wake(){if(!sraf&&run&&!document.hidden)sraf=requestAnimationFrame(tick)}
+function wake(){if(!sraf&&run&&!document.hidden&&!window.__perfLite){last=performance.now();sraf=requestAnimationFrame(tick)}}
 function startPit(){
   if(!started){
     started=1;
@@ -96,9 +103,11 @@ if(typeof ResizeObserver!=="undefined")new ResizeObserver(clampAll).observe(pit)
 new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)startPit()},{threshold:.05}).observe(pit);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&run){last=performance.now();wake()}});
 
+pit.addEventListener("pointerenter",()=>{pitRect=pit.getBoundingClientRect()},{passive:true});
 pit.addEventListener("pointerdown",e=>{
   if(e.target.closest("button"))return;
-  const r=pit.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  pitRect=pit.getBoundingClientRect();
+  const r=pitRect,x=e.clientX-r.left,y=e.clientY-r.top;
   downX=x;downY=y;moved=0;
   for(let i=B.length-1;i>=0;i--){
     const b=B[i];
@@ -111,9 +120,9 @@ pit.addEventListener("pointerdown",e=>{
 });
 pit.addEventListener("pointerleave",()=>{magX=magY=-999;well.classList.remove("on")});
 pit.addEventListener("pointermove",e=>{
-  if(magnet&&e.pointerType!=="touch"){const r=pit.getBoundingClientRect();magX=e.clientX-r.left;magY=e.clientY-r.top;well.style.transform=`translate3d(${magX}px,${magY}px,0)`;well.classList.add("on")}
+  if(magnet&&e.pointerType!=="touch"){const r=pitRect||(pitRect=pit.getBoundingClientRect());magX=e.clientX-r.left;magY=e.clientY-r.top;well.style.transform=`translate3d(${magX}px,${magY}px,0)`;well.classList.add("on");wake()}
   if(!drag)return;
-  const r=pit.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const r=pitRect||(pitRect=pit.getBoundingClientRect()),x=e.clientX-r.left,y=e.clientY-r.top;
   moved+=Math.hypot(x-downX,y-downY);downX=x;downY=y;
   const nx=Math.min(Math.max(x+drag.dx,drag.r+PAD),W-drag.r-PAD);
   const ny=Math.min(Math.max(y+drag.dy,drag.r+PAD),H-drag.r-PAD);
@@ -140,8 +149,7 @@ pit.addEventListener("pointerup",rel);pit.addEventListener("pointercancel",rel);
 
 function tick(now){
   sraf=0;
-  if(!run||document.hidden){last=now;return}
-  sraf=requestAnimationFrame(tick);
+  if(!run||document.hidden||window.__perfLite){last=now;return}
   const dt=Math.min(Math.max((now-last)/1000,.001),.033);last=now;
   const SUBS=W<640?2:3;
   for(let s=0;s<SUBS;s++){

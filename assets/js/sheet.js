@@ -28,18 +28,11 @@ S.forEach((s,i)=>{
 
 if(!nav)return;
 let zones=[];
-function isLightHero(){
-  const de=document.documentElement;
-  const acc=de.dataset.acc||"chrome";
-  return acc==="swiss"&&de.dataset.th!=="dark";
-}
 function measure(){
-  const lh=isLightHero();
   zones=[...document.querySelectorAll("main > header, main > section, main > .poster, main > .mq, body > .nx")].map(el=>{
     const r=el.getBoundingClientRect();
     let tone=el.dataset.tone||(el.classList.contains("hero")||el.classList.contains("ch")||el.classList.contains("work")||el.classList.contains("lab")||el.classList.contains("poster")?"dark":"light");
-    if(el.classList.contains("hero")&&lh)tone="light";
-    if(el.classList.contains("mq")&&(document.documentElement.dataset.acc||"chrome")!=="lime")tone="dark";
+    if(el.classList.contains("mq"))tone="dark";
     return{t:r.top+scrollY,b:r.bottom+scrollY,tone};
   });
 }

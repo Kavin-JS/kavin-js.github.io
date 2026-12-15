@@ -1,4 +1,4 @@
-/* Kavin JS · Nolan-Inspired IMAX Cinema Title Sequence (v101)
+/* Kavin JS · Nolan-Inspired IMAX Cinema Title Sequence (v105)
    5-Act Personal Film (~11.6s) — Interstellar Gargantua Horizon + Inception Folding Corridors
    + Tenet Dual Forward/Inverted Timecode & Mid-Film Entropy Reversal + 70mm IMAX Expansion.
    Zero WebGL clash, valid document.body mount, mobile-first DPR & 4GB RAM safe. */
@@ -15,17 +15,24 @@
   var SC = [0, 2.2, 4.8, 7.45, 9.65, 99];
   var ACTS = ["I · PROLOGUE", "II · THE ARCHITECT", "III · THE CONSTRUCT", "IV · INVERSION", "V · 70MM IMAX"];
   var ACC_MAP = {
-    chrome:   { hex: "#ff5b2e", rgb: "255,91,46",   inv: "#eceff4", invRgb: "236,239,244" },
     titanium: { hex: "#c4cbd6", rgb: "196,203,214", inv: "#4d7dff", invRgb: "77,125,255" },
     swiss:    { hex: "#ff563a", rgb: "255,86,58",   inv: "#f6f4ed", invRgb: "246,244,237" },
-    lime:     { hex: "#d4ff3a", rgb: "212,255,58",  inv: "#34f5c5", invRgb: "52,245,197" }
+    ironman:  { hex: "#f5b82e", rgb: "245,184,46",  inv: "#ff463a", invRgb: "255,70,58" },
+    cap:      { hex: "#68a4ff", rgb: "104,164,255", inv: "#f04452", invRgb: "240,68,82" },
+    emerald:  { hex: "#34d88f", rgb: "52,216,143",  inv: "#66e8b8", invRgb: "102,232,184" },
+    cadmium:  { hex: "#f5c400", rgb: "245,196,0",   inv: "#ff8f24", invRgb: "255,143,36" }
   };
-  var accKey = "chrome";
+  var accKey = "titanium";
   try {
     var qpAcc = (new URLSearchParams(location.search).get("palette") || "").toLowerCase();
-    accKey = ACC_MAP[qpAcc] ? qpAcc : (localStorage.getItem("kjs-pal") || "chrome");
+    var savedP = qpAcc || localStorage.getItem("kjs-pal2") || "studio";
+    if (savedP === "studio" || !ACC_MAP[savedP]) {
+      accKey = localStorage.th === "dark" ? "swiss" : "titanium";
+    } else {
+      accKey = savedP;
+    }
   } catch (e) {}
-  var ACC = ACC_MAP[accKey] || ACC_MAP.chrome;
+  var ACC = ACC_MAP[accKey] || ACC_MAP.titanium;
   var company = "";
   try { company = (new URLSearchParams(location.search).get("for") || "").replace(/[^a-zA-Z0-9 .&+-]/g, "").trim().slice(0, 28); } catch (e) {}
 

@@ -1,4 +1,4 @@
-/* Interactive surface physics (v101):
+/* Interactive surface physics (v105):
    - Crisp 3D pointer tilt (Z=0, clears transform completely at rest so text never blurs)
    - Instant pixel-exact spotlight on [data-spot] surfaces
    - Rock-solid magnetic micro-pull on primary buttons (zero feedback-loop jitter; snaps flat on pointerdown)

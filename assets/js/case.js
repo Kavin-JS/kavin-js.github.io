@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),rm=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!rm;
-$("#th")?.addEventListener("click",()=>{const d=document.documentElement,k=d.dataset.th=="dark"?"":"dark";d.dataset.th=k;try{localStorage.th=k}catch(e){}});
+$("#th")?.addEventListener("click",()=>{if(window.__thHandled)return;const d=document.documentElement,k=d.dataset.th=="dark"?"":"dark";d.dataset.th=k;try{localStorage.th=k}catch(e){}if(window.__syncPalette)window.__syncPalette()});
 const bar=$("#bar");let bq=0;
 addEventListener("scroll",()=>{if(bq)return;bq=requestAnimationFrame(()=>{bq=0;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform=`scaleX(${Math.max(0,Math.min(1,scrollY/max))})`})},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
@@ -26,7 +26,7 @@ if(fine){
   if(!th||!window.Fluid)return;
   Fluid({
     host:th,cv:th.querySelector("canvas"),start:"vis",
-    liquid:()=>((getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"255,91,46").split(",").map(n=>(+n||0)/255)),
+    liquid:()=>((getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"196,203,214").split(",").map(n=>(+n||0)/255)),
     key:()=>"obs",
     bg:()=>[.035,.039,.055],
     draw(tx,W,H){
@@ -59,11 +59,11 @@ if(fine){
   const hero=$(".ch"),cv=$(".ch-fx");
   if(!hero||!cv||!cv.getContext||rm)return;
   const ctx=cv.getContext("2d");
-  let W=1,H=1,dpr=1,vis=true,raf=0,mx=-999,my=-999;
+  let W=1,H=1,dpr=1,vis=true,raf=0,mx=-999,my=-999,hRect=null;
   const lowMem=(navigator.deviceMemory&&navigator.deviceMemory<=4)||innerWidth<860;
   const N=lowMem?20:42;
-  let cRgb=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"255,91,46";
-  let cHex=getComputedStyle(document.documentElement).getPropertyValue("--lime").trim()||"#ff5b2e";
+  let cRgb=getComputedStyle(document.documentElement).getPropertyValue("--lime-rgb").trim()||"196,203,214";
+  let cHex=getComputedStyle(document.documentElement).getPropertyValue("--lime").trim()||"#c4cbd6";
   addEventListener("kjs:accent",e=>{if(e.detail&&e.detail.rgb)cRgb=e.detail.rgb;if(e.detail&&e.detail.hex)cHex=e.detail.hex});
   const pts=Array.from({length:N},(_,i)=>({
     x:Math.random(),y:Math.random(),
@@ -75,6 +75,7 @@ if(fine){
     W=hero.clientWidth||1;H=hero.clientHeight||1;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    hRect=hero.getBoundingClientRect();
   }
   function draw(){
     raf=0;if(!vis||document.hidden||window.__perfLite)return;
@@ -118,7 +119,8 @@ if(fine){
     raf=requestAnimationFrame(draw);
   }
   const wake=()=>{if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(draw)};
-  hero.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+  hero.addEventListener("pointerenter",()=>{hRect=hero.getBoundingClientRect()},{passive:true});
+  hero.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=hRect||(hRect=hero.getBoundingClientRect());mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
   hero.addEventListener("pointerleave",()=>{mx=my=-999});
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)wake()},{threshold:.02}).observe(hero);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&vis)wake()});

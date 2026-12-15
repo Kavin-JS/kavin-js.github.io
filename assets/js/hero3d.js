@@ -6,12 +6,16 @@
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slowNet = navigator.connection && (navigator.connection.saveData || /^(slow-)?2g$/.test(navigator.connection.effectiveType || ""));
   if (rm || slowNet) { cv.remove(); return; }
-  const getAccentHex = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#ff5b2e");
-  const getAcc2Hex = () => (getComputedStyle(document.documentElement).getPropertyValue("--acc2").trim() || "#eceff4");
+  const getAccentHex = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#c4cbd6");
+  const getAcc2Hex = () => (getComputedStyle(document.documentElement).getPropertyValue("--acc2").trim() || "#4d7dff");
   let accentHex = getAccentHex();
   let acc2Hex = getAcc2Hex();
-  const getAccKey = () => document.documentElement.dataset.acc || "chrome";
-  const isLightHero = () => getAccKey() === "swiss" && document.documentElement.dataset.th !== "dark";
+  const getAccKey = () => {
+    const k = document.documentElement.dataset.acc || "studio";
+    if (k === "studio") return document.documentElement.dataset.th === "dark" ? "swiss" : "titanium";
+    return k;
+  };
+  const isLightHero = () => false;
   const hexToRgb = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); return [parseInt(h.slice(0, 2), 16) || 212, parseInt(h.slice(2, 4), 16) || 255, parseInt(h.slice(4, 6), 16) || 58]; };
   let LIME = parseInt(accentHex.replace("#", ""), 16) || 0xd4ff3a;
 
@@ -82,7 +86,7 @@
       /* Subtle radial glow only on dark heroes (Swiss editorial hero stays crisp archival paper) */
       if (!lightH) {
         const radG = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(W, H) * .42);
-        const glowAl = (accKey === "chrome" || accKey === "titanium") ? .12 : .22;
+        const glowAl = accKey === "titanium" ? .12 : .20;
         radG.addColorStop(0, `rgba(${rC},${gC},${bC},${glowAl})`);
         radG.addColorStop(.55, `rgba(${r2},${g2},${b2},.07)`);
         radG.addColorStop(1, "rgba(0,0,0,0)");
@@ -124,7 +128,7 @@
           }
           ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
           if (!isWire && dp > .42) {
-            const rimCol = lightH ? "255,255,255" : ((accKey === "chrome" || accKey === "titanium") ? "236,239,244" : `${rC},${gC},${bC}`);
+            const rimCol = accKey === "titanium" ? "232,236,242" : `${rC},${gC},${bC}`;
             ctx.strokeStyle = `rgba(${rimCol},${((dp - .42) * 1.15).toFixed(2)})`;
             ctx.lineWidth = Math.max(1.1, lw * .26);
             ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke();
@@ -298,13 +302,19 @@
       c.fillStyle = "#ffffff";
       c.fillRect(80, 44, 340, 125); c.fillRect(590, 28, 145, 240); c.fillRect(765, 290, 220, 82);
       c.fillStyle = lh ? "rgba(10,12,16,.85)" : "rgba(238,238,232,.48)"; c.fillRect(380, 16, 175, 95);
-      if (k === "chrome") {
-        /* Pure liquid mirror chrome with subtle signal specular rim */
-        c.fillStyle = "#eceff4"; c.fillRect(0, 390, 1024, 44);
-        c.fillStyle = `rgba(${r},${gr},${b},.42)`; c.fillRect(0, 356, 1024, 12);
-      } else if (k === "titanium") {
+      if (k === "titanium") {
         c.fillStyle = "#c4cbd6"; c.fillRect(0, 390, 1024, 42);
         c.fillStyle = `rgba(${r2},${g2},${b2},.46)`; c.fillRect(0, 352, 1024, 14);
+      } else if (k === "ironman") {
+        /* Hot-rod armor gold + crimson lower bounce + subtle arc-reactor cyan top strip */
+        c.fillStyle = "#f5b82e"; c.fillRect(0, 390, 1024, 44);
+        c.fillStyle = "rgba(255,70,58,.72)"; c.fillRect(0, 348, 1024, 24);
+        c.fillStyle = "rgba(56,232,255,.32)"; c.fillRect(0, 16, 1024, 18);
+      } else if (k === "cap") {
+        /* Vibranium brushed silver + tactical blue + shield crimson rim */
+        c.fillStyle = "#dce6f5"; c.fillRect(0, 390, 1024, 40);
+        c.fillStyle = "rgba(104,164,255,.64)"; c.fillRect(0, 352, 1024, 18);
+        c.fillStyle = "rgba(240,68,82,.52)"; c.fillRect(0, 16, 1024, 22);
       } else {
         c.fillStyle = hex; c.fillRect(0, 390, 1024, 46);
         c.fillStyle = `rgba(${r},${gr},${b},.68)`; c.fillRect(0, 352, 1024, 14);
@@ -622,7 +632,7 @@
       sp = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height)));
     };
     let sq = 0;
-    addEventListener("scroll", () => { if (!sq) sq = requestAnimationFrame(() => { sq = 0; onScroll(); }); }, { passive: true });
+    addEventListener("scroll", () => { if ((!visible && scrollY > innerHeight * 1.15) || sq) return; sq = requestAnimationFrame(() => { sq = 0; onScroll(); }); }, { passive: true });
     onScroll();
 
     let visible = true, running = true, t0 = performance.now(), raf = 0, lastF = t0, slowC = 0, degraded = false;
