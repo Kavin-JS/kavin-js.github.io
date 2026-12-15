@@ -1,14 +1,15 @@
-/* Kavin JS · KJS_Fusion Service Worker (v400) */
-const CACHE = "kjs-fusion-v400";
+/* Kavin JS · KJS_Fusion Service Worker (v402)
+   Network-First for HTML/CSS/JS so updates appear immediately + offline cache fallback. */
+const CACHE = "kjs-fusion-v402";
 const CORE = [
   "/",
   "/index.html",
-  "/assets/css/fusion.css?v=400",
-  "/assets/js/poster-engine.js?v=400",
-  "/assets/js/fusion.js?v=400",
+  "/assets/css/fusion.css?v=402",
+  "/assets/js/poster-engine.js?v=402",
+  "/assets/js/fusion.js?v=402",
   "/assets/fonts/inter-latin-wght-normal.woff2",
   "/assets/fonts/jetbrains-mono-latin-400-normal.woff2",
-  "/assets/favicon.svg",
+  "/assets/favicon.svg?v=402",
   "/site.webmanifest"
 ];
 
@@ -29,8 +30,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isNav = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
-  if (isNav) {
+  const isCode = req.mode === "navigate" || /\.(?:html|css|js)$/i.test(url.pathname) || url.pathname === "/";
+  if (isCode) {
     e.respondWith(
       fetch(req).then(res => {
         if (res && res.ok && res.type === "basic") {

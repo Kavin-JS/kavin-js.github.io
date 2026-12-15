@@ -1,8 +1,9 @@
-/* Kavin JS · Exact Poster Scroll & Optical-Inversion Engine (Vanilla JS Port · v400)
+/* Kavin JS · Exact Poster Scroll & Optical-Inversion Engine (Vanilla JS Port · v402)
    Drives hero disc expansion, bio word reveal, all 6 project deck transitions (iris/sweep/screen/rise/behind/register),
    6 geometric section handoffs, gliding Skills band, rolling Experience year reel, Activity odometer, and punched Cert tickets. */
 (() => {
   'use strict';
+  let e;
   const im = (e, t = 0, i = 1) => (e < t ? t : e > i ? i : e);
   const ig = (e, t, i) => e + (t - e) * i;
   const iv = (e, t, i) => (t === i ? (e < t ? 0 : 1) : im((e - t) / (i - t)));
@@ -64,7 +65,7 @@
       state.vh = window.innerHeight || 1;
       state.limit = Math.max(1, document.documentElement.scrollHeight - state.vh);
       lastW = state.vw; lastH = state.vh;
-      for (const cb of layoutCbs) { try { cb(); } catch (err) {} }
+      for (const cb of layoutCbs) { try { cb(); } catch (err) { console.error('[poster-engine layout]', err); } }
       dirtyScroll = true; changed = true;
     }
     if (dirtyScroll) {
@@ -104,6 +105,57 @@
       return { off() { sub.dead = true; frameCbs = frameCbs.filter(x => x !== sub); } };
     }
   };
+
+
+  /* Smooth Inertial Wheel Scroll (Desktop mouse-wheel only; never hijacks touch, trackpad pinch, or inner scroll panels) */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let wTarget = window.scrollY || 0, wCur = wTarget, wRaf = 0, wActive = false;
+    function wCanScrollInner(el, dy) {
+      for (let c = el; c && c !== document.body && c !== document.documentElement; c = c.parentElement) {
+        if (c.tagName === 'DIALOG' && c.open) return true;
+        if (c.scrollHeight > c.clientHeight + 2) {
+          const ov = getComputedStyle(c).overflowY;
+          if (ov === 'auto' || ov === 'scroll') {
+            if (dy > 0 ? c.scrollTop + c.clientHeight < c.scrollHeight - 1 : c.scrollTop > 1) return true;
+          }
+        }
+      }
+      return false;
+    }
+    function wStep() {
+      wRaf = 0;
+      const diff = wTarget - wCur;
+      if (Math.abs(diff) < 0.6) {
+        wCur = wTarget;
+        window.scrollTo(0, Math.round(wCur));
+        wActive = false;
+        return;
+      }
+      wCur += diff * 0.14;
+      window.scrollTo(0, wCur);
+      wRaf = requestAnimationFrame(wStep);
+    }
+    window.addEventListener('wheel', e => {
+      if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (document.documentElement.classList.contains('ffl-lock')) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (wCanScrollInner(e.target, e.deltaY)) return;
+      e.preventDefault();
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const mult = e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? window.innerHeight * 0.85 : 1;
+      if (!wActive) wTarget = wCur = window.scrollY || 0;
+      wTarget = im(wTarget + e.deltaY * mult, 0, max);
+      wActive = true;
+      if (!wRaf) wRaf = requestAnimationFrame(wStep);
+    }, { passive: false });
+    window.addEventListener('scroll', () => {
+      if (!wActive) wTarget = wCur = window.scrollY || 0;
+    }, { passive: true });
+    window.addEventListener('pointerdown', () => {
+      if (wRaf) { cancelAnimationFrame(wRaf); wRaf = 0; }
+      wActive = false;
+    }, { passive: true });
+  }
 
   /* Smooth Cubic Anchor Navigation */
   let anchorRaf = 0;

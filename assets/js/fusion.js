@@ -1,6 +1,6 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v400)
-   Palette switcher + Clear Water-Glass Break + Hero 3D Disc Sculpture + Calligraphic Signature
-   + 30s Brief + Skills Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v402)
+   4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
+   + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
@@ -26,7 +26,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add('on');
     clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove('on'), 2200);
+    toastT = setTimeout(() => toastEl.classList.remove('on'), 2100);
   }
 
   /* ---------- Scroll Progress Hairline ---------- */
@@ -43,7 +43,7 @@
     }, { passive: true });
   }
 
-  /* ---------- Custom Minimal Disc Ring Cursor (Desktop Fine Pointer) ---------- */
+  /* ---------- Custom Minimal Disc Ring Cursor (Hidden over AI Chat, Brief Modal & Palette Menu) ---------- */
   if (FINE && !RM) {
     const cur = document.createElement('div');
     cur.id = 'kjs-disc-cur';
@@ -58,6 +58,11 @@
     }
     addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
+      const inOverlay = !!(e.target && e.target.closest && e.target.closest('.kjs-ai-panel, .kjs-dlg, .kjs-pal-menu, .a3-modal'));
+      if (inOverlay) {
+        if (vis) { vis = false; cur.classList.remove('on'); }
+        return;
+      }
       tx = e.clientX; ty = e.clientY;
       if (!vis) { cx = tx; cy = ty; vis = true; cur.classList.add('on'); }
       cur.classList.toggle('big', !!(e.target && e.target.closest && e.target.closest('a,button,input,textarea')));
@@ -66,78 +71,14 @@
     document.documentElement.addEventListener('pointerleave', () => { vis = false; cur.classList.remove('on'); });
   }
 
-  /* ---------- Opt-In Crystal Web Audio SFX (S key or Footer Button) ---------- */
-  let sfxOn = false, ac = null;
-  try { sfxOn = localStorage.getItem('kjs-sfx') === '1'; } catch (e) {}
-  function ensureAC() {
-    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
-    if (ac && ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
-    return ac;
-  }
-  function playSfx(type) {
-    if (!sfxOn) return;
-    const ctx = ensureAC();
-    if (!ctx) return;
-    const t = ctx.currentTime;
-    try {
-      if (type === 'shatter') {
-        const len = Math.floor(ctx.sampleRate * 0.075);
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
-        const src = ctx.createBufferSource(); src.buffer = buf;
-        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3400; bp.Q.value = 1.4;
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.0001, t);
-        ng.gain.linearRampToValueAtTime(0.072, t + 0.006);
-        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.074);
-        src.connect(bp); bp.connect(ng); ng.connect(ctx.destination); src.start(t);
-        [1975.5, 2637.0, 3135.9, 3951.1, 4698.6, 5274.0].forEach((f, i) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          const st = t + 0.012 + i * 0.026;
-          o.type = 'sine'; o.frequency.setValueAtTime(f, st); o.frequency.exponentialRampToValueAtTime(f * 0.965, st + 0.19);
-          g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(0.022 / (1 + i * 0.14), st + 0.008);
-          g.gain.exponentialRampToValueAtTime(0.0001, st + 0.19);
-          o.connect(g); g.connect(ctx.destination); o.start(st); o.stop(st + 0.21);
-        });
-      } else {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine';
-        o.frequency.setValueAtTime(type === 'mode' ? 540 : 380, t);
-        o.frequency.exponentialRampToValueAtTime(type === 'mode' ? 780 : 220, t + 0.06);
-        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.03, t + 0.006);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.08);
-      }
-    } catch (e) {}
-  }
-  const sfxBtn = $('#ft-sfx');
-  function syncSfxUI() {
-    if (!sfxBtn) return;
-    sfxBtn.setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
-    sfxBtn.textContent = sfxOn ? 'Sound: ON (S)' : 'Sound: OFF (S)';
-  }
-  syncSfxUI();
-  function toggleSfx() {
-    sfxOn = !sfxOn;
-    try { localStorage.setItem('kjs-sfx', sfxOn ? '1' : '0'); } catch (e) {}
-    syncSfxUI();
-    if (sfxOn) playSfx('mode');
-    toast(sfxOn ? 'UI sounds ON ♪' : 'UI sounds OFF');
-  }
-  if (sfxBtn) sfxBtn.addEventListener('click', toggleSfx);
-
   /* =========================================================================
-     1. 7-PALETTE ENGINE + CLEAR WATER-GLASS BREAK SHATTER + POLARITY FLIP (◐)
+     1. 4-PALETTE ENGINE + CLEAR WATER-GLASS BREAK + POLARITY FLIP (◐)
      ========================================================================= */
   const PALS = {
-    poster:   { name: 'Monochrome Poster',     rgb: '244,242,238', acc: '255,86,58' },
-    titanium: { name: 'Raw Titanium & Steel',  rgb: '110,155,255', acc: '77,125,255' },
-    swiss:    { name: 'Swiss Editorial Press', rgb: '255,86,58',   acc: '255,86,58' },
-    ironman:  { name: 'Iron Man',              rgb: '245,184,46',  acc: '255,70,58' },
-    cap:      { name: 'Captain America',       rgb: '104,164,255', acc: '240,68,82' },
-    emerald:  { name: 'Precision Emerald',     rgb: '52,216,143',  acc: '52,216,143' },
-    cadmium:  { name: 'Carbon & Cadmium',      rgb: '245,196,0',   acc: '255,143,36' }
+    poster:   { name: 'Monochrome Poster',     acc: '244,242,238', themeColor: '#111111' },
+    titanium: { name: 'Raw Titanium & Steel',  acc: '56,189,248',  themeColor: '#0f172a' },
+    swiss:    { name: 'Swiss Editorial Press', acc: '225,29,72',   themeColor: '#121214' },
+    cadmium:  { name: 'Carbon & Cadmium',      acc: '245,158,11',  themeColor: '#0b0f19' }
   };
 
   let curPal = document.documentElement.dataset.pal || 'poster';
@@ -148,12 +89,14 @@
     curPal = k;
     document.documentElement.dataset.pal = k;
     try { localStorage.setItem('kjs-fus-pal', k); } catch (e) {}
+    const tc = $('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', PALS[k].themeColor);
     $$('.kjs-pal-menu button[data-pal]').forEach(b => {
       const on = b.dataset.pal === k;
       b.classList.toggle('on', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    dispatchEvent(new CustomEvent('kjs:pal', { detail: { key: k, ...PALS[k] } }));
+    if (window.__pstInvalidateLayout) window.__pstInvalidateLayout();
   }
   applyPal(curPal);
 
@@ -247,7 +190,7 @@
       for (let r = 1; r < RINGS; r++) addShard([grid[r - 1][s], grid[r][s], grid[r][s2], grid[r - 1][s2]]);
     }
 
-    const WAVE_DUR = 0.29, COMMIT_AT = 0.145, TOTAL_DUR = lowMem ? 1.02 : 1.18;
+    const WAVE_DUR = 0.28, COMMIT_AT = 0.14, TOTAL_DUR = lowMem ? 0.98 : 1.14;
     let t0 = 0, prevT = 0;
     const state = { cv, raf: 0, commit: onCommit, committed: false };
     shatterState = state;
@@ -266,11 +209,11 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
-      const ripP = Math.min(1, elapsed / 0.56);
+      const ripP = Math.min(1, elapsed / 0.54);
       if (ripP < 1) {
         const e1 = 1 - Math.pow(1 - ripP, 3), a1 = Math.pow(1 - ripP, 1.8);
         ctx.strokeStyle = `rgba(215,244,255,${(a1 * 0.52).toFixed(3)})`;
-        ctx.lineWidth = 2.5 - e1 * 1.3;
+        ctx.lineWidth = 2.4 - e1 * 1.2;
         ctx.beginPath(); ctx.arc(cx0, cy0, 10 + e1 * maxR * 0.88, 0, Math.PI * 2); ctx.stroke();
         if (ripP > 0.06) {
           const rp2 = (ripP - 0.06) / 0.94, e2 = 1 - Math.pow(1 - rp2, 2.6), a2 = Math.pow(1 - rp2, 1.7);
@@ -280,8 +223,8 @@
         }
       }
 
-      if (elapsed < 0.44) {
-        const vf = elapsed < 0.2 ? 1 : Math.max(0, 1 - (elapsed - 0.2) / 0.24);
+      if (elapsed < 0.42) {
+        const vf = elapsed < 0.19 ? 1 : Math.max(0, 1 - (elapsed - 0.19) / 0.23);
         ctx.lineCap = 'round'; ctx.beginPath();
         for (let i = 0; i < veins.length; i++) {
           const v = veins[i];
@@ -289,8 +232,8 @@
           const f = Math.min(1, (waveR - v[4]) / Math.max(1, v[5] - v[4]));
           ctx.moveTo(v[0], v[1]); ctx.lineTo(v[0] + (v[2] - v[0]) * f, v[1] + (v[3] - v[1]) * f);
         }
-        ctx.strokeStyle = `rgba(195,238,255,${(vf * 0.30).toFixed(3)})`; ctx.lineWidth = 2.6; ctx.stroke();
-        ctx.strokeStyle = `rgba(255,255,255,${(vf * 0.90).toFixed(3)})`; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.strokeStyle = `rgba(195,238,255,${(vf * 0.30).toFixed(3)})`; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.strokeStyle = `rgba(255,255,255,${(vf * 0.88).toFixed(3)})`; ctx.lineWidth = 1.1; ctx.stroke();
       }
 
       for (let i = 0; i < shards.length; i++) {
@@ -351,10 +294,10 @@
   }
   function openPal() {
     if (!palMenu || !palDot) return;
+    if (aiPanel && !aiPanel.hidden) setChat(false);
     palMenu.hidden = false;
     requestAnimationFrame(() => palMenu.classList.add('open'));
     palDot.setAttribute('aria-expanded', 'true');
-    playSfx('click');
   }
   if (palDot && palMenu) {
     palDot.addEventListener('click', e => { e.stopPropagation(); palMenu.hidden ? openPal() : closePal(false); });
@@ -369,9 +312,8 @@
       const ox = e.clientX || (r.left + r.width / 2), oy = e.clientY || (r.top + r.height / 2);
       const prevRgb = PALS[curPal].acc, nextRgb = (PALS[nk] || PALS.poster).acc;
       closePal(false);
-      playSfx('shatter');
       triggerWaterGlassBreak(ox, oy, prevRgb, nextRgb, () => applyPal(nk));
-      toast(`Palette → ${(PALS[nk] || PALS.poster).name}`);
+      toast(`Theme → ${(PALS[nk] || PALS.poster).name}`);
     });
   });
 
@@ -381,7 +323,6 @@
     invBtn.addEventListener('click', e => {
       const root = document.documentElement;
       const next = root.dataset.invert === '1' ? '' : '1';
-      playSfx('mode');
       const commit = () => {
         if (next) root.dataset.invert = '1'; else delete root.dataset.invert;
         try { localStorage.setItem('kjs-fus-inv', next); } catch (err) {}
@@ -395,7 +336,7 @@
         vt.ready.then(() => {
           root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR.toFixed(0)}px at ${x}px ${y}px)`] },
-            { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' }
+            { duration: 460, easing: 'cubic-bezier(.25,1,.5,1)', pseudoElement: '::view-transition-new(root)' }
           );
         }).catch(() => {});
       } else {
@@ -405,160 +346,7 @@
   }
 
   /* =========================================================================
-     2. LIVING 3D TORUS-KNOT SCULPTURE INSIDE THE HERO DISC (Zero Three.js · 60 FPS!)
-     ========================================================================= */
-  (() => {
-    const cv = $('#kjs-hero-3d');
-    const heroPoster = document.querySelector('.pst-poster.is-hero');
-    if (!cv || !heroPoster || RM) return;
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
-
-    let W = 1, H = 1, cx = 1, cy = 1, rad = 180, dpr = 1;
-    let vis = true, raf = 0, t0 = performance.now(), spinY = 0, spinX = 0, vY = 0, vX = 0;
-    let dragging = false, lx = 0, ly = 0, moved = 0, pulseAt = -10, form = 0;
-
-    /* Precompute 3D torus knot & gyro points (zero per-frame alloc) */
-    const KN = 96;
-    const knotPts = Array.from({ length: KN }, (_, i) => {
-      const u = (i / KN) * Math.PI * 2;
-      const r = 0.62 + 0.24 * Math.cos(3 * u);
-      return [r * Math.cos(2 * u), r * Math.sin(2 * u), 0.26 * Math.sin(3 * u)];
-    });
-    const ringPts = [0, 1, 2].map(ri => Array.from({ length: 48 }, (_, i) => {
-      const a = (i / 48) * Math.PI * 2;
-      const rr = 0.72 + ri * 0.1;
-      if (ri === 0) return [Math.cos(a) * rr, Math.sin(a) * rr, 0];
-      if (ri === 1) return [Math.cos(a) * rr, 0, Math.sin(a) * rr];
-      return [0, Math.cos(a) * rr, Math.sin(a) * rr];
-    }));
-
-    function size() {
-      const lowMem = innerWidth < 768 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-      dpr = Math.min(devicePixelRatio || 1, lowMem ? 1.0 : 1.25);
-      W = heroPoster.clientWidth || 1; H = heroPoster.clientHeight || 1;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      const meas = heroPoster.querySelector('[data-pmeasure]');
-      cx = W * 0.5;
-      cy = meas ? meas.offsetTop : H * 0.5;
-      rad = meas ? Math.max(90, meas.offsetWidth * 0.44) : Math.min(W, H) * 0.24;
-    }
-
-    function proj(p, ay, ax, sc) {
-      const cy1 = Math.cos(ay), sy1 = Math.sin(ay);
-      const cx1 = Math.cos(ax), sx1 = Math.sin(ax);
-      const x1 = p[0] * cy1 - p[2] * sy1;
-      const z1 = p[0] * sy1 + p[2] * cy1;
-      const y2 = p[1] * cx1 - z1 * sx1;
-      const z2 = p[1] * sx1 + z1 * cx1;
-      const persp = 2.6 / (2.6 - z2);
-      return [cx + x1 * sc * persp, cy + y2 * sc * persp, z2];
-    }
-
-    function draw(now) {
-      raf = 0;
-      if (!vis || document.hidden) return;
-      const t = (now - t0) / 1000;
-      if (!dragging) { spinY += vY; spinX = Math.max(-1.2, Math.min(1.2, spinX + vX)); vY *= 0.94; vX *= 0.92; }
-
-      const ay = t * 0.34 + spinY;
-      const ax = -0.35 + Math.sin(t * 0.28) * 0.22 + spinX;
-      const age = t - pulseAt;
-      const boost = (age >= 0 && age < 1.1) ? Math.exp(-age * 3.4) : 0;
-      const sc = rad * (0.94 + boost * 0.12);
-
-      const pInfo = PALS[curPal] || PALS.poster;
-      const accentRgb = pInfo.acc;
-      const inv = document.documentElement.dataset.invert === '1';
-      const wireBase = inv ? '17,17,17' : '244,242,238';
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-
-      /* Subtle radial depth halo inside the disc */
-      const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad * 1.02);
-      g.addColorStop(0, `rgba(${accentRgb},0.16)`);
-      g.addColorStop(0.65, `rgba(${wireBase},0.04)`);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(cx, cy, rad * 1.02, 0, Math.PI * 2); ctx.fill();
-
-      if (form === 0) {
-        /* Sculptural 3D Torus Knot */
-        const pts = knotPts.map(p => proj(p, ay, ax, sc));
-        ctx.lineCap = 'round';
-        for (let i = 0; i < KN; i++) {
-          const a = pts[i], b = pts[(i + 1) % KN];
-          const dp = Math.max(0, Math.min(1, ((a[2] + b[2]) * 0.5 + 1.0) * 0.5));
-          ctx.strokeStyle = `rgba(${wireBase},${(0.14 + dp * 0.34).toFixed(3)})`;
-          ctx.lineWidth = 2.2 + dp * 7.5;
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-          if (dp > 0.42) {
-            ctx.strokeStyle = `rgba(${accentRgb},${((dp - 0.42) * 1.1).toFixed(3)})`;
-            ctx.lineWidth = 1.2 + dp * 1.6;
-            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-          }
-        }
-      } else {
-        /* 3D Orbital Gyroscope Rings */
-        ringPts.forEach((ring, ri) => {
-          const pts = ring.map(p => proj(p, ay * (ri === 1 ? -1.1 : 1) + ri * 0.5, ax + ri * 0.4, sc));
-          ctx.beginPath();
-          for (let i = 0; i <= pts.length; i++) {
-            const p = pts[i % pts.length];
-            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
-          }
-          ctx.strokeStyle = ri === 1 ? `rgba(${accentRgb},0.58)` : `rgba(${wireBase},0.34)`;
-          ctx.lineWidth = ri === 1 ? 2.0 : 1.3;
-          ctx.stroke();
-        });
-      }
-
-      /* Expanding pulse wave on click */
-      if (age >= 0 && age < 0.9) {
-        ctx.strokeStyle = `rgba(${accentRgb},${((1 - age / 0.9) * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.arc(cx, cy, rad * (0.28 + age * 0.95), 0, Math.PI * 2); ctx.stroke();
-      }
-
-      raf = requestAnimationFrame(draw);
-    }
-
-    heroPoster.addEventListener('pointerdown', e => {
-      if (e.target.closest('a, button')) return;
-      dragging = true; moved = 0; lx = e.clientX; ly = e.clientY;
-    });
-    addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lx, dy = e.clientY - ly;
-      lx = e.clientX; ly = e.clientY;
-      moved += Math.hypot(dx, dy);
-      spinY += dx * 0.008; spinX = Math.max(-1.2, Math.min(1.2, spinX + dy * 0.006));
-      vY = dx * 0.0018; vX = dy * 0.0014;
-    }, { passive: true });
-    addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false;
-      if (moved < 8) {
-        pulseAt = (performance.now() - t0) / 1000;
-        form = (form + 1) % 2;
-        vY += 0.08;
-        playSfx('mode');
-      }
-    });
-
-    new IntersectionObserver(es => {
-      vis = es[0].isIntersecting;
-      if (vis && !raf) raf = requestAnimationFrame(draw);
-    }, { threshold: 0.02 }).observe(heroPoster);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && vis && !raf) raf = requestAnimationFrame(draw); });
-    addEventListener('resize', size, { passive: true });
-    size();
-    raf = requestAnimationFrame(draw);
-  })();
-
-  /* =========================================================================
-     3. CALLIGRAPHIC SIGNATURE DRAW (Click to Replay)
+     2. CALLIGRAPHIC SIGNATURE DRAW (Click to Replay)
      ========================================================================= */
   const sigWrap = $('.kjs-sig-wrap');
   if (sigWrap) {
@@ -572,20 +360,20 @@
         sigWrap.classList.remove('drawn');
         void sigWrap.offsetWidth;
         sigWrap.classList.add('drawn');
-        playSfx('click');
       });
     }
   }
 
   /* =========================================================================
-     4. 30-SECOND RECRUITER BRIEF MODAL (T key or Dock Pill)
+     3. BRIEF VERSION MODAL (Auto-closes AI Assistant & Palette Menu cleanly!)
      ========================================================================= */
   const briefDlg = $('#kjs-brief');
   function openBrief() {
     if (!briefDlg) return;
+    closePal(false);
+    if (aiPanel && !aiPanel.hidden) setChat(false);
     if (typeof briefDlg.showModal === 'function') briefDlg.showModal();
     else briefDlg.setAttribute('open', '');
-    playSfx('click');
   }
   function closeBrief() {
     if (!briefDlg) return;
@@ -597,7 +385,7 @@
   if (briefDlg) briefDlg.addEventListener('click', e => { if (e.target === briefDlg) closeBrief(); });
 
   /* =========================================================================
-     5. INTERACTIVE SKILLS PHYSICS BALL PIT DRAWER (2D Rigid-Body Auto-Sleeping!)
+     4. INTERACTIVE SKILLS PHYSICS BALL PIT DRAWER (2D Rigid-Body Auto-Sleeping!)
      ========================================================================= */
   (() => {
     const toggle = $('#kjs-pit-toggle'), panel = $('#kjs-pit-panel'), pit = $('#kjs-pit');
@@ -677,24 +465,23 @@
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) { buildPit(); W = pit.clientWidth || W; wakePit(); }
-      else cancelAnimationFrame(raf), raf = 0;
+      else { cancelAnimationFrame(raf); raf = 0; }
       if (window.__pstInvalidateLayout) window.__pstInvalidateLayout();
-      playSfx('click');
     });
     $('#kpit-grav')?.addEventListener('click', e => {
       grav = !grav; e.currentTarget.setAttribute('aria-pressed', grav ? 'true' : 'false');
       e.currentTarget.textContent = grav ? 'Gravity: ON' : 'Zero-G';
       balls.forEach(b => { b.vy += grav ? 80 : -(180 + Math.random() * 140); });
-      wakePit(); playSfx('mode');
+      wakePit();
     });
     $('#kpit-vort')?.addEventListener('click', e => {
       vort = !vort; e.currentTarget.setAttribute('aria-pressed', vort ? 'true' : 'false');
       e.currentTarget.textContent = vort ? 'Vortex: ON' : 'Vortex';
-      wakePit(); playSfx('mode');
+      wakePit();
     });
     $('#kpit-pop')?.addEventListener('click', () => {
       balls.forEach(b => { const a = Math.random() * Math.PI * 2, f = 320 + Math.random() * 280; b.vx = Math.cos(a) * f; b.vy = Math.sin(a) * f; });
-      wakePit(); playSfx('click');
+      wakePit();
     });
     pit.addEventListener('pointerdown', e => {
       pitR = pit.getBoundingClientRect();
@@ -721,7 +508,7 @@
   })();
 
   /* =========================================================================
-     6. ON-DEMAND 3D ARCHITECTURE ORBIT MODAL (Lazy-loads arch3d.js ONLY on click)
+     5. ON-DEMAND 3D ARCHITECTURE ORBIT MODAL (Lazy-loads arch3d.js ONLY on click)
      ========================================================================= */
   let archLoaded = false;
   $$('[data-orbit-p]').forEach(btn => {
@@ -732,10 +519,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = 'assets/js/arch-data.js?v=400';
+      s1.src = 'assets/js/arch-data.js?v=402';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = 'assets/js/arch3d.js?v=400';
+        s2.src = 'assets/js/arch3d.js?v=402';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -744,7 +531,7 @@
   });
 
   /* =========================================================================
-     7. INTERACTIVE AI ASSISTANT DRAWER (`Chat with Kavin JS`)
+     6. THEME-ADAPTIVE AI ASSISTANT DRAWER (`Chat with Kavin JS`)
      ========================================================================= */
   const aiFab = $('#kjs-ai-fab'), aiPanel = $('#kjs-ai-panel'), aiClose = $('#kjs-ai-close');
   const aiBody = $('#kjs-ai-body'), aiForm = $('#kjs-ai-form'), aiInput = $('#kjs-ai-input');
@@ -755,39 +542,42 @@
     if (!aiPanel || !aiFab) return;
     if (open) {
       closePal(false);
+      closeBrief();
       aiPanel.hidden = false;
       requestAnimationFrame(() => aiPanel.classList.add('open'));
       aiFab.setAttribute('aria-expanded', 'true');
       aiFab.innerHTML = X_SVG;
-      setTimeout(() => aiInput && aiInput.focus(), 140);
+      setTimeout(() => aiInput && aiInput.focus(), 160);
     } else {
       aiPanel.classList.remove('open');
       aiPanel.hidden = true;
       aiFab.setAttribute('aria-expanded', 'false');
       aiFab.innerHTML = SPK_SVG;
     }
-    playSfx('click');
   }
 
   function replyTo(q) {
     const s = q.toLowerCase();
     if (/stack|skill|lang|tech|tool|python|fastapi|react|sql/.test(s)) {
-      return 'Kavin\'s daily stack is <strong>Python, SQL, FastAPI, React, JavaScript, PostgreSQL, Git &amp; Linux</strong>, backed by Java, C++, C, Haskell, Hybrid RAG, LLM integration, and Computer Vision. Check the <a href="#pst-s-skills">Skills</a> band (or toggle the Physics Ball Pit!).';
+      return 'Kavin\'s core daily stack is <strong>Python, SQL, FastAPI, React, JavaScript, PostgreSQL, Git &amp; Linux</strong>, backed by Java, C++, C, Haskell, Hybrid RAG, LLM integration, and Computer Vision. Jump to <a href="#pst-s-skills">Skills</a> (or try the Physics Ball Pit!).';
     }
-    if (/open|avail|hire|intern|work|job|chennai/.test(s)) {
-      return 'Yes — Kavin is actively open to <strong>Software Engineering, AI/ML &amp; Data internships</strong> (6th-semester B.Tech CSE at Amrita Chennai, Class of 2028). Email <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or view <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">KavinJS_Resume.pdf ↗</a>.';
+    if (/open|avail|hire|intern|work|job|chennai|role/.test(s)) {
+      return 'Yes — Kavin is open to <strong>Software Engineering, AI/ML &amp; Data internships</strong> (6th-semester B.Tech CSE at Amrita Vishwa Vidyapeetham, Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or grab his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
     }
-    if (/impress|best|project|ragforge|aika|stylemind|ble|research|vericache/.test(s)) {
-      return 'His flagship builds are <strong>RagForge</strong> (BM25 + dense RRF hybrid retrieval &amp; reranking — <a href="/work/ragforge.html">Open Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Open Lab →</a>), <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe), and his cloud research <strong>VeriCache</strong> (verified semantic caching gateway for LLMs).';
+    if (/impress|best|project|ragforge|aika|stylemind|ble|research|vericache|lab/.test(s)) {
+      return 'His flagship systems are <strong>RagForge</strong> (BM25 + dense RRF hybrid retrieval &amp; cross-encoder reranking — <a href="/work/ragforge.html">Open Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Open Lab →</a>), <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe), and his cloud LLM research <strong>VeriCache</strong> (verified semantic caching gateway).';
     }
-    if (/edu|college|amrita|cgpa|gpa/.test(s)) {
+    if (/edu|college|amrita|cgpa|gpa|degree/.test(s)) {
       return 'B.Tech in Computer Science &amp; Engineering at <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (Aug 2024 – May 2028) with an <strong>8.02 CGPA</strong> across DSA, OS, DBMS, Computer Architecture, OOP, and Networks.';
     }
-    if (/club|amcfoss|lead|pr|sponsor/.test(s)) {
-      return 'Kavin is <strong>Public Relations Lead at AMCFOSS</strong>, Amrita\'s 200+ member Free &amp; Open Source Software club, leading sponsorships, outreach, and campus dev events.';
+    if (/club|amcfoss|lead|pr|sponsor|community/.test(s)) {
+      return 'Kavin is <strong>Public Relations Lead at AMCFOSS</strong>, Amrita\'s 200+ member Free &amp; Open Source Software club, leading corporate sponsorships, outreach, and campus dev events.';
     }
     if (/cert|hackerrank|ibm|dbms/.test(s)) {
-      return 'Verified certifications: <strong>HackerRank SQL (Advanced)</strong>, <strong>IBM Generative AI in Action</strong>, and <strong>Amrita DBMS Certificate</strong>.';
+      return 'Verified credentials: <strong>HackerRank SQL (Advanced)</strong>, <strong>IBM Generative AI in Action</strong>, and <strong>Amrita DBMS Certificate</strong>.';
+    }
+    if (/resume|cv|contact|email|github|linkedin|leetcode/.test(s)) {
+      return 'Email: <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> · Resume: <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">KavinJS_Resume.pdf ↗</a> · GitHub: <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">@Kavin-JS ↗</a> · LinkedIn: <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">in/kavinjs ↗</a>.';
     }
     return 'Ask me about Kavin\'s <strong>projects</strong> (RagForge, AIKA, StyleMind AI, BLE Presence, VeriCache), <strong>tech stack</strong>, <strong>Amrita CSE (8.02 CGPA)</strong>, <strong>AMCFOSS leadership</strong>, <strong>certifications</strong>, or <strong>internship availability</strong>.';
   }
@@ -799,7 +589,7 @@
     setTimeout(() => {
       const b = document.createElement('div'); b.className = 'kjs-ai-msg bot'; b.innerHTML = replyTo(txt);
       aiBody.append(b); aiBody.scrollTop = aiBody.scrollHeight;
-    }, 160);
+    }, 150);
   }
 
   if (aiFab && aiPanel) {
@@ -818,7 +608,7 @@
   }
 
   /* =========================================================================
-     8. LIVE GITHUB PUBLIC API HYDRATION FOR POSTER ACTIVITY GRID & ODOMETER
+     7. LIVE GITHUB PUBLIC API HYDRATION FOR POSTER ACTIVITY GRID & STATS
      ========================================================================= */
   (() => {
     const GH_KEY = 'kjs-gh-fus-v1';
@@ -860,7 +650,6 @@
       if (starsEl) starsEl.textContent = String(data.stars);
       if (daysEl) daysEl.textContent = `${data.activeDays} days`;
 
-      /* Overlay live event intensity onto the trailing weeks of the 53-week grid */
       const cells = [...grid.querySelectorAll('.pst-sq')];
       if (cells.length && data.dayMap) {
         const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -879,13 +668,13 @@
   })();
 
   /* =========================================================================
-     9. COPY EMAIL, VCARD, CONTACT MAILTO FORM & KEYBOARD SHORTCUTS (T, S, Esc)
+     8. COPY EMAIL, VCARD, CONTACT MAILTO FORM & KEYBOARD SHORTCUTS (B/T, Esc)
      ========================================================================= */
   $$('[data-copy]').forEach(btn => {
     btn.addEventListener('click', () => {
       const val = btn.dataset.copy;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => { playSfx('mode'); toast(`Copied ${val}`); }).catch(() => toast(val));
+        navigator.clipboard.writeText(val).then(() => toast(`Copied ${val}`)).catch(() => toast(val));
       } else toast(val);
     });
   });
@@ -897,7 +686,7 @@
       a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
       a.download = 'Kavin_JS.vcf'; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      playSfx('mode'); toast('Saved Kavin_JS.vcf');
+      toast('Saved Kavin_JS.vcf');
     });
   });
 
@@ -921,7 +710,6 @@
     const tag = (e.target && e.target.tagName) || '';
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable)) return;
     const k = e.key.toLowerCase();
-    if (k === 't') { e.preventDefault(); openBrief(); }
-    else if (k === 's') { e.preventDefault(); toggleSfx(); }
+    if (k === 'b' || k === 't') { e.preventDefault(); openBrief(); }
   });
 })();
