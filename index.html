@@ -1,692 +1,662 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kavin JS · Full-stack and AI Developer</title>
-<meta name="description" content="Kavin JS: full-stack and AI developer, B.Tech CSE at Amrita Vishwa Vidyapeetham. FastAPI, React and RAG systems. Open to SDE internships.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kavin JS · Software &amp; AI Engineer</title>
+<meta name="description" content="Kavin JS — B.Tech CSE student at Amrita Vishwa Vidyapeetham, Chennai. FastAPI, React, Hybrid RAG, PostgreSQL &amp; systems engineering with 8 live interactive browser labs.">
 <meta name="theme-color" content="#0a0b0e">
 <link rel="canonical" href="https://kavinjs.me/">
-<meta property="og:title" content="Kavin JS · Full-stack and AI Developer">
-<meta property="og:description" content="Full-stack and AI developer: FastAPI, React and RAG systems. B.Tech CSE at Amrita Vishwa Vidyapeetham. Open to SDE internships.">
-<meta name="twitter:title" content="Kavin JS · Full-stack and AI Developer">
-<meta name="twitter:description" content="FastAPI, React and RAG systems. Open to SDE internships.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://kavinjs.me/">
-<meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var d=document.documentElement,dk=localStorage.th=="dark";if(dk)d.dataset.th="dark";var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={studio:1,ironman:1,cap:1,emerald:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-pal2")||"studio");if(!P[k])k="studio";var M={titanium:["#c4cbd6","#8d96a6","196,203,214","#2047b8","#4d7dff","77,125,255","#d6dce6","#0a0b0e"],swiss:["#ff563a","#c82216","255,86,58","#b82014","#ff8a6e","255,138,110","#f6f4ed","#0a0d14"],ironman:["#f5b82e","#c98a00","245,184,46","#a81919","#ff463a","255,70,58","#f2cf74","#0e0809"],cap:["#68a4ff","#2b6be6","104,164,255","#183c8c","#f04452","240,68,82","#dce6f5","#070b14"],emerald:["#34d88f","#009e60","52,216,143","#086640","#66e8b8","102,232,184","#d5ebe0","#080d0b"],cadmium:["#f5c400","#c49b00","245,196,0","#7c5800","#ff8f24","255,143,36","#f2cf46","#0b0b0d"]};var a=M[k==="studio"?(dk?"swiss":"titanium"):k];d.dataset.acc=k;d.style.setProperty("--lime",a[0]);d.style.setProperty("--lime-dim",a[1]);d.style.setProperty("--lime-rgb",a[2]);d.style.setProperty("--acc-ink",a[3]);d.style.setProperty("--acc2",a[4]);d.style.setProperty("--acc2-rgb",a[5]);d.style.setProperty("--ct-bg",a[6]);d.style.setProperty("--ct-ink",a[7])}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kavin JS","url":"https://kavinjs.me/","jobTitle":"Full-stack and AI developer","email":"mailto:kavinjs.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Amrita Vishwa Vidyapeetham"},"sameAs":["https://github.com/Kavin-JS","https://linkedin.com/in/kavinjs","https://leetcode.com/u/KavinJS"]}</script>
-<link rel="stylesheet" href="assets/css/v2.css?v=108">
-<link rel="stylesheet" href="assets/css/sheet.css?v=108">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kavin JS · Software &amp; AI Engineer">
+<meta property="og:description" content="Full-stack FastAPI &amp; React engineering, Hybrid RAG systems, and 8 interactive browser labs.">
+<meta property="og:url" content="https://kavinjs.me/">
+<meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var d=document.documentElement;if(localStorage.th=="dark")d.dataset.th="dark";var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={studio:1,ironman:1,cap:1,emerald:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-pal2")||"studio");d.dataset.acc=P[k]?k:"studio"}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/editorial.css?v=201">
 </head>
-<body>
-<script src="assets/js/intro.js?v=108"></script>
-<noscript><style>.name span>i{transform:none}</style></noscript>
-<a class="skip" href="#track">Skip to content</a>
-<div id="cu" aria-hidden="true"></div>
-<div id="bar"></div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div id="prog" aria-hidden="true"></div>
+<div class="sheet-frame" aria-hidden="true"></div>
 
-<nav id="topnav" aria-label="Primary">
-  <div class="nav-in">
-    <a class="brand" href="#top"><span class="brand-k" aria-hidden="true">K</span><span class="brand-t">Kavin JS</span></a>
-    <ul>
-      <li><a href="#track">Track</a></li>
+
+<header class="topbar">
+  <div class="tb-in">
+    <div class="tb-left"><a class="tb-brand" href="#top"><span class="tb-mark" aria-hidden="true">K</span><span>@Kavin-JS</span></a><span class="tb-chap" aria-live="polite"><b id="tb-chap-num">00</b><span id="tb-chap-lbl">Intro</span></span></div>
+    <ul class="tb-links" role="navigation" aria-label="Primary sections">
       <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#lead">Lead</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#activity">Activity</a></li>
+      <li><a href="#certifications">Certs</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <span class="r">
-      <span class="nav-clk"><span class="nav-pal"><button type="button" class="nav-dot" aria-label="Color palette options" aria-expanded="false" aria-haspopup="menu" title="Color palette"></button><span class="nav-acc" role="menu" aria-label="Color palette options" hidden><button type="button" role="menuitemradio" data-acc="studio" class="on" aria-checked="true"><i class="sw" aria-hidden="true"></i><span>Titanium · Swiss</span></button><button type="button" role="menuitemradio" data-acc="ironman" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Iron Man</span></button><button type="button" role="menuitemradio" data-acc="cap" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Captain America</span></button><button type="button" role="menuitemradio" data-acc="emerald" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Precision Emerald</span></button><button type="button" role="menuitemradio" data-acc="cadmium" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Carbon &amp; Cadmium</span></button></span></span><span id="ck">Chennai</span></span>
-      <a class="nav-pill" href="#tldr" data-tl>30s Brief</a>
-      <button id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark theme">◐</button>
-    </span>
-  </div>
-</nav>
-
-<main id="top">
-<header class="hero">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
-    <defs><path id="bp-c" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/></defs>
-    <g class="bry"><text><textPath href="#bp-c">KAVIN JS · FULL-STACK &amp; AI · CHENNAI · </textPath></text></g>
-    <text x="60" y="72" text-anchor="middle" class="bst">✳</text>
-  </svg>
-  <div class="wrap">
-    <div class="hero-top">
-      <span class="status-chip"><i aria-hidden="true"></i>Open to SDE &amp; AI Internships</span>
-      <div class="hero-meta m"><span>Drag 3D knot · Click to pulse</span><span>Chennai · Class of 2028</span></div>
-    </div>
-    <div class="hero-mid">
-      <h1 class="name" aria-label="Kavin JS"><span aria-hidden="true"><i>Kavin</i></span> <span class="js" aria-hidden="true"><i>JS</i></span></h1>
-      <p class="hero-role">I engineer <strong>FastAPI &amp; React applications</strong> and <strong>retrieval-augmented generation systems</strong>, grounded in data structures, databases and operating systems at Amrita Vishwa Vidyapeetham.</p>
-      <div class="ctas">
-        <a class="btn lime" href="#work">Explore projects ↓</a>
-        <a class="btn glass" href="#tldr" data-tl>30-second brief</a>
-        <a class="btn glass" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
-        <a class="btn glass" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship%20%2F%20Opportunity">Send mail ↗</a>
-      </div>
-    </div>
-    <div class="hero-modes m" id="hero-modes" role="group" aria-label="Switch 3D hero sculpture">
-      <span>3D Form</span>
-      <button type="button" data-m="0" aria-pressed="true">01 Knot</button>
-      <button type="button" data-m="1" aria-pressed="false">02 Lattice</button>
-      <button type="button" data-m="2" aria-pressed="false">03 Gyro</button>
-      <button type="button" data-m="3" aria-pressed="false">04 Galaxy</button>
-      <i class="hm-sep" aria-hidden="true"></i>
-      <button type="button" id="hero-mat" class="hm-util">Finish: Chrome</button>
-      <button type="button" id="hero-burst" class="hm-util" title="Double-click hero or press to fire particle supernova">Burst ✳</button>
-      <button type="button" id="hero-lock" class="hm-util" aria-pressed="false" title="Freeze 3D sculpture to inspect angle (press L)">Lock ⏸</button>
-    </div>
-    <div class="hero-dock" aria-label="Quick engineering highlights">
-      <div><strong>8.02 <em>CGPA</em></strong><span>Amrita CSE · 6th Sem</span></div>
-      <div><strong>08 <em>Live Labs</em></strong><span>Interactive Case Studies</span></div>
-      <div><strong>03 <em>AI Systems</em></strong><span>Hybrid RAG · Multi-Tenant</span></div>
-      <div><strong>PR <em>Lead</em></strong><span>AMCFOSS Open Source</span></div>
+    <div class="tb-right">
+      <span class="tb-clk">
+        <span class="nav-pal">
+          <button type="button" class="nav-dot" aria-label="Color palette options" aria-expanded="false" aria-haspopup="menu" title="Color palette"></button>
+          <span class="nav-acc" role="menu" aria-label="Color palette options" hidden>
+            <button type="button" role="menuitemradio" data-acc="studio" class="on" aria-checked="true"><i class="sw" aria-hidden="true"></i><span>Titanium · Swiss</span></button>
+            <button type="button" role="menuitemradio" data-acc="ironman" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Iron Man</span></button>
+            <button type="button" role="menuitemradio" data-acc="cap" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Captain America</span></button>
+            <button type="button" role="menuitemradio" data-acc="emerald" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Precision Emerald</span></button>
+            <button type="button" role="menuitemradio" data-acc="cadmium" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Carbon &amp; Cadmium</span></button>
+          </span>
+        </span>
+        <span id="ck">--:-- IST</span>
+      </span>
+      <a class="tb-pill" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <button id="th" class="tb-ico" type="button" aria-label="Toggle light and dark mode" title="Toggle Titanium (Light) / Swiss (Dark)">◐</button>
+      <button id="mob-menu-btn" class="tb-ico tb-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
 
-<div class="mq" aria-hidden="true"><div class="mt"><span>Full-Stack</span><span>AI Systems</span><span>Hybrid RAG</span><span>FastAPI</span><span>React</span><span>Shipping</span><span>Full-Stack</span><span>AI Systems</span><span>Hybrid RAG</span><span>FastAPI</span><span>React</span><span>Shipping</span></div></div>
-
-<section class="sec dt-sec" id="track" data-tone="light">
-  <div class="wrap">
-    <div class="sec-bar">
-      <span class="sec-num"><b>01</b>Dual Track</span>
-      <div class="dt-ctrl m" id="dt-ctrl" role="group" aria-label="Focus track view">
-        <button type="button" data-dt="split" aria-pressed="true">Split</button>
-        <button type="button" data-dt="on" aria-pressed="false">On Track</button>
-        <button type="button" data-dt="off" aria-pressed="false">Off Track</button>
-      </div>
-    </div>
-
-    <div class="sec-intro rv">
-      <h2 class="big ln-disp">On track &amp;<br>off track</h2>
-      <p class="sec-sub">Two sides of how I build: production-focused AI &amp; backend engineering on one side, open-source leadership, Linux craft, and creative web systems on the other.</p>
-    </div>
-
-    <div class="dt-grid rv" id="dt-grid" data-focus="split">
-      <!-- ON TRACK: Core Engineering & Shipping -->
-      <article class="dt-card dt-on" data-side="on" data-px="-14">
-        <svg class="dt-topo" viewBox="0 0 560 440" fill="none" aria-hidden="true">
-          <path d="M-20 340 C110 290 210 380 340 270 C440 185 500 210 590 120"/>
-          <path d="M-20 375 C120 325 225 405 360 295 C460 215 515 240 590 155"/>
-          <path d="M-20 410 C130 360 240 430 380 320 C480 245 530 270 590 190"/>
-          <path class="hi" d="M310 -10 C345 95 455 110 570 65"/>
-        </svg>
-        <div class="dt-top m">
-          <span class="dt-tag on"><i></i>01 // ON TRACK</span>
-          <span>SHIPPING · AI &amp; BACKEND</span>
-        </div>
-        <h3 class="dt-h">ON<br><em>TRACK</em></h3>
-        <p class="dt-lead">Retrieval pipelines, multi-tenant FastAPI backends, and interactive systems engineered for clarity, speed, and measurable accuracy.</p>
-        <ul class="dt-list">
-          <li><b>RagForge &amp; AIKA</b><span>Hybrid BM25 + dense RRF, cross-encoder reranking &amp; pgvector tenant isolation</span></li>
-          <li><b>IEEE Research Focus</b><span>Hybrid semantic caching gateway optimizing latency for cloud LLMs</span></li>
-          <li><b>Verified Proof</b><span>8 live browser labs · 8.02 CGPA · HackerRank SQL (Advanced)</span></li>
-        </ul>
-        <div class="dt-foot">
-          <a class="btn lime" href="#work">Inspect 8 builds ↓</a>
-          <a class="btn glass" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
-        </div>
-      </article>
-
-      <!-- OFF TRACK: Community, Craft & Daily Setup -->
-      <article class="dt-card dt-off" data-side="off" data-px="14">
-        <div class="dt-top m">
-          <span class="dt-tag off"><i></i>02 // OFF TRACK</span>
-          <span>COMMUNITY · LINUX · CRAFT</span>
-        </div>
-        <h3 class="dt-h">OFF<br><em>TRACK</em></h3>
-        <p class="dt-lead">Leading open-source outreach on campus, daily-driving Arch-based Linux, and building tactile web interfaces without generic templates.</p>
-        <ul class="dt-list">
-          <li><b>PR Lead · AMCFOSS</b><span>200+ active student members · corporate sponsorships &amp; Tantrotsav events</span></li>
-          <li><b>Daily Environment</b><span>CachyOS Linux, terminal CLI workflows, Git, Docker &amp; reproducible setups</span></li>
-          <li><b>Creative Web Craft</b><span>Custom portfolio architecture, ShonoWear prototypes &amp; micro-interactions</span></li>
-        </ul>
-        <div class="dt-foot">
-          <a class="btn fill" href="#lead">Leadership &amp; Story ↓</a>
-          <a class="btn" href="https://github.com/Kavin-JS" target="_blank" rel="noopener">GitHub Profile ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <!-- Editorial Staggered Parallax Collage ("Pit Wall Moments") -->
-    <div class="ln-collage rv" id="ln-collage" aria-label="Engineering highlights">
-      <a class="ln-tile t-dark" href="/work/ragforge.html" data-px="-18">
-        <span class="m ln-loc">CHENNAI · 2026</span>
-        <strong>Hybrid RAG &amp; Reranking</strong>
-        <span class="m ln-sub">RagForge · BM25 + Dense RRF →</span>
-      </a>
-      <a class="ln-tile t-lime" href="/work/aika.html" data-px="16">
-        <span class="m ln-loc">PLATFORM · V0.2</span>
-        <strong>Multi-Tenant pgvector</strong>
-        <span class="m ln-sub">AIKA · FastAPI + Argon2id →</span>
-      </a>
-      <a class="ln-tile t-light" href="#lead" data-px="-12">
-        <span class="m ln-loc">AMRITA · AMCFOSS</span>
-        <strong>200+ Member FOSS Club</strong>
-        <span class="m ln-sub">PR &amp; Sponsorships Lead →</span>
-      </a>
-      <a class="ln-tile t-dark" href="/work/ble.html" data-px="20">
-        <span class="m ln-loc">CAPSTONE · 2.4 GHZ</span>
-        <strong>3-Node ESP32 Presence</strong>
-        <span class="m ln-sub">BLE RSSI Trilateration →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="about" data-tone="light">
-  <div class="wrap">
-    <div class="sec-bar">
-      <span class="sec-num"><b>02</b>About</span>
-      <span class="m sec-hint">Profile · Amrita CSE · AMCFOSS</span>
-    </div>
-    <div class="abt-grid rv">
-      <div class="abt-main">
-        <p class="stmt">An engineer who builds &amp; <mark class="hl">ships</mark>.<span>I build FastAPI and React applications and retrieval-augmented generation pipelines, primarily in Python, Java and C++. I lead PR &amp; sponsorships at AMCFOSS, Amrita's free and open source software club, and work in Linux every day.</span></p>
-        <div class="ln-sig-wrap rv" data-sig title="Click to replay signature"><svg class="ln-sig" viewBox="0 0 380 104" fill="none" aria-label="Kavin JS signature" role="img"><path class="ln-sp p1" pathLength="1" d="M44 16 C39 36 33 56 26 78 M76 18 C62 32 45 45 36 51 C48 52 57 62 67 74 C70 77 75 76 80 69"/><path class="ln-sp p2" pathLength="1" d="M100 50 C92 47 83 54 81 63 C79 70 86 73 93 67 C98 63 102 55 104 49 C102 58 102 68 107 69 C112 70 117 58 122 50 C123 58 125 69 129 69 C134 69 141 56 146 48 C144 57 143 68 148 69 C153 70 158 60 163 51 C161 60 160 67 162 69 C165 59 173 49 179 51 C182 52 179 64 183 68 C187 72 197 65 206 58"/><path class="ln-sp p2d" pathLength="1" d="M149 36 C150 35 152 35 152 37"/><path class="ln-sp p3" pathLength="1" d="M236 22 C249 18 263 17 272 19 M255 20 C249 44 244 74 233 88 C227 95 217 94 218 85 C219 75 234 67 254 60"/><path class="ln-sp p3b" pathLength="1" d="M308 28 C303 18 287 18 279 27 C272 35 277 43 290 48 C303 53 309 62 300 72 C291 81 273 81 266 72"/><path class="ln-sp p4" pathLength="1" d="M18 89 C104 75 224 72 356 80"/><path class="ln-sp p5" pathLength="1" d="M222 86 C268 83 316 83 348 86"/></svg><span class="m ln-sig-cap">SIGNED · KAVIN JS · CHENNAI</span></div>
-        <div class="abt-rows">
-          <div><span class="m">Backend &amp; RAG</span><p>FastAPI modular monoliths, pgvector multi-tenancy, hybrid retrieval &amp; reranking.</p></div>
-          <div><span class="m">Open Source</span><p>PR Lead at AMCFOSS — sponsor pipelines, internships &amp; campus dev events.</p></div>
-          <div><span class="m">Systems &amp; Linux</span><p>Daily Linux workflow, Dockerized milestones, DSA, OS, DBMS &amp; networks.</p></div>
-        </div>
-      </div>
-      <figure class="ph2-wrap">
-        <div class="ph2" data-tilt="5"><picture><source srcset="assets/img/profile-640.webp" type="image/webp"><img src="assets/img/profile-640.jpg" alt="Portrait of Kavin JS" width="640" height="640" decoding="async" loading="lazy"></picture><i class="ph2-glare" aria-hidden="true"></i></div>
-        <figcaption class="m ph2-cap"><span>Kavin JS</span><span id="ph-xy">Chennai, IN</span></figcaption>
-      </figure>
-    </div>
-    <div class="sts rv">
-      <div data-tilt="4"><strong data-n="8.02" data-d="2" data-s="">8.02</strong><span>CGPA · Class of 2028</span><i class="sts-bar" style="--bw:80%" aria-hidden="true"></i></div>
-      <div data-tilt="4"><strong data-n="3" data-d="0" data-s="">3</strong><span>RAG &amp; AI systems built</span><i class="sts-bar" style="--bw:72%" aria-hidden="true"></i></div>
-      <div data-tilt="4"><strong data-n="8" data-d="0" data-s="">8</strong><span>Case studies, each with a lab</span><i class="sts-bar" style="--bw:100%" aria-hidden="true"></i></div>
-      <div data-tilt="4"><strong data-n="200" data-d="0" data-s="+">200+</strong><span>AMCFOSS builders &amp; PR outreach</span><i class="sts-bar" style="--bw:88%" aria-hidden="true"></i></div>
-    </div>
-  </div>
-</section>
-
-<div class="poster" data-spot aria-hidden="true"><i class="poster-laser" aria-hidden="true"></i>
-  <span class="m pmk">Working method · three steps</span>
-  <span class="prow prow1"><i>01</i>Write it.</span>
-  <span class="prow prow2"><i>02</i>Run it.</span>
-  <span class="prow prow3"><i>03</i>Measure it.</span>
+<main id="main">
+  <!-- 00 · Editorial Poster Hero -->
+  <section class="hero">
+    <div class="ticker" aria-hidden="true">
+  <div class="ticker-track"><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span></div>
 </div>
-
-<section class="sec work" id="work" data-tone="dark">
-  <div class="wrap">
-    <div class="sec-bar">
-      <span class="sec-num"><b>03</b>Selected Projects</span>
-      <span class="m sec-hint">08 Systems · Animated Schematics &amp; Live Browser Labs</span>
-    </div>
-    <div class="sec-intro rv">
-      <h2 class="big">Engineered<br>systems</h2>
-      <p class="sec-sub">Every project pairs an architectural breakdown with an interactive browser simulation — test hybrid retrieval, tenant isolation, colour theory, audio detection, recommenders, typed Haskell pipelines, BLE trilateration, and algorithms live.</p>
-    </div>
-
-    <div class="idx-bar rv">
-      <div class="idx-left">
-        <h3>Flagship builds <span id="w-span">01 — 03</span></h3>
-        <span class="m w-sub">Top 3 centerpieces first · switch to All (8) for full archive</span>
-      </div>
-      <div class="w-filt" id="wfilt" role="group" aria-label="Filter projects by domain">
-        <button type="button" data-f="top" aria-pressed="true">Flagship (3)</button>
-        <button type="button" data-f="all" aria-pressed="false">All (8)</button>
-        <button type="button" data-f="ai" aria-pressed="false">AI &amp; RAG (4)</button>
-        <button type="button" data-f="sys" aria-pressed="false">Systems &amp; IoT (2)</button>
-        <button type="button" data-f="cs" aria-pressed="false">Algorithms &amp; FP (2)</button>
+    <div class="hero-inner">
+    <div class="wrap">
+      <div class="hero-meta-bar">
+        <span>Portfolio · @Kavin-JS</span>
+        <span class="hm-c">Software &amp; AI Engineer</span>
+        <span class="hm-r"><i class="live-dot" aria-hidden="true"></i>Available for Internships · Chennai, India</span>
       </div>
     </div>
-    <div id="work-cf" class="rv"></div>
-  </div>
-</section>
 
-<section class="sec" id="lead" data-tone="light">
-  <div class="wrap">
-    <div class="sec-bar">
-      <span class="sec-num"><b>04</b>Leadership &amp; Education</span>
-      <span class="m sec-hint">Community · Academic Foundation</span>
+    <div class="wrap hero-stage">
+      <h1 class="hero-wordmark"><span class="w-main">Kavin</span><span class="w-acc">JS</span></h1>
+      <div class="hero-echo" aria-hidden="true">KAVIN JS · FULL-STACK &amp; AI · KAVIN JS</div>
     </div>
-    <div class="sec-intro rv">
-      <h2 class="big">Where I've<br>led &amp; learned</h2>
-      <p class="sec-sub">Balancing core Computer Science fundamentals with open-source community outreach, technical event sponsorship, and practical systems engineering.</p>
-    </div>
-    <div class="lead-rail rv" aria-label="Academic and leadership timeline">
-      <i class="rail-pulse" aria-hidden="true"></i>
-      <div class="rail-node"><b class="m">Aug 2024</b><span>Started B.Tech CSE · Amrita</span></div>
-      <div class="rail-node"><b class="m">Jun 2026</b><span>PR Lead · AMCFOSS</span></div>
-      <div class="rail-node active"><b class="m">Now · 6th Sem</b><span>8.02 CGPA · Open to SDE Internships</span></div>
-      <div class="rail-node"><b class="m">May 2028</b><span>B.Tech Graduation</span></div>
-    </div>
-    <div class="lead-grid rv">
-      <article class="lead-card" data-spot data-tilt="4">
-        <div class="lead-top"><span class="badge-pill">Open Source Leadership</span><span class="m lead-date">Jun 2026 — Present</span></div>
-        <h3>PR Lead, AMCFOSS</h3>
-        <p class="lead-org">Amrita Vishwa Vidyapeetham · Chennai</p>
-        <p>Leading external industry outreach and sponsorships for Amrita's free and open source software community.</p>
-        <ul class="lead-pts">
-          <li>Researching tech partners, managing sponsor pipelines, and pitching event collaborations.</li>
-          <li>Building industry-to-student internship channels and alumni connections.</li>
-          <li>Coordinating member onboarding and volunteers across workshops, hackathons and coding contests.</li>
-        </ul>
-      </article>
-      <article class="lead-card" data-spot data-tilt="4">
-        <div class="lead-top"><span class="badge-pill">CGPA 8.02 · 6th Semester</span><span class="m lead-date">Aug 2024 — May 2028</span></div>
-        <h3>B.Tech, Computer Science</h3>
-        <p class="lead-org">Amrita Vishwa Vidyapeetham · Chennai</p>
-        <p>Undergraduate CSE curriculum focused on systems foundations, algorithmic problem solving, database internals, and applied machine learning.</p>
-        <div class="cw-tags">
-          <span>Data Structures &amp; Algorithms</span>
-          <span>Operating Systems</span>
-          <span>DBMS</span>
-          <span>Computer Architecture</span>
-          <span>OOP</span>
-          <span>Computer Networks</span>
+
+    <div class="wrap">
+      <div class="hero-foot">
+        <p class="hero-lead">I engineer <strong>FastAPI &amp; React applications</strong> and <strong>hybrid RAG systems</strong>, grounded in DSA, databases, and operating systems at Amrita Vishwa Vidyapeetham.</p>
+        <div class="hero-acts">
+          <a class="btn primary" href="#projects">Explore 08 Projects ↓</a>
+          <a class="btn" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+          <a class="scroll-cue" href="#about">Scroll ↓</a>
         </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="skills" data-tone="light">
-  <div class="wrap">
-    <div class="sec-bar">
-      <span class="sec-num"><b>05</b>Skills &amp; Credentials</span>
-      <span class="m sec-hint">Proficiency Matrix · Physics Sandbox · Certifications</span>
-    </div>
-    <div class="sec-intro rv">
-      <h2 class="big">Tools I<br>ship with</h2>
-      <p class="sec-sub">Three accented segments mark core daily drivers. Drag and throw the spheres in the 2D physics sandbox below to explore the stack interactively.</p>
-    </div>
-    <div class="sk rv">
-      <div><h3>Languages</h3><ul><li data-p="3">Python</li><li data-p="3">SQL</li><li data-p="2">Java</li><li data-p="2">C++</li><li data-p="2">C</li><li data-p="1">Haskell</li><li data-p="1">VHDL</li></ul></div>
-      <div><h3>Web &amp; Backend</h3><ul><li data-p="3">FastAPI</li><li data-p="3">React</li><li data-p="3">JavaScript</li><li data-p="3">HTML / CSS</li><li data-p="2">REST APIs</li><li data-p="2">Bootstrap</li></ul></div>
-      <div><h3>AI &amp; Tooling</h3><ul><li data-p="3">RAG</li><li data-p="3">Git · Linux</li><li data-p="2">LLM Integration</li><li data-p="2">OpenAI API</li><li data-p="1">Computer Vision</li><li data-p="1">Recommenders</li></ul></div>
-      <div><h3>CS Core</h3><ul><li data-p="3">PostgreSQL</li><li data-p="2">DSA · OOP</li><li data-p="2">OS · DBMS</li><li data-p="1">MySQL</li><li data-p="1">Networks</li><li data-p="1">System Design</li></ul></div>
-    </div>
-    <div class="pit rv" id="pit" aria-hidden="true">
-      <div class="pit-ctl"><span class="m dnt">Drag · Click sphere to highlight</span><button type="button" class="pit-btn m" id="pit-grav" aria-pressed="false">Zero-G</button><button type="button" class="pit-btn m" id="pit-mag" aria-pressed="false">Vortex</button><button type="button" class="pit-btn m" id="pit-pop">Scatter ✳</button></div>
-      <ul class="pit-leg" aria-label="Colour key">
-        <li class="g0"><span>Languages</span></li>
-        <li class="g1"><span>Web &amp; Backend</span></li>
-        <li class="g2"><span>AI &amp; Tooling</span></li>
-        <li class="g3"><span>CS Core</span></li>
-      </ul>
-    </div>
-    <ul class="ce rv">
-      <li data-spot><b>HackerRank</b> · SQL (Advanced)</li>
-      <li data-spot><b>IBM</b> · Generative AI in Action</li>
-      <li data-spot><b>Amrita</b> · DBMS Certificate</li>
-    </ul>
-  </div>
-</section>
-
-<section class="ct" id="contact" data-tone="lime">
-  <div class="wrap">
-    <div class="cfx"><canvas aria-hidden="true"></canvas><h2 class="sr">Let's talk.</h2></div>
-    <div class="cgr">
-      <div>
-        <a class="em" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship%20%2F%20Opportunity">kavinjs.dev@gmail.com</a>
-        <div class="c-acts">
-          <a class="cpb fill" data-mag href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship%20%2F%20Opportunity">Send mail ↗</a>
-          <button class="cpb" data-mag type="button" data-copy="kavinjs.dev@gmail.com">Copy email</button>
-          <button class="cpb" data-mag type="button" id="save-vcf">Save vCard ↓</button>
-        </div>
-        <p class="m cr">Open to SDE &amp; AI internships · Chennai, IST · Replies within 24h</p>
       </div>
-      <div class="cn" data-spot>
-        <p class="m">Quick note · pre-fills your mail app</p>
-        <form class="qmail" id="qmail">
-          <input id="qm-from" type="text" placeholder="Your name / team or role" aria-label="Your name, team or role">
-          <textarea id="qm-msg" rows="2" placeholder="Hey Kavin, reaching out about an SDE / AI internship…" aria-label="Short message"></textarea>
-          <div class="qm-btns">
-            <button class="btn fill-dk" data-mag id="qm-btn" type="submit">Compose email ↗</button>
-            <a class="btn" data-mag href="#tldr" data-tl>30-second brief</a>
+    </div>
+    </div>
+  </section>
+
+  <!-- 01 · About -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">01 // Profile</span>
+          <h2 class="sec-title">About Kavin</h2>
+        </div>
+        <p class="sec-note">3rd-year B.Tech CSE core student building practical software, retrieval pipelines, and open-source campus communities.</p>
+      </header>
+
+      <div class="about-grid">
+        <div class="rv">
+          <p class="about-copy">I build FastAPI and React applications and retrieval-augmented generation pipelines, primarily in Python, SQL, Java, and C++. <span class="dim">I also lead Public Relations &amp; sponsorships at AMCFOSS, Amrita's 200+ member open-source software club, and work in Linux every day.</span></p>
+
+          <dl class="meta-table">
+            <div class="meta-row"><dt>Based in</dt><dd>Chennai, Tamil Nadu, India</dd></div>
+            <div class="meta-row"><dt>Status</dt><dd>Open to Software Engineering, AI/ML &amp; Data Internships</dd></div>
+            <div class="meta-row"><dt>Education</dt><dd>B.Tech CSE (8.02 CGPA · 6th Sem) @ Amrita Vishwa Vidyapeetham</dd></div>
+            <div class="meta-row"><dt>Leadership</dt><dd>PR Lead @ AMCFOSS Open Source Club (200+ members)</dd></div>
+            <div class="meta-row"><dt>On GitHub</dt><dd><a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">@Kavin-JS ↗</a></dd></div>
+          </dl>
+
+          <div class="about-links">
+            <a class="link-chip" href="https://github.com/Kavin-JS" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="link-chip" href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="link-chip" href="https://leetcode.com/u/KavinJS" target="_blank" rel="noopener">LeetCode ↗</a>
+            <a class="link-chip" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
           </div>
-        </form>
+        </div>
+
+        <figure class="portrait-box rv">
+          <picture>
+            <source srcset="assets/img/profile-640.webp" type="image/webp">
+            <img src="assets/img/profile-640.jpg" alt="Portrait of Kavin JS" width="640" height="640" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span>Kavin JS</span><span>Chennai · IN</span></figcaption>
+        </figure>
       </div>
     </div>
-    <div class="cb">
-      <div class="cc" data-spot data-tilt="4">
-        <p class="m">Profiles</p>
-        <a class="cl" href="https://github.com/Kavin-JS" target="_blank" rel="noopener"><b>GitHub</b><span class="m">Kavin-JS</span><i aria-hidden="true">↗</i></a>
-        <a class="cl" href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener"><b>LinkedIn</b><span class="m">in/kavinjs</span><i aria-hidden="true">↗</i></a>
-        <a class="cl" href="https://leetcode.com/u/KavinJS" target="_blank" rel="noopener"><b>LeetCode</b><span class="m">u/KavinJS</span><i aria-hidden="true">↗</i></a>
+  </section>
+
+  <!-- 02 · Projects Index + Full-Spread Plates -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">02 // Eight systems · pinned by Kavin</span>
+          <h2 class="sec-title">Projects</h2>
+        </div>
+        <p class="sec-note">Every project pairs its source repository with an interactive in-browser lab to test retrieval, tenant isolation, color math, audio, and algorithms live.</p>
+      </header>
+
+      <div class="proj-controls rv">
+        <div class="proj-filters" role="group" aria-label="Filter projects">
+          <button type="button" data-f="all" aria-pressed="true">All (8)</button>
+          <button type="button" data-f="top" aria-pressed="false">Flagship (3)</button>
+          <button type="button" data-f="ai" aria-pressed="false">AI &amp; RAG (4)</button>
+          <button type="button" data-f="sys" aria-pressed="false">Systems &amp; IoT (2)</button>
+          <button type="button" data-f="cs" aria-pressed="false">Algorithms &amp; FP (2)</button>
+        </div>
+        <span class="proj-count" id="proj-count">Showing 08 / 08</span>
       </div>
-      <div class="cc" data-spot data-tilt="4">
-        <p class="m">Resume</p>
-        <p class="cp2">Prefer a concise one-page PDF? Grab the latest copy straight from GitHub.</p>
-        <a class="btn fill-dk" data-mag href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Open resume PDF ↗</a>
-      </div>
-      <div class="cc" data-spot data-tilt="4">
-        <p class="m">Availability</p>
-        <p class="stt"><span class="dot" aria-hidden="true"></span>Open to SDE internships</p>
-        <p class="m" style="opacity:.86;margin:0">Chennai, India · <span id="ctclk">--:--</span> IST</p>
-        <p class="m" id="ist-status" style="opacity:.72;margin:2px 0 0;font-size:.64rem">Checking local window…</p>
+
+      <nav class="proj-index rv" aria-label="Project quick index">
+      <a href="#p-ragforge" data-cat="top ai"><span class="pi-top"><span class="pi-num">[01]</span><span class="pi-lang">Python</span></span><span class="pi-name">RagForge</span></a>
+      <a href="#p-aika" data-cat="top ai"><span class="pi-top"><span class="pi-num">[02]</span><span class="pi-lang">FastAPI</span></span><span class="pi-name">AIKA</span></a>
+      <a href="#p-stylemind" data-cat="top ai"><span class="pi-top"><span class="pi-num">[03]</span><span class="pi-lang">React · FastAPI</span></span><span class="pi-name">StyleMind AI</span></a>
+      <a href="#p-voice" data-cat="sys"><span class="pi-top"><span class="pi-num">[04]</span><span class="pi-lang">Python</span></span><span class="pi-name">Voice Wake-Word</span></a>
+      <a href="#p-rec" data-cat="ai"><span class="pi-top"><span class="pi-num">[05]</span><span class="pi-lang">Python</span></span><span class="pi-name">Recommender</span></a>
+      <a href="#p-ts" data-cat="cs"><span class="pi-top"><span class="pi-num">[06]</span><span class="pi-lang">Haskell</span></span><span class="pi-name">TransportSense</span></a>
+      <a href="#p-ble" data-cat="sys"><span class="pi-top"><span class="pi-num">[07]</span><span class="pi-lang">ESP32 · C++</span></span><span class="pi-name">BLE Presence</span></a>
+      <a href="#p-dsa" data-cat="cs"><span class="pi-top"><span class="pi-num">[08]</span><span class="pi-lang">Python · C</span></span><span class="pi-name">DSA Practice</span></a>
+      </nav>
+
+      <div class="plates">
+      <article class="plate rv" id="p-ragforge" data-cat="top ai">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 01 / 08</span>
+          <span class="ph-lang">Written in <b>Python</b></span>
+          <span>Featured · 2026</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">RagForge</h3>
+              <span class="plate-big-num" aria-hidden="true">01</span>
+            </div>
+            <p class="plate-desc">Production-grade RAG pipeline combining hybrid sparse & dense retrieval with cross-encoder reranking and statistical evaluation.</p>
+            <ul class="plate-specs"><li>Hybrid sparse (BM25) + dense vector retrieval fused via Reciprocal Rank Fusion</li><li>Adaptive query routing and hierarchical summarization for long technical docs</li><li>Statistical bootstrap evaluation framework tracking MRR@5 and faithfulness</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>Python</span><span>Hybrid RAG</span><span>Reranking</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/ragforge.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/RagForge" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>Python · Hybrid RAG · Reranking · 2026</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-aika" data-cat="top ai">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 02 / 08</span>
+          <span class="ph-lang">Written in <b>FastAPI</b></span>
+          <span>v0.2 Active · 2026</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">AIKA</h3>
+              <span class="plate-big-num" aria-hidden="true">02</span>
+            </div>
+            <p class="plate-desc">Modular FastAPI + pgvector knowledge platform with strict tenant isolation, Argon2id auth, Redis caching, and Dockerized milestones.</p>
+            <ul class="plate-specs"><li>Request-scoped FastAPI dependency injection enforcing strict per-tenant isolation</li><li>Argon2id password hashing + JWT auth + Redis sliding-window rate limits</li><li>PostgreSQL pgvector embeddings with Docker Compose & Alembic migrations</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>FastAPI</span><span>pgvector</span><span>Docker</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/aika.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/AIKA" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>FastAPI · pgvector · Docker · 2026</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-stylemind" data-cat="top ai">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 03 / 08</span>
+          <span class="ph-lang">Written in <b>React · FastAPI</b></span>
+          <span>In Development · 2026</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">StyleMind AI</h3>
+              <span class="plate-big-num" aria-hidden="true">03</span>
+            </div>
+            <p class="plate-desc">Full-stack personal stylist pairing a PostgreSQL virtual wardrobe, pretrained CV garment tagging, and grounded LLM chat.</p>
+            <ul class="plate-specs"><li>PostgreSQL relational wardrobe schema storing garment slots, seasons & HSL color</li><li>Pretrained computer vision classifier auto-tags uploaded closet items</li><li>Grounded LLM stylist recommends only owned garment IDs (zero hallucinated clothes)</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>React</span><span>FastAPI</span><span>Vision + LLM</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/stylemind.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/Shonowear-Ver4.0" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>React · FastAPI · Vision + LLM · 2026</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-voice" data-cat="sys">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 04 / 08</span>
+          <span class="ph-lang">Written in <b>Python</b></span>
+          <span>Completed · 2025</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">Voice Wake-Word</h3>
+              <span class="plate-big-num" aria-hidden="true">04</span>
+            </div>
+            <p class="plate-desc">100% offline wake-word detector built on Vosk and SoundDevice with live confidence telemetry and tunable ROC thresholds.</p>
+            <ul class="plate-specs"><li>Zero-cloud real-time PCM audio streaming via SoundDevice + compact Vosk model</li><li>Interactive threshold tuning balancing false accepts vs. wake responsiveness</li><li>Clean callback trigger design ready for virtual LED or local MQTT hooks</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>Python</span><span>Vosk ASR</span><span>Offline Edge</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/voice.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/Voice-Wake-Word-System" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>Python · Vosk ASR · Offline Edge · 2025</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-rec" data-cat="ai">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 05 / 08</span>
+          <span class="ph-lang">Written in <b>Python</b></span>
+          <span>Completed · 2025</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">Recommender</h3>
+              <span class="plate-big-num" aria-hidden="true">05</span>
+            </div>
+            <p class="plate-desc">Real-time recommendation engine fusing learned user-item embeddings with diversity and popularity re-ranking heuristics.</p>
+            <ul class="plate-specs"><li>Collaborative filtering + learned latent embeddings trained on user interactions</li><li>Popularity penalty and genre diversity re-ranker preventing echo-chamber lists</li><li>Clean inference pipeline separating training loops from low-latency serving</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>Python</span><span>Deep Learning</span><span>Rankers</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/recommender.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>Python · Deep Learning · Rankers · 2025</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-ts" data-cat="cs">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 06 / 08</span>
+          <span class="ph-lang">Written in <b>Haskell</b></span>
+          <span>Completed · 2025</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">TransportSense</h3>
+              <span class="plate-big-num" aria-hidden="true">06</span>
+            </div>
+            <p class="plate-desc">Pure Haskell emission analytics rejecting malformed trips at the boundary via Either algebraic types and strict folds.</p>
+            <ul class="plate-specs"><li>Algebraic sum types & Either TripError validation eliminate invalid states at parse</li><li>Strict foldl' aggregation prevents lazy thunk space leaks on large transit logs</li><li>Mode-swap counterfactual engine calculates exact CO2 reductions per route</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>Haskell</span><span>Pure FP</span><span>Types</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/transportsense.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/TransportSense" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>Haskell · Pure FP · Types · 2025</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-ble" data-cat="sys">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 07 / 08</span>
+          <span class="ph-lang">Written in <b>ESP32 · C++</b></span>
+          <span>Capstone · 2025</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">BLE Presence</h3>
+              <span class="plate-big-num" aria-hidden="true">07</span>
+            </div>
+            <p class="plate-desc">Multi-node classroom presence verification fusing noisy BLE RSSI over Wi-Fi with 10-sample median smoothing and rule checks.</p>
+            <ul class="plate-specs"><li>3-node ESP32 BLE scanner mesh streaming timestamped RSSI packets over Wi-Fi</li><li>10-sample median filter + calibrated indoor path-loss (n≈2.4) tames 2.4 GHz jitter</li><li>Multi-node rule engine (>=2 strong nodes + 8/10 consistency) blocks corridor leaks</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>ESP32</span><span>BLE RSSI</span><span>Trilateration</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/ble.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>ESP32 · BLE RSSI · Trilateration · 2025</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
+      <article class="plate rv" id="p-dsa" data-cat="cs">
+        <header class="plate-head">
+          <span class="ph-idx">Projects 08 / 08</span>
+          <span class="ph-lang">Written in <b>Python · C</b></span>
+          <span>Ongoing · 2024–26</span>
+        </header>
+        <div class="plate-body">
+          <div>
+            <div class="plate-title-row">
+              <h3 class="plate-title">DSA Practice</h3>
+              <span class="plate-big-num" aria-hidden="true">08</span>
+            </div>
+            <p class="plate-desc">Daily algorithmic problem solving in Python and manual-memory C across sorting, binary search, trees, graphs, and dynamic programming.</p>
+            <ul class="plate-specs"><li>Pattern-organized solutions across two pointers, monotonic stacks, graphs & DP</li><li>Manual pointer implementations in C checked cleanly against memory leaks</li><li>Interactive browser lab visualizing sorting, binary search & LCS DP live</li></ul>
+          </div>
+          <div class="plate-side">
+            <div class="plate-tags"><span>Python</span><span>Manual C</span><span>Algorithms</span></div>
+            <div class="plate-acts">
+              <a class="btn primary" href="/work/dsa.html">Open Live Lab →</a>
+              <a class="btn" href="https://github.com/Kavin-JS/DSA-Practice" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="plate-foot">
+          <span>Python · Manual C · Algorithms · 2024–26</span>
+          <span>Browser Lab + Architecture Breakdown</span>
+        </footer>
+      </article>
       </div>
     </div>
-    <div class="ln-sig-ct rv" data-sig title="Click to replay signature"><svg class="ln-sig" viewBox="0 0 380 104" fill="none" aria-label="Kavin JS signature" role="img"><path class="ln-sp p1" pathLength="1" d="M44 16 C39 36 33 56 26 78 M76 18 C62 32 45 45 36 51 C48 52 57 62 67 74 C70 77 75 76 80 69"/><path class="ln-sp p2" pathLength="1" d="M100 50 C92 47 83 54 81 63 C79 70 86 73 93 67 C98 63 102 55 104 49 C102 58 102 68 107 69 C112 70 117 58 122 50 C123 58 125 69 129 69 C134 69 141 56 146 48 C144 57 143 68 148 69 C153 70 158 60 163 51 C161 60 160 67 162 69 C165 59 173 49 179 51 C182 52 179 64 183 68 C187 72 197 65 206 58"/><path class="ln-sp p2d" pathLength="1" d="M149 36 C150 35 152 35 152 37"/><path class="ln-sp p3" pathLength="1" d="M236 22 C249 18 263 17 272 19 M255 20 C249 44 244 74 233 88 C227 95 217 94 218 85 C219 75 234 67 254 60"/><path class="ln-sp p3b" pathLength="1" d="M308 28 C303 18 287 18 279 27 C272 35 277 43 290 48 C303 53 309 62 300 72 C291 81 273 81 266 72"/><path class="ln-sp p4" pathLength="1" d="M18 89 C104 75 224 72 356 80"/><path class="ln-sp p5" pathLength="1" d="M222 86 C268 83 316 83 348 86"/></svg><span class="m">ALWAYS BUILDING · ALWAYS SHIPPING</span></div>
-    <div class="f3">
-      <div class="f3-col">
-        <span class="m f3-hd">01 · Code &amp; Profiles</span>
-        <ul>
-          <li><a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">GitHub · Kavin-JS ↗</a></li>
-          <li><a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">LinkedIn · kavinjs ↗</a></li>
-          <li><a href="/work/ragforge.html">RagForge Lab →</a></li>
-          <li><a href="/work/aika.html">AIKA Platform →</a></li>
-          <li><a href="/work/stylemind.html">StyleMind AI →</a></li>
-        </ul>
+  </section>
+
+  <!-- 03 · Skills -->
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">03 // 25 skills in four groups</span>
+          <h2 class="sec-title">Skills</h2>
+        </div>
+        <p class="sec-note">Three bars mark core daily drivers used across production projects; one and two bars mark supporting languages and coursework tools.</p>
+      </header>
+
+      <div class="skill-groups">
+      <div class="sg rv">
+        <div class="sg-head">
+          <span class="sg-num">01 // GROUP</span>
+          <h3 class="sg-name">Languages</h3>
+          <p class="sg-sub">Daily drivers & systems foundations</p>
+        </div>
+        <ul class="sg-list"><li><span class="sk-left"><span class="sk-idx">[01]</span><span class="sk-label">Python</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[02]</span><span class="sk-label">SQL</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[03]</span><span class="sk-label">Java</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[04]</span><span class="sk-label">C++</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[05]</span><span class="sk-label">C</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[06]</span><span class="sk-label">Haskell</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[07]</span><span class="sk-label">VHDL</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li></ul>
       </div>
-      <div class="f3-col f3-enq">
-        <span class="m f3-hd">02 · Direct Enquiries</span>
-        <p>Open to Software Engineering, AI/ML &amp; Data internships. Based in Chennai, India.</p>
-        <div class="f3-acts">
-          <a class="f3-cta" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">kavinjs.dev@gmail.com ↗</a>
-          <a class="f3-sub m" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
-          <a class="f3-sub m" href="#tldr" data-tl>30s Brief</a>
+      <div class="sg rv">
+        <div class="sg-head">
+          <span class="sg-num">02 // GROUP</span>
+          <h3 class="sg-name">Web & Backend</h3>
+          <p class="sg-sub">Full-stack interfaces & typed APIs</p>
+        </div>
+        <ul class="sg-list"><li><span class="sk-left"><span class="sk-idx">[08]</span><span class="sk-label">FastAPI</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[09]</span><span class="sk-label">React</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[10]</span><span class="sk-label">JavaScript</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[11]</span><span class="sk-label">HTML / CSS</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[12]</span><span class="sk-label">REST APIs</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[13]</span><span class="sk-label">Bootstrap</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li></ul>
+      </div>
+      <div class="sg rv">
+        <div class="sg-head">
+          <span class="sg-num">03 // GROUP</span>
+          <h3 class="sg-name">AI & Tooling</h3>
+          <p class="sg-sub">Retrieval pipelines, LLMs & daily Linux</p>
+        </div>
+        <ul class="sg-list"><li><span class="sk-left"><span class="sk-idx">[14]</span><span class="sk-label">RAG</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[15]</span><span class="sk-label">Git · Linux</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[16]</span><span class="sk-label">LLM Integration</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[17]</span><span class="sk-label">OpenAI API</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[18]</span><span class="sk-label">Computer Vision</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[19]</span><span class="sk-label">Recommenders</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li></ul>
+      </div>
+      <div class="sg rv">
+        <div class="sg-head">
+          <span class="sg-num">04 // GROUP</span>
+          <h3 class="sg-name">CS Core</h3>
+          <p class="sg-sub">Databases, internals & engineering rigor</p>
+        </div>
+        <ul class="sg-list"><li><span class="sk-left"><span class="sk-idx">[20]</span><span class="sk-label">PostgreSQL</span></span><span class="sk-pips" aria-label="Proficiency 3 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[21]</span><span class="sk-label">DSA · OOP</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[22]</span><span class="sk-label">OS · DBMS</span></span><span class="sk-pips" aria-label="Proficiency 2 of 3"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[23]</span><span class="sk-label">MySQL</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[24]</span><span class="sk-label">Networks</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li><li><span class="sk-left"><span class="sk-idx">[25]</span><span class="sk-label">System Design</span></span><span class="sk-pips" aria-label="Proficiency 1 of 3"><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></li></ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Experience & Education (Sticky Left Year Column) -->
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">04 // The year each milestone began stands at the left</span>
+          <h2 class="sec-title">Experience</h2>
+        </div>
+        <p class="sec-note">Open-source leadership, academic systems research, and Computer Science core curriculum.</p>
+      </header>
+
+      <div class="exp-layout">
+        <aside class="exp-year-rail" aria-live="polite">
+          <span class="exp-year-label">Active Milestone Year</span>
+          <div class="exp-year-slot" aria-hidden="true"><div class="exp-year-track" id="exp-year-track"><span>2026</span><span>2026</span><span>2024</span></div></div>
+          <span class="exp-year-sub" id="exp-year-sub">PR Lead · AMCFOSS</span>
+        </aside>
+
+        <div class="exp-entries">
+          <i class="exp-spine-fill" id="exp-spine-fill" aria-hidden="true"></i>
+          <article class="exp-item active rv" data-year="2026" data-label="PR Lead · AMCFOSS">
+            <div class="exp-top"><span class="et-tag">Leadership</span><span>Jun 2026 to Present · [2026–now]</span></div>
+            <h3>Public Relations Lead · AMCFOSS</h3>
+            <p class="exp-org">Amrita Vishwa Vidyapeetham · Chennai</p>
+            <p>Leading external industry outreach, corporate sponsorships, and community events for Amrita's 200+ member free and open-source software club.</p>
+            <ul class="exp-pts">
+              <li>Building sponsor pipelines and pitching collaborations for technical events and Tantrotsav workshops.</li>
+              <li>Connecting industry engineers and alumni with students for internships and technical mentorship.</li>
+              <li>Coordinating volunteers, onboarding, and community coding sessions across campus.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item rv" data-year="2026" data-label="Research · VeriCache">
+            <div class="exp-top"><span class="et-tag">Academic Research</span><span>2026 · In Progress · [2026]</span></div>
+            <h3>Hybrid Semantic Caching Gateway (VeriCache)</h3>
+            <p class="exp-org">Individual Cloud Computing Research · IEEE Conference Target</p>
+            <p>Designing a multi-stage verified semantic caching gateway for cloud LLMs to reduce redundant inference latency and cost without stale or inverted answers.</p>
+            <ul class="exp-pts">
+              <li>Combines exact cache lookup, vector similarity search, and entity/negation verification guards.</li>
+              <li>Benchmarked locally using open-source tooling and reproducible evaluation harnesses.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item rv" data-year="2024" data-label="Education · Amrita CSE">
+            <div class="exp-top"><span class="et-tag">Education</span><span>Aug 2024 to May 2028 · [2024–2028]</span></div>
+            <h3>B.Tech, Computer Science &amp; Engineering</h3>
+            <p class="exp-org">Amrita Vishwa Vidyapeetham · Chennai · CGPA 8.02 (6th Sem)</p>
+            <p>Undergraduate CSE core curriculum grounded in algorithmic problem solving, operating systems, database internals, and applied machine learning.</p>
+            <div class="cw-row">
+              <span>Data Structures &amp; Algorithms</span>
+              <span>Operating Systems</span>
+              <span>DBMS</span>
+              <span>Computer Architecture</span>
+              <span>OOP</span>
+              <span>Computer Networks</span>
+            </div>
+          </article>
         </div>
       </div>
     </div>
-    <div class="fl m">
-      <span>© 2026 Kavin JS · Class of 2028 · <a id="gh-live-commit" href="https://github.com/Kavin-JS/kavin-js.github.io" target="_blank" rel="noopener">git:main</a></span>
-      <span class="fl-links"><a href="/?intro">Replay IMAX Intro ↗</a><button type="button" class="fl-btn" id="ft-sfx">Sound (S)</button><button type="button" class="fl-btn" id="ft-amb">Ambient (A)</button></span>
+  </section>
+
+  <!-- 05 · Activity (Live GitHub Public Telemetry) -->
+  <section class="sec" id="activity">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">05 // Live public telemetry on GitHub</span>
+          <h2 class="sec-title">Activity</h2>
+        </div>
+        <p class="sec-note">Fetched directly from GitHub's public API for <strong>@Kavin-JS</strong> (cached 1 hour locally, zero fabricated stats).</p>
+      </header>
+
+      <div class="act-grid rv">
+        <div class="act-stat"><strong id="gh-repos">—</strong><span>Public Repositories</span></div>
+        <div class="act-stat"><strong id="gh-stars">—</strong><span>Total GitHub Stars</span></div>
+        <div class="act-stat"><strong id="gh-days">—</strong><span>Active Days (Recent Events)</span></div>
+        <div class="act-stat"><strong id="gh-lang">Python</strong><span>Primary Language</span></div>
+      </div>
+
+      <div class="act-lower rv">
+        <div class="act-card">
+          <div class="act-card-hd">
+            <span>12-Week Public Activity Grid</span>
+            <span id="gh-status">Loading live data…</span>
+          </div>
+          <div class="heat-wrap"><div class="heat-grid" id="gh-heat" aria-label="12-week GitHub public activity grid"></div></div>
+          <div class="heat-foot">
+            <span>Source: api.github.com/users/Kavin-JS/events/public</span>
+            <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">Open full profile ↗</a>
+          </div>
+        </div>
+
+        <div class="act-card">
+          <div class="act-card-hd">
+            <span>Recent Public Pushes &amp; Repos</span>
+            <a href="https://github.com/Kavin-JS?tab=repositories" target="_blank" rel="noopener">All Repos ↗</a>
+          </div>
+          <ul class="commit-list" id="gh-commits">
+            <li><div class="commit-top"><span>Kavin-JS</span><span>github.com</span></div><div class="commit-msg">Loading latest public commits and repositories…</div></li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-  <script>(function(){var e=document.getElementById("ctclk");function t(){e.textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"})}t();setInterval(t,30000)})()</script>
-</section>
+  </section>
+
+  <!-- 06 · Certifications (Punched as Each Passes the Middle) -->
+  <section class="sec" id="certifications">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">06 // Three certificates, each punched as it passes the middle</span>
+          <h2 class="sec-title">Certifications</h2>
+        </div>
+        <p class="sec-note">Verified credentials across SQL query engineering, generative AI workflows, and relational database internals.</p>
+      </header>
+
+      <div class="cert-list">
+        <article class="cert-ticket">
+          <span class="cert-idx">[01]</span>
+          <div><span class="cert-issuer">HackerRank</span><h3 class="cert-name">SQL (Advanced)</h3></div>
+          <span class="cert-stamp">Certified</span>
+        </article>
+        <article class="cert-ticket">
+          <span class="cert-idx">[02]</span>
+          <div><span class="cert-issuer">IBM</span><h3 class="cert-name">Generative AI in Action</h3></div>
+          <span class="cert-stamp">Certified</span>
+        </article>
+        <article class="cert-ticket">
+          <span class="cert-idx">[03]</span>
+          <div><span class="cert-issuer">Amrita Vishwa Vidyapeetham</span><h3 class="cert-name">Database Management Systems (DBMS) Certificate</h3></div>
+          <span class="cert-stamp">Certified</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Contact -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <header class="sec-hd rv">
+        <div>
+          <span class="sec-kicker">07 // Direct Enquiries</span>
+          <h2 class="sec-title">Write to Kavin</h2>
+        </div>
+        <p class="sec-note">Open to Software Engineering, AI/ML &amp; Data internships. Based in Chennai, IST · Replies within 24 hours.</p>
+      </header>
+
+      <div class="contact-grid">
+        <div class="rv">
+          <a class="contact-email" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">kavinjs.dev@gmail.com</a>
+          <div class="contact-acts">
+            <a class="btn primary" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">Send Mail ↗</a>
+            <button class="btn" type="button" data-copy="kavinjs.dev@gmail.com">Copy Email</button>
+            <button class="btn" type="button" id="save-vcf">Save vCard ↓</button>
+            <a class="btn" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+          </div>
+
+          <div class="social-table">
+            <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/Kavin-JS ↗</span></a>
+            <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/kavinjs ↗</span></a>
+            <a href="https://leetcode.com/u/KavinJS" target="_blank" rel="noopener"><b>LeetCode</b><span>leetcode.com/u/KavinJS ↗</span></a>
+            <a href="mailto:kavinjs.dev@gmail.com"><b>Email</b><span>kavinjs.dev@gmail.com ↗</span></a>
+          </div>
+        </div>
+
+        <div class="msg-card rv">
+          <h3>Or leave a message</h3>
+          <p class="msg-sub">Pre-fills a clean draft in your default mail client (static site, zero tracking).</p>
+          <form class="msg-form" id="contact-form">
+            <div class="msg-field">
+              <label for="cf-name">Name / Team</label>
+              <input id="cf-name" type="text" placeholder="Your name or company">
+            </div>
+            <div class="msg-field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" type="email" placeholder="you@company.com">
+            </div>
+            <div class="msg-field">
+              <label for="cf-msg">Message</label>
+              <textarea id="cf-msg" rows="4" placeholder="Reaching out about an SDE / AI internship…"></textarea>
+            </div>
+            <button class="btn primary" type="submit">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<button id="topbtn" type="button" aria-label="Back to top">↑</button>
+<div class="ticker bottom" aria-hidden="true">
+  <div class="ticker-track"><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span><span>Software &amp; AI Engineer<i class="sep" aria-hidden="true">—</i></span></div>
+</div>
 
-<template id="tpl0"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="RagForge pipeline: adaptive routing, hybrid sparse and dense retrieval, cross-encoder reranking, answer">
-  <rect x="22" y="140" width="76" height="60" rx="12" class="fl"/><text x="60" y="174" text-anchor="middle" class="t-ink">query</text>
-  <path class="ln" d="M98 170 H124"/>
-  <circle cx="146" cy="170" r="22" class="ac-soft"/><text x="146" y="174" text-anchor="middle" class="t-ac fit">route</text><text x="146" y="208" text-anchor="middle" class="t-sm">ADAPTIVE</text>
-  <rect x="206" y="62" width="156" height="216" rx="16" class="ln-d"/><text x="284" y="50" text-anchor="middle" class="t-sm">HYBRID RETRIEVAL</text>
-  <rect x="222" y="86" width="124" height="74" rx="10" class="fl-soft"/><text x="234" y="104" class="t-sm">BM25 · SPARSE</text><rect x="234" y="114" width="88" height="5" rx="2.5" class="bar"/><rect x="234" y="124" width="70" height="5" rx="2.5" class="bar"/><rect x="234" y="134" width="80" height="5" rx="2.5" class="bar"/><rect x="234" y="144" width="56" height="5" rx="2.5" class="bar"/>
-  <rect x="222" y="180" width="124" height="74" rx="10" class="fl-soft"/><text x="234" y="198" class="t-sm">DENSE · VECTORS</text><rect x="234" y="208" width="76" height="5" rx="2.5" class="bar"/><rect x="234" y="218" width="90" height="5" rx="2.5" class="bar"/><rect x="234" y="228" width="60" height="5" rx="2.5" class="bar"/><rect x="234" y="238" width="72" height="5" rx="2.5" class="bar"/>
-  <path class="ln" d="M168 170 C192 170 198 123 222 123"/><path class="ln" d="M168 170 C192 170 198 217 222 217"/>
-  <path class="ln" d="M346 123 C376 123 372 170 398 170"/><path class="ln" d="M346 217 C376 217 372 170 398 170"/>
-  <rect x="398" y="110" width="82" height="120" rx="14" class="fl"/><text x="439" y="98" text-anchor="middle" class="t-sm">RERANK</text><text x="439" y="250" text-anchor="middle" class="t-sm">CROSS-ENCODER</text>
-  <rect x="412" y="150" width="54" height="10" rx="3" class="bar"/><rect x="412" y="194" width="54" height="10" rx="3" class="bar"/>
-  <rect x="412" y="172" width="54" height="10" rx="3" class="bar-ac"><animate attributeName="y" values="172;128;128;172;172" keyTimes="0;.25;.7;.9;1" dur="5s" repeatCount="indefinite"/></rect>
-  <rect x="412" y="128" width="54" height="10" rx="3" class="bar"><animate attributeName="y" values="128;172;172;128;128" keyTimes="0;.25;.7;.9;1" dur="5s" repeatCount="indefinite"/></rect>
-  <path class="ac" d="M480 170 H500"/><rect x="500" y="140" width="48" height="60" rx="12" class="ac-soft"/><text x="524" y="174" text-anchor="middle" class="t-ac fit">answer</text>
-  <line x1="22" y1="296" x2="538" y2="296" class="ln"/><text x="22" y="316" class="t-sm">STATISTICAL EVALUATION OF RETRIEVAL AND ANSWER QUALITY</text>
-  <path class="ac" d="M470 322 L486 316 L502 319 L518 310 L538 313" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle r="4" class="ac-f"><animateMotion path="M98 170 H168 C192 170 198 123 222 123 H346 C376 123 372 170 398 170 H500" dur="4.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="4.8s" begin="0s" repeatCount="indefinite"/></circle><circle r="4" class="ac-f"><animateMotion path="M98 170 H168 C192 170 198 217 222 217 H346 C376 217 372 170 398 170 H500" dur="4.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="4.8s" begin="1.2s" repeatCount="indefinite"/></circle><circle r="4" class="ac-f"><animateMotion path="M98 170 H168 C192 170 198 123 222 123 H346 C376 123 372 170 398 170 H500" dur="4.8s" begin="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="4.8s" begin="2.4s" repeatCount="indefinite"/></circle><circle r="4" class="ac-f"><animateMotion path="M98 170 H168 C192 170 198 217 222 217 H346 C376 217 372 170 398 170 H500" dur="4.8s" begin="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="4.8s" begin="3.6s" repeatCount="indefinite"/></circle>
-</svg></template><template id="tpl1"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="AIKA architecture: Next.js client, FastAPI modular monolith with identity and tenancy, PostgreSQL with pgvector and Redis, isolated per tenant, inside Docker">
-  <rect x="14" y="14" width="532" height="312" rx="18" class="ln-d"/><text x="530" y="34" text-anchor="end" class="t-sm">DOCKER</text>
-  <rect x="40" y="52" width="480" height="44" rx="12" class="fl"/><text x="280" y="79" text-anchor="middle" class="t-ink">Next.js client</text>
-  <rect x="40" y="128" width="480" height="96" rx="14" class="fl-soft"/><text x="58" y="148" class="t-sm">FASTAPI · MODULAR MONOLITH</text><text x="504" y="148" text-anchor="end" class="t-sm">DASHED = PLANNED</text>
-  <rect x="58" y="160" width="104" height="44" rx="10" class="ac-soft"/><text x="110" y="187" text-anchor="middle" class="t-ink">Identity</text>
-  <rect x="172" y="160" width="104" height="44" rx="10" class="ac-soft"/><text x="224" y="187" text-anchor="middle" class="t-ink">Tenancy</text>
-  <rect x="286" y="160" width="104" height="44" rx="10" class="ln-d"/><text x="338" y="187" text-anchor="middle" class="t">Documents</text>
-  <rect x="400" y="160" width="104" height="44" rx="10" class="ln-d"/><text x="452" y="187" text-anchor="middle" class="t">Retrieval</text>
-  <path class="ln-d" d="M120 96 V252"/><path class="ln-d" d="M250 96 V252"/><path class="ln-d" d="M440 224 V252"/>
-  <rect x="40" y="252" width="300" height="58" rx="12" class="fl"/><text x="56" y="271" class="t-sm">POSTGRESQL + PGVECTOR</text>
-  <rect x="56" y="280" width="130" height="20" rx="5" class="ac-soft"/><text x="64" y="294" class="t-ac">tenant A</text>
-  <rect x="196" y="280" width="130" height="20" rx="5" class="fl-soft"/><text x="204" y="294" class="t-sm">tenant B</text>
-  <rect x="360" y="252" width="160" height="58" rx="12" class="fl"/><text x="440" y="287" text-anchor="middle" class="t-ink">Redis</text>
-  <circle r="4" class="ac-f"><animateMotion path="M120 96 V252" dur="2.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="2.8s" begin="0s" repeatCount="indefinite"/></circle><circle r="4" class="dot-b"><animateMotion path="M250 96 V252" dur="2.8s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="2.8s" begin="1.4s" repeatCount="indefinite"/></circle>
-</svg></template><template id="tpl2"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="StyleMind AI: a virtual wardrobe tagged by computer vision models, with an LLM chat for outfit recommendations">
-  <text x="28" y="40" class="t-sm">WARDROBE · CV TAGS</text>
-  <g><rect x="28" y="58" width="84" height="84" rx="12" class="fl"/><path d="M-18 -14 L-8 -20 Q0 -14 8 -20 L18 -14 L13 -4 L9 -6 V16 H-9 V-6 L-13 -4 Z" transform="translate(70,96)" class="glyph"/><text x="70" y="134" text-anchor="middle" class="t-sm">TOP</text><rect x="28" y="58" width="84" height="84" rx="12" class="ac" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.16;.22;1" dur="7.2s" begin="0.0s" repeatCount="indefinite"/></rect></g><g><rect x="126" y="58" width="84" height="84" rx="12" class="fl"/><path d="M-10 -18 H10 L12 20 H3 L0 -2 L-3 20 H-12 Z" transform="translate(168,96)" class="glyph"/><text x="168" y="134" text-anchor="middle" class="t-sm">DENIM</text><rect x="126" y="58" width="84" height="84" rx="12" class="ac" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.16;.22;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/></rect></g><g><rect x="224" y="58" width="84" height="84" rx="12" class="fl"/><path d="M-20 10 H16 Q22 10 22 15 H-20 Z M-20 10 V-8 H-8 L-4 0 H8" transform="translate(266,96)" class="glyph"/><text x="266" y="134" text-anchor="middle" class="t-sm">SHOES</text><rect x="224" y="58" width="84" height="84" rx="12" class="ac" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.16;.22;1" dur="7.2s" begin="2.4s" repeatCount="indefinite"/></rect></g><g><rect x="28" y="156" width="84" height="84" rx="12" class="fl"/><path d="M-19 -14 L-8 -20 H8 L19 -14 L16 14 H-16 Z M0 -20 V14" transform="translate(70,194)" class="glyph"/><text x="70" y="232" text-anchor="middle" class="t-sm">JACKET</text><rect x="28" y="156" width="84" height="84" rx="12" class="ac" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.16;.22;1" dur="7.2s" begin="3.5999999999999996s" repeatCount="indefinite"/></rect></g><g><rect x="126" y="156" width="84" height="84" rx="12" class="fl"/><path d="M-6 -18 H6 L8 -6 L18 20 H-18 L-8 -6 Z" transform="translate(168,194)" class="glyph"/><text x="168" y="232" text-anchor="middle" class="t-sm">DRESS</text><rect x="126" y="156" width="84" height="84" rx="12" class="ac" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.16;.22;1" dur="7.2s" begin="4.8s" repeatCount="indefinite"/></rect></g><g><rect x="224" y="156" width="84" height="84" rx="12" class="fl"/><path d="M-18 8 Q-18 -14 0 -14 Q18 -14 18 8 Z M10 8 H26" transform="translate(266,194)" class="glyph"/><text x="266" y="232" text-anchor="middle" class="t-sm">CAP</text><rect x="224" y="156" width="84" height="84" rx="12" class="ac" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.16;.22;1" dur="7.2s" begin="6.0s" repeatCount="indefinite"/></rect></g>
-  <line x1="28" y1="52" x2="28" y2="246" class="ac scan"/>
-  <text x="28" y="272" class="t-sm">WARDROBE STORED IN POSTGRESQL</text>
-  <path class="ac" d="M318 150 H338 M332 144 L338 150 L332 156" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="346" y="52" width="190" height="228" rx="16" class="fl"/><text x="362" y="76" class="t-sm">LLM CHAT</text>
-  <rect x="392" y="92" width="128" height="38" rx="12" class="ac-soft"/><rect x="404" y="104" width="92" height="5" rx="2.5" class="bar-ac"/><rect x="404" y="116" width="60" height="5" rx="2.5" class="bar-ac"/>
-  <rect x="362" y="144" width="150" height="76" rx="12" class="fl-soft"/><rect x="374" y="158" width="118" height="5" rx="2.5" class="bar"/><rect x="374" y="172" width="100" height="5" rx="2.5" class="bar"/><rect x="374" y="186" width="64" height="5" rx="2.5" class="bar"/>
-  <g class="typing"><circle cx="376" cy="246" r="3" class="ac-f"/><circle cx="388" cy="246" r="3" class="ac-f"/><circle cx="400" cy="246" r="3" class="ac-f"/></g>
-</svg></template><template id="tpl3"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="Voice Wake-Word architecture: continuous SoundDevice audio stream, offline Vosk recognizer, confidence threshold matcher, virtual LED and live dashboard">
-  <text x="24" y="34" class="t-sm">OFFLINE STREAMING AUDIO · NO CLOUD</text>
-  <rect x="22" y="54" width="136" height="196" rx="14" class="fl-soft"/>
-  <text x="90" y="76" text-anchor="middle" class="t-sm">MIC · SOUNDDEVICE</text>
-  <g transform="translate(36,152)">
-    <rect x="0" y="-14" width="5" height="28" rx="2.5" class="bar"><animate attributeName="height" values="16;44;18;36;16" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="-8;-22;-9;-18;-8" dur="1.4s" repeatCount="indefinite"/></rect>
-    <rect x="10" y="-22" width="5" height="44" rx="2.5" class="bar"><animate attributeName="height" values="36;18;54;24;36" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="-18;-9;-27;-12;-18" dur="1.2s" repeatCount="indefinite"/></rect>
-    <rect x="20" y="-18" width="5" height="36" rx="2.5" class="bar-ac"><animate attributeName="height" values="24;68;30;58;24" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="-12;-34;-15;-29;-12" dur="1.1s" repeatCount="indefinite"/></rect>
-    <rect x="30" y="-34" width="5" height="68" rx="2.5" class="bar-ac"><animate attributeName="height" values="64;28;76;42;64" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="-32;-14;-38;-21;-32" dur="1.3s" repeatCount="indefinite"/></rect>
-    <rect x="40" y="-28" width="5" height="56" rx="2.5" class="bar-ac"><animate attributeName="height" values="42;74;26;62;42" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="-21;-37;-13;-31;-21" dur="1.0s" repeatCount="indefinite"/></rect>
-    <rect x="50" y="-20" width="5" height="40" rx="2.5" class="bar-ac"><animate attributeName="height" values="26;56;38;20;26" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="-13;-28;-19;-10;-13" dur="1.5s" repeatCount="indefinite"/></rect>
-    <rect x="60" y="-12" width="5" height="24" rx="2.5" class="bar"><animate attributeName="height" values="20;42;16;34;20" dur="1.25s" repeatCount="indefinite"/><animate attributeName="y" values="-10;-21;-8;-17;-10" dur="1.25s" repeatCount="indefinite"/></rect>
-    <rect x="70" y="-18" width="5" height="36" rx="2.5" class="bar"><animate attributeName="height" values="34;18;48;22;34" dur="1.35s" repeatCount="indefinite"/><animate attributeName="y" values="-17;-9;-24;-11;-17" dur="1.35s" repeatCount="indefinite"/></rect>
-    <rect x="80" y="-10" width="5" height="20" rx="2.5" class="bar"><animate attributeName="height" values="16;32;14;28;16" dur="1.45s" repeatCount="indefinite"/><animate attributeName="y" values="-8;-16;-7;-14;-8" dur="1.45s" repeatCount="indefinite"/></rect>
-    <rect x="90" y="-14" width="5" height="28" rx="2.5" class="bar"><animate attributeName="height" values="26;14;38;18;26" dur="1.15s" repeatCount="indefinite"/><animate attributeName="y" values="-13;-7;-19;-9;-13" dur="1.15s" repeatCount="indefinite"/></rect>
-    <rect x="100" y="-9" width="5" height="18" rx="2.5" class="bar"><animate attributeName="height" values="14;26;18;12;14" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="-7;-13;-9;-6;-7" dur="1.3s" repeatCount="indefinite"/></rect>
-  </g>
-  <text x="90" y="232" text-anchor="middle" class="t-ac">"HEY KAVIN"</text>
-  <path class="ln" d="M158 152 H194"/>
-  <rect x="194" y="88" width="144" height="128" rx="14" class="fl"/>
-  <text x="266" y="114" text-anchor="middle" class="t-sm">VOSK ENGINE</text>
-  <text x="266" y="138" text-anchor="middle" class="t-ink">Offline ASR</text>
-  <rect x="212" y="156" width="108" height="8" rx="4" class="bar"/>
-  <rect x="212" y="156" width="88" height="8" rx="4" class="bar-ac"><animate attributeName="width" values="36;96;88;48;98;36" dur="4s" repeatCount="indefinite"/></rect>
-  <line x1="290" y1="150" x2="290" y2="170" class="ln"/>
-  <text x="266" y="188" text-anchor="middle" class="t-sm">CONFIDENCE ≥ 0.80</text>
-  <path class="ln" d="M338 152 C368 152 368 106 396 106"/>
-  <path class="ln" d="M338 152 C368 152 368 198 396 198"/>
-  <rect x="396" y="64" width="142" height="84" rx="14" class="ac-soft"/>
-  <circle cx="432" cy="106" r="14" class="ac-f"><animate attributeName="opacity" values=".25;1;1;.25;.25" keyTimes="0;.2;.55;.75;1" dur="4s" repeatCount="indefinite"/></circle>
-  <text x="458" y="102" class="t-ink">LED ON</text>
-  <text x="458" y="118" class="t-ac">TRIGGERED</text>
-  <rect x="396" y="164" width="142" height="86" rx="14" class="fl"/>
-  <text x="412" y="186" class="t-sm">LIVE DASHBOARD</text>
-  <path class="ac" d="M412 228 L434 218 L452 222 L474 202 L494 208 L522 194" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="22" y1="292" x2="538" y2="292" class="ln"/>
-  <text x="22" y="314" class="t-sm">ZERO NETWORK LATENCY · CONTINUOUS STREAMING · TUNABLE THRESHOLD</text>
-  <circle r="4" class="ac-f"><animateMotion path="M158 152 H338 C368 152 368 106 396 106" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.2s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="ac-f"><animateMotion path="M158 152 H338 C368 152 368 198 396 198" dur="3.2s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.2s" begin="1.6s" repeatCount="indefinite"/></circle>
-</svg></template><template id="tpl4"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="Real-Time Recommender architecture: latent user-item embedding space, neural candidate scorer, heuristic diversity re-ranker, and real-time ranked feed">
-  <text x="24" y="34" class="t-sm">LATENT EMBEDDING SPACE</text>
-  <rect x="22" y="50" width="170" height="214" rx="14" class="fl-soft"/>
-  <line x1="107" y1="62" x2="107" y2="252" class="ln-d"/>
-  <line x1="34" y1="157" x2="180" y2="157" class="ln-d"/>
-  <circle cx="66" cy="96" r="6" class="ac-f"/><circle cx="84" cy="112" r="5" class="ac-f" opacity=".75"/><circle cx="56" cy="120" r="4.5" class="ac-f" opacity=".6"/>
-  <circle cx="144" cy="98" r="5" fill="#7fb2e5"/><circle cx="158" cy="118" r="6" fill="#7fb2e5" opacity=".8"/><circle cx="136" cy="126" r="4.5" fill="#7fb2e5" opacity=".6"/>
-  <circle cx="72" cy="206" r="5.5" fill="#ff7a59"/><circle cx="90" cy="222" r="4.5" fill="#ff7a59" opacity=".75"/>
-  <circle cx="146" cy="208" r="5.5" fill="#c7a6ff"/><circle cx="160" cy="226" r="5" fill="#c7a6ff" opacity=".7"/>
-  <circle cx="74" cy="108" r="22" class="ac" opacity=".6"><animate attributeName="r" values="18;26;18" dur="3.2s" repeatCount="indefinite"/></circle>
-  <text x="34" y="246" class="t-sm">USER · ITEM FACTORS</text>
-  <path class="ln" d="M192 157 H226"/>
-  <rect x="226" y="88" width="124" height="138" rx="14" class="fl"/>
-  <text x="288" y="114" text-anchor="middle" class="t-sm">NEURAL SCORER</text>
-  <circle cx="254" cy="144" r="5" class="bar"/><circle cx="254" cy="168" r="5" class="bar"/><circle cx="254" cy="192" r="5" class="bar"/>
-  <circle cx="288" cy="156" r="6" class="ac-f"/><circle cx="288" cy="180" r="6" class="ac-f"/>
-  <circle cx="322" cy="168" r="6" class="ac-f"/>
-  <path class="ln" d="M259 144 L282 156 M259 168 L282 156 M259 168 L282 180 M259 192 L282 180 M294 156 L316 168 M294 180 L316 168"/>
-  <path class="ac" d="M350 157 H382"/>
-  <rect x="382" y="50" width="156" height="214" rx="14" class="fl"/>
-  <text x="398" y="74" class="t-sm">HEURISTIC RE-RANK</text>
-  <rect x="398" y="92" width="124" height="26" rx="7" class="ac-soft"/><text x="410" y="109" class="t-ac">#1 · 0.97 · DIVERSE</text>
-  <rect x="398" y="128" width="124" height="26" rx="7" class="fl-soft"><animate attributeName="y" values="128;164;164;128;128" keyTimes="0;.25;.7;.9;1" dur="4.6s" repeatCount="indefinite"/></rect>
-  <rect x="398" y="164" width="124" height="26" rx="7" class="ac-soft"><animate attributeName="y" values="164;128;128;164;164" keyTimes="0;.25;.7;.9;1" dur="4.6s" repeatCount="indefinite"/></rect>
-  <rect x="398" y="200" width="124" height="26" rx="7" class="fl-soft"/><text x="410" y="217" class="t-sm">#4 · POP PENALTY</text>
-  <text x="398" y="248" class="t-sm">SERVED PER REQUEST</text>
-  <line x1="22" y1="292" x2="538" y2="292" class="ln"/>
-  <text x="22" y="314" class="t-sm">LEARNED PREFERENCES + EXPLAINABLE DIVERSITY &amp; POPULARITY HEURISTICS</text>
-  <circle r="4" class="ac-f"><animateMotion path="M192 157 H382" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.6s" repeatCount="indefinite"/></circle>
-</svg></template><template id="tpl5"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="TransportSense pure Haskell typed pipeline: untrusted raw trips parsed into Either TripError Trip, invalid records rejected as Left, valid records folded purely into CO2e report">
-  <text x="24" y="34" class="t-sm">PURE HASKELL · TYPE-SAFE DATA PIPELINE</text>
-  <rect x="22" y="116" width="102" height="84" rx="12" class="fl"/>
-  <text x="73" y="148" text-anchor="middle" class="t-sm">RAW INPUT</text>
-  <text x="73" y="170" text-anchor="middle" class="t-ink">RawTrip</text>
-  <path class="ln" d="M124 158 H162"/>
-  <rect x="162" y="106" width="114" height="104" rx="14" class="ac-soft"/>
-  <text x="219" y="138" text-anchor="middle" class="t-ac">parseTrip</text>
-  <text x="219" y="160" text-anchor="middle" class="t-ink">Either</text>
-  <text x="219" y="182" text-anchor="middle" class="t-sm">ERR | TRIP</text>
-  <path class="ln-d" d="M276 134 C308 134 308 82 340 82"/>
-  <path class="ac" d="M276 182 C308 182 308 214 340 214"/>
-  <rect x="340" y="54" width="198" height="58" rx="12" fill="rgba(255,90,50,.1)" stroke="#ff7a59" stroke-width="1.4"/>
-  <text x="356" y="77" fill="#ff7a59" font-family="JetBrains Mono,monospace" font-size="10">LEFT · REJECTED AT BOUNDARY</text>
-  <text x="356" y="96" class="t-sm">NegativeDistance | UnknownMode</text>
-  <rect x="340" y="144" width="96" height="122" rx="12" class="fl"/>
-  <text x="388" y="172" text-anchor="middle" class="t-ac">RIGHT ✓</text>
-  <text x="388" y="196" text-anchor="middle" class="t-ink">emissions</text>
-  <text x="388" y="218" text-anchor="middle" class="t-sm">PURE FOLD</text>
-  <text x="388" y="242" text-anchor="middle" class="t-sm">NO SIDE FX</text>
-  <path class="ac" d="M436 205 H460"/>
-  <rect x="460" y="144" width="78" height="122" rx="12" class="fl-soft"/>
-  <text x="499" y="168" text-anchor="middle" class="t-sm">CO2E</text>
-  <rect x="474" y="184" width="10" height="62" rx="3" fill="#ff7a59"/>
-  <rect x="490" y="204" width="10" height="42" rx="3" fill="#7fb2e5"/>
-  <rect x="506" y="220" width="10" height="26" rx="3" class="bar-ac"/>
-  <rect x="522" y="236" width="10" height="10" rx="3" class="bar"/>
-  <line x1="22" y1="292" x2="538" y2="292" class="ln"/>
-  <text x="22" y="314" class="t-sm">INVALID STATES UNREPRESENTABLE · COMPOSABLE PURE ANALYTICS</text>
-  <circle r="4" class="ac-f"><animateMotion path="M124 158 H276 C308 182 308 214 340 214 H460" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="3.4s" repeatCount="indefinite"/></circle>
-  <circle r="4" fill="#ff7a59"><animateMotion path="M124 158 H276 C308 134 308 82 340 82" dur="4.2s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/></circle>
-</svg></template><template id="tpl6"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="BLE Classroom Presence architecture: three ESP32 nodes measuring RSSI across an 8 by 6 meter classroom, reporting over Wi-Fi to a rule-based presence verifier">
-  <text x="24" y="34" class="t-sm">CLASSROOM 8 × 6 M · 3 ESP32 NODES</text>
-  <rect x="24" y="50" width="276" height="214" rx="12" class="fl-soft"/>
-  <line x1="93" y1="50" x2="93" y2="264" class="ln-d" opacity=".4"/><line x1="162" y1="50" x2="162" y2="264" class="ln-d" opacity=".4"/><line x1="231" y1="50" x2="231" y2="264" class="ln-d" opacity=".4"/>
-  <line x1="24" y1="121" x2="300" y2="121" class="ln-d" opacity=".4"/><line x1="24" y1="192" x2="300" y2="192" class="ln-d" opacity=".4"/>
-  <circle cx="48" cy="74" r="16" class="ac" opacity=".4"><animate attributeName="r" values="12;96;12" dur="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="3.6s" repeatCount="indefinite"/></circle>
-  <circle cx="276" cy="74" r="16" class="ac" opacity=".4"><animate attributeName="r" values="12;96;12" dur="3.6s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="3.6s" begin="1.2s" repeatCount="indefinite"/></circle>
-  <circle cx="162" cy="240" r="16" class="ac" opacity=".4"><animate attributeName="r" values="12;96;12" dur="3.6s" begin="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="3.6s" begin="2.4s" repeatCount="indefinite"/></circle>
-  <line x1="48" y1="74" x2="162" y2="148" class="ln-d"/><line x1="276" y1="74" x2="162" y2="148" class="ln-d"/><line x1="162" y1="240" x2="162" y2="148" class="ln-d"/>
-  <rect x="38" y="64" width="20" height="20" rx="4" class="ac-f"/><text x="48" y="78" text-anchor="middle" fill="#0b0b0b" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">A</text>
-  <rect x="266" y="64" width="20" height="20" rx="4" class="ac-f"/><text x="276" y="78" text-anchor="middle" fill="#0b0b0b" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">B</text>
-  <rect x="152" y="230" width="20" height="20" rx="4" class="ac-f"/><text x="162" y="244" text-anchor="middle" fill="#0b0b0b" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">C</text>
-  <circle cx="162" cy="148" r="12" fill="#e9e9e4"/><text x="162" y="151" text-anchor="middle" fill="#0b0b0b" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700">BLE</text>
-  <path class="ac" d="M300 156 H342"/>
-  <text x="321" y="144" text-anchor="middle" class="t-sm">WI-FI</text>
-  <rect x="342" y="50" width="196" height="214" rx="14" class="fl"/>
-  <text x="358" y="76" class="t-sm">MEDIAN SMOOTH + RULES</text>
-  <rect x="358" y="92" width="164" height="28" rx="7" class="fl-soft"/><text x="370" y="110" class="t-ink">✓ ≥ 2 nodes ≥ −72 dBm</text>
-  <rect x="358" y="128" width="164" height="28" rx="7" class="fl-soft"/><text x="370" y="146" class="t-ink">✓ Inside room bounds</text>
-  <rect x="358" y="164" width="164" height="28" rx="7" class="fl-soft"/><text x="370" y="182" class="t-ink">✓ 8 / 10 window pass</text>
-  <rect x="358" y="206" width="164" height="42" rx="10" class="ac-soft"/><text x="440" y="232" text-anchor="middle" class="t-ac">VERDICT: PRESENT</text>
-  <line x1="22" y1="292" x2="538" y2="292" class="ln"/>
-  <text x="22" y="314" class="t-sm">MULTI-NODE RSSI FUSION · TRILATERATION · AUDITABLE PRESENCE RULES</text>
-  <circle r="4" class="ac-f"><animateMotion path="M300 156 H342" dur="1.8s" repeatCount="indefinite"/></circle>
-</svg></template><template id="tpl7"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="DSA Practice visual: sorting comparison bars with pivot highlight and dynamic programming LCS traceback matrix">
-  <text x="24" y="34" class="t-sm">SORTING &amp; SEARCH · O(N LOG N)</text>
-  <rect x="22" y="50" width="256" height="214" rx="14" class="fl-soft"/>
-  <g transform="translate(38,242)">
-    <rect x="0" y="-42" width="16" height="42" rx="3" class="bar"/>
-    <rect x="22" y="-76" width="16" height="76" rx="3" class="bar"/>
-    <rect x="44" y="-60" width="16" height="60" rx="3" class="bar"/>
-    <rect x="66" y="-118" width="16" height="118" rx="3" fill="#ff7a59"><animate attributeName="x" values="66;88;88;66;66" keyTimes="0;.25;.7;.9;1" dur="4s" repeatCount="indefinite"/></rect>
-    <rect x="88" y="-92" width="16" height="92" rx="3" class="bar-ac"><animate attributeName="x" values="88;66;66;88;88" keyTimes="0;.25;.7;.9;1" dur="4s" repeatCount="indefinite"/></rect>
-    <rect x="110" y="-134" width="16" height="134" rx="3" class="bar"/>
-    <rect x="132" y="-148" width="16" height="148" rx="3" class="bar"/>
-    <rect x="154" y="-160" width="16" height="160" rx="3" class="bar-ac" opacity=".75"/>
-    <rect x="176" y="-172" width="16" height="172" rx="3" class="bar-ac"/>
-    <rect x="198" y="-182" width="16" height="182" rx="3" class="bar-ac"/>
-  </g>
-  <text x="304" y="34" class="t-sm">DYNAMIC PROGRAMMING · LCS TRACE</text>
-  <rect x="302" y="50" width="236" height="214" rx="14" class="fl"/>
-  <g transform="translate(324,72)">
-    <rect x="0" y="0" width="34" height="30" rx="4" class="ac-soft"/><text x="17" y="19" text-anchor="middle" class="t-ac">1</text>
-    <rect x="40" y="0" width="34" height="30" rx="4" class="fl-soft"/><text x="57" y="19" text-anchor="middle" class="t-sm">1</text>
-    <rect x="80" y="0" width="34" height="30" rx="4" class="fl-soft"/><text x="97" y="19" text-anchor="middle" class="t-sm">1</text>
-    <rect x="120" y="0" width="34" height="30" rx="4" class="fl-soft"/><text x="137" y="19" text-anchor="middle" class="t-sm">1</text>
-    <rect x="160" y="0" width="34" height="30" rx="4" class="fl-soft"/><text x="177" y="19" text-anchor="middle" class="t-sm">1</text>
-    <rect x="0" y="36" width="34" height="30" rx="4" class="fl-soft"/><text x="17" y="55" text-anchor="middle" class="t-sm">1</text>
-    <rect x="40" y="36" width="34" height="30" rx="4" class="ac-soft"/><text x="57" y="55" text-anchor="middle" class="t-ac">2</text>
-    <rect x="80" y="36" width="34" height="30" rx="4" class="fl-soft"/><text x="97" y="55" text-anchor="middle" class="t-sm">2</text>
-    <rect x="120" y="36" width="34" height="30" rx="4" class="fl-soft"/><text x="137" y="55" text-anchor="middle" class="t-sm">2</text>
-    <rect x="160" y="36" width="34" height="30" rx="4" class="fl-soft"/><text x="177" y="55" text-anchor="middle" class="t-sm">2</text>
-    <rect x="0" y="72" width="34" height="30" rx="4" class="fl-soft"/><text x="17" y="91" text-anchor="middle" class="t-sm">1</text>
-    <rect x="40" y="72" width="34" height="30" rx="4" class="fl-soft"/><text x="57" y="91" text-anchor="middle" class="t-sm">2</text>
-    <rect x="80" y="72" width="34" height="30" rx="4" class="ac-soft"/><text x="97" y="91" text-anchor="middle" class="t-ac">3</text>
-    <rect x="120" y="72" width="34" height="30" rx="4" class="fl-soft"/><text x="137" y="91" text-anchor="middle" class="t-sm">3</text>
-    <rect x="160" y="72" width="34" height="30" rx="4" class="fl-soft"/><text x="177" y="91" text-anchor="middle" class="t-sm">3</text>
-    <rect x="0" y="108" width="34" height="30" rx="4" class="fl-soft"/><text x="17" y="127" text-anchor="middle" class="t-sm">1</text>
-    <rect x="40" y="108" width="34" height="30" rx="4" class="fl-soft"/><text x="57" y="127" text-anchor="middle" class="t-sm">2</text>
-    <rect x="80" y="108" width="34" height="30" rx="4" class="fl-soft"/><text x="97" y="127" text-anchor="middle" class="t-sm">3</text>
-    <rect x="120" y="108" width="34" height="30" rx="4" class="ac-soft"/><text x="137" y="127" text-anchor="middle" class="t-ac">3</text>
-    <rect x="160" y="108" width="34" height="30" rx="4" class="ac-soft"><animate attributeName="opacity" values=".5;1;.5" dur="2.4s" repeatCount="indefinite"/></rect><text x="177" y="127" text-anchor="middle" class="t-ac">4</text>
-    <path class="ac" d="M17 15 L57 51 L97 87 L137 123 L177 123" stroke-dasharray="4 4"/>
-    <text x="0" y="166" class="t-ac">PYTHON + C POINTERS · OPTIMAL SUBSTRUCTURE</text>
-  </g>
-  <line x1="22" y1="292" x2="538" y2="292" class="ln"/>
-  <text x="22" y="314" class="t-sm">ARRAYS · TREES · GRAPHS · DYNAMIC PROGRAMMING · MANUAL MEMORY IN C</text>
-</svg></template>
-<dialog class="tl" id="tl" aria-labelledby="tlt">
-  <div class="tlp">
-    <div class="tl-top">
-      <span class="tl-live m"><i aria-hidden="true"></i>Open to SDE &amp; AI Internships · Chennai, IST</span>
-      <div class="tl-top-r">
-        <span class="m tl-key">Press T or Esc</span>
-        <button class="x" type="button" aria-label="Close" data-x>×</button>
-      </div>
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colo-meta">
+      <span>The end · @Kavin-JS</span>
+      <span>Software &amp; AI Engineer · Chennai, India</span>
+      <span>© 2026</span>
     </div>
-    <div class="tl-hero">
-      <div class="tl-av">
-        <picture><source srcset="assets/img/profile-640.webp" type="image/webp"><img src="assets/img/profile-640.jpg" alt="Kavin JS" width="84" height="84" decoding="async" loading="lazy"></picture>
-      </div>
-      <div class="tl-id">
-        <h2 id="tlt">Kavin JS — <em>Full-stack &amp; AI Developer</em></h2>
-        <p class="tl-sub">B.Tech CSE (6th Sem · Class of 2028) at Amrita Vishwa Vidyapeetham · PR Lead at AMCFOSS</p>
-        <div class="tl-kpis m">
-          <span><b>8.02</b> CGPA</span>
-          <span><b>08</b> Live Browser Labs</span>
-          <span><b>22</b> Public Repos</span>
-          <span><b>3</b> RAG &amp; AI Systems</span>
-        </div>
-      </div>
-    </div>
-    <div class="tl-bento">
-      <div class="tl-col">
-        <h3>Flagship Systems</h3>
-        <div class="tl-cards">
-          <a class="tl-proj" href="/work/ragforge.html">
-            <div><span class="m">01 · Featured</span><b>RagForge</b><p>Hybrid BM25 + dense RAG, cross-encoder reranking &amp; statistical evaluation</p></div>
-            <i aria-hidden="true">→</i>
-          </a>
-          <a class="tl-proj" href="/work/aika.html">
-            <div><span class="m">02 · Platform</span><b>AIKA</b><p>Multi-tenant RAG monolith · FastAPI, pgvector, Redis, Argon2id &amp; Docker</p></div>
-            <i aria-hidden="true">→</i>
-          </a>
-          <a class="tl-proj" href="/work/stylemind.html">
-            <div><span class="m">03 · Full-Stack AI</span><b>StyleMind AI</b><p>PostgreSQL virtual wardrobe, computer vision tagging &amp; LLM stylist chat</p></div>
-            <i aria-hidden="true">→</i>
-          </a>
-        </div>
-      </div>
-      <div class="tl-col">
-        <h3>Core Stack &amp; Credentials</h3>
-        <div class="tl-chips m">
-          <span class="hot">Python</span><span class="hot">FastAPI</span><span class="hot">React</span><span class="hot">Hybrid RAG</span><span class="hot">PostgreSQL</span><span class="hot">SQL</span>
-          <span>Java</span><span>C++</span><span>C</span><span>Docker</span><span>pgvector</span><span>Redis</span><span>Linux</span><span>Git</span>
-        </div>
-        <ul class="tl-creds">
-          <li><b>PR Lead, AMCFOSS</b> — Sponsor outreach, partnerships &amp; hackathon coordination</li>
-          <li><b>HackerRank</b> — SQL (Advanced) Certified</li>
-          <li><b>IBM &amp; Amrita</b> — Generative AI in Action &amp; DBMS Certificates</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tla">
-      <a class="btn lime" href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">Send mail ↗</a>
-      <a class="btn glass" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
-      <a class="btn glass" href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn glass" href="https://github.com/Kavin-JS" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="btn glass" type="button" data-copy="https://kavinjs.me">Copy link</button>
-      <a class="btn glass" href="#work" data-x>All 8 projects ↓</a>
+    <p class="colo-word" aria-hidden="true"><span>Kavin</span><span>JS</span></p>
+    <div class="colo-bar">
+      <span>© 2026 Kavin JS. Built from <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">github.com/Kavin-JS</a>. Set in Inter and JetBrains Mono.</span>
+      <span class="colo-tools">
+        <button type="button" class="colo-btn" id="ft-sfx" aria-pressed="false">Sound: OFF</button>
+        <a href="#top">Back to top ↑</a>
+      </span>
     </div>
   </div>
-</dialog>
+</footer>
 
-<script src="assets/js/arch-data.js?v=108" defer></script>
-<script src="assets/js/arch3d.js?v=108" defer></script>
-<script src="assets/js/fluid.js?v=108" defer></script>
-<script src="assets/js/skills.js?v=108" defer></script>
-<script src="assets/js/v2.js?v=108" defer></script>
-<script src="assets/js/showcase.js?v=108" defer></script>
-<script src="assets/js/sheet.js?v=108" defer></script>
-<script type="module" src="assets/js/hero3d.js?v=108"></script>
-<script src="assets/js/fx3d.js?v=108" defer></script>
-<script src="assets/js/ultra.js?v=108" defer></script>
-<script src="assets/js/master.js?v=108" defer></script>
-<script src="assets/js/tap.js?v=108" defer></script>
+<script src="assets/js/editorial.js?v=201" defer></script>
 </body>
 </html>

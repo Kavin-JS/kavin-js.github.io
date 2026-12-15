@@ -1,3 +1,17 @@
+## Current Release — `new` (`v51` · `?v=201` / `kjs-new-v201`) — Continuous Smoothness & Flow Pass
+* **Single unified auto-sleeping 60 FPS scroll choreographer (`assets/js/editorial.js`):** Replaced disconnected `IntersectionObserver` snaps and raw stepped `scrollY` jumps with cached geometry (`measure()`, zero per-frame `getBoundingClientRect()`) and exponential visual scroll damping (`sY`, `smoothVel`). Native scrolling & touch momentum stay untouched while every scroll-driven visual glides seamlessly.
+* **True editorial continuity (`assets/css/editorial.css`, `index.html`, `assets/js/editorial.js`):** Anchored topbar cleanly at `y=0` with a sliding active pill + live chapter counter (`00 Intro`–`07 Contact`), added continuous margin hairlines, made top & bottom role tickers scroll-velocity reactive, added Hero continuous recede, word-by-word About scroll illumination, desktop stacked sticky Project Plates with receding scale/opacity, cascading Skill rows, rolling vertical Year Odometer + live Experience spine fill, viewport-center Certification stamp punch, Colophon wordmark lockup, and seamless GPU curtain handoff to all 8 `/work/*.html` labs.
+* **Cache & isolation:** Packaged cleanly under `new/` in `new.zip` (`kjs-new-v201`), leaving `KJS_Portfolio.zip` (`kjs-v108`) completely untouched for instant rollback.
+
+---
+
+## Current Release — `KJS_Portfolio_Editorial` (`v50` · `?v=200` / `kjs-ed-v200`) — Editorial Index Edition
+* **Full editorial index redesign of `index.html` (`assets/css/editorial.css`, `assets/js/editorial.js`):** Built a Forkfolio / Swiss monograph layout tailored 100% to Kavin JS—repeating role ticker bands, monumental `KAVIN JS` poster hero, structured `About` index table, filterable `[01]..[08]` quick-jump project index + full-spread numbered plates (`01 / 08`–`08 / 08`), `[01]..[25]` numbered skills in 4 groups, sticky left-column Year Counter for Experience/Research/Education, honest live GitHub public API activity grid & commits feed, middle-of-screen punched certification tickets, direct contact + mailto composer, and print colophon footer.
+* **Preserved all 8 live `/work/*.html` browser labs & palette engine:** Kept every interactive case-study lab working with synced Light/Dark (`Raw Titanium & Steel` / `Swiss Editorial Press`) and glowing-dot palette picker (`Iron Man`, `Captain America`, `Precision Emerald`, `Carbon & Cadmium`) + Clear Water-Glass Break transition.
+* **Zero-bloat performance:** Home page runs solely on `editorial.css` + `editorial.js` with zero `backdrop-filter` and zero WebGL overhead, keeping 60 FPS on 4 GB RAM phones and 8 GB laptops.
+
+---
+
 # NEON — Portfolio Engineering Change Log
 
 Complete record of architectural iterations, visual features, bug fixes, cleanups, and mobile/performance engineering performed on **Kavin JS's Portfolio** (`kavinjs.me`), leading up to the current production build (**`KJS_Portfolio` (`v49` Clear Water-Glass Break · cache `kjs-v108`)**).
