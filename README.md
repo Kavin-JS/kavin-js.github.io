@@ -1,6 +1,6 @@
-# KJS_Fusion — Kavin JS Portfolio (`v405`)
+# KJS_Fusion — Kavin JS Portfolio (`v406`)
 
-Clean, zero-dependency static portfolio for **Kavin J S** (B.Tech CSE, Amrita Vishwa Vidyapeetham, Chennai · Class of 2028 · 8.02 CGPA), combining the framed Poster optical-inversion scroll choreography with VeriCache Cloud Gateway + 7 live `/work/*.html` browser labs, a theme-adaptive AI Assistant, and a concise **Brief Version** executive view.
+Clean, zero-dependency static portfolio for **Kavin J S** (B.Tech CSE, Amrita Vishwa Vidyapeetham, Chennai · Class of 2028 · 8.02 CGPA), combining the framed Poster optical-inversion scroll choreography with VeriCache Cloud Gateway + 8 live Poster-unified `/work/*.html` browser labs, a theme-adaptive AI Assistant, and a concise **Brief Version** executive view.
 
 ## Key Features
 * **4 Curated Color Themes (`Monochrome Poster`, `Raw Titanium & Steel`, `Swiss Editorial Press`, `Carbon & Cadmium`):** Switching via the glowing dot in the bottom dock triggers the smooth Clear Water-Glass Break transition and live-rethemes the Hero, accents, **AI Assistant**, and **Brief Version** modal (all WCAG 2.1 AA/AAA verified).

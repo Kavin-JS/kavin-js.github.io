@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v405)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v406)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -96,6 +96,7 @@
       b.classList.toggle('on', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
+    dispatchEvent(new CustomEvent('kjs:accent', { detail: { key: k, rgb: PALS[k].acc } }));
     if (window.__pstInvalidateLayout) window.__pstInvalidateLayout();
   }
   applyPal(curPal);
@@ -526,6 +527,37 @@
     pit.addEventListener('pointerleave', () => { mx = my = -999; dropBall(); });
   })();
 
+
+  /* ---------- Case Study Tabs (.cs-tabs) & 2D/3D Architecture Switcher (.vz2) ---------- */
+  $$('.cs-tabs').forEach(bar => {
+    const scope = bar.closest('.pst-body') || document;
+    bar.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ctab]');
+      if (!btn) return;
+      const target = btn.dataset.ctab;
+      bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+      scope.querySelectorAll('[data-cpane]').forEach(p => { p.hidden = p.dataset.cpane !== target; });
+      if (window.__pstInvalidateLayout) window.__pstInvalidateLayout();
+    });
+  });
+
+  $$('.vz2[data-p]:not(.a2)').forEach(box => {
+    const idx = +box.dataset.p;
+    const p2 = box.querySelector('.vz2-stage'), p3 = box.querySelector('.a3-pane');
+    if (!p2 || !p3) return;
+    let a3Inst = null;
+    box.querySelectorAll('.a2-sw button').forEach(btn => btn.addEventListener('click', () => {
+      const is3 = btn.dataset.m === '3d';
+      box.querySelectorAll('.a2-sw button').forEach(x => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+      p2.hidden = is3; p3.hidden = !is3;
+      if (is3) {
+        if (!a3Inst && window.mountArch3D) a3Inst = window.mountArch3D(p3, { projectIndex: idx, switcher: false });
+        else if (a3Inst) setTimeout(() => a3Inst.size(), 40);
+      }
+      if (window.__pstInvalidateLayout) window.__pstInvalidateLayout();
+    }));
+  });
+
   /* =========================================================================
      5. ON-DEMAND 3D ARCHITECTURE ORBIT MODAL (Lazy-loads arch3d.js ONLY on click)
      ========================================================================= */
@@ -538,10 +570,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = 'assets/js/arch-data.js?v=405';
+      s1.src = '/assets/js/arch-data.js?v=406';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = 'assets/js/arch3d.js?v=405';
+        s2.src = '/assets/js/arch3d.js?v=406';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };

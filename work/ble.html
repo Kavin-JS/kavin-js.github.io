@@ -1,67 +1,255 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en" class="ff-theme-poster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BLE Classroom Presence · Case study · Kavin JS</title>
 <meta name="description" content="BLE Classroom Presence: multi-node classroom presence verification with ESP32 nodes, RSSI, Wi-Fi and rule-based checks.">
-<meta name="theme-color" content="#0a0b0e">
-<link rel="canonical" href="https://kavinjs.me/work/ble.html"><meta property="og:title" content="BLE Classroom Presence · Kavin JS"><meta property="og:description" content="BLE Classroom Presence: multi-node classroom presence verification with ESP32 nodes, RSSI, Wi-Fi and rule-based checks."><meta property="og:type" content="article"><meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg?v=405" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=405" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=405"><link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://kavinjs.me/work/ble.html">
+<meta property="og:title" content="BLE Classroom Presence · Kavin JS">
+<meta property="og:description" content="BLE Classroom Presence: multi-node classroom presence verification with ESP32 nodes, RSSI, Wi-Fi and rule-based checks.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=406">
+<link rel="icon" href="/favicon.ico?v=406" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=406">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var d=document.documentElement,dk=localStorage.th=="dark";if(dk)d.dataset.th="dark";var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={studio:1,ironman:1,cap:1,emerald:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-pal2")||"studio");if(!P[k])k="studio";var M={titanium:["#c4cbd6","#8d96a6","196,203,214","#2047b8","#4d7dff","77,125,255","#d6dce6","#0a0b0e"],swiss:["#ff563a","#c82216","255,86,58","#b82014","#ff8a6e","255,138,110","#f6f4ed","#0a0d14"],ironman:["#f5b82e","#c98a00","245,184,46","#a81919","#ff463a","255,70,58","#f2cf74","#0e0809"],cap:["#68a4ff","#2b6be6","104,164,255","#183c8c","#f04452","240,68,82","#dce6f5","#070b14"],emerald:["#34d88f","#009e60","52,216,143","#086640","#66e8b8","102,232,184","#d5ebe0","#080d0b"],cadmium:["#f5c400","#c49b00","245,196,0","#7c5800","#ff8f24","255,143,36","#f2cf46","#0b0b0d"]};var a=M[k==="studio"?(dk?"swiss":"titanium"):k];d.dataset.acc=k;d.style.setProperty("--lime",a[0]);d.style.setProperty("--lime-dim",a[1]);d.style.setProperty("--lime-rgb",a[2]);d.style.setProperty("--acc-ink",a[3]);d.style.setProperty("--acc2",a[4]);d.style.setProperty("--acc2-rgb",a[5]);d.style.setProperty("--ct-bg",a[6]);d.style.setProperty("--ct-ink",a[7])}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/v2.css?v=405"><link rel="stylesheet" href="/assets/css/case.css?v=405"><link rel="stylesheet" href="/assets/css/sheet.css?v=405">
-</head><body>
-<a class="skip" href="#main">Skip to content</a><div id="bar"></div><div id="cu" aria-hidden="true"></div>
-<nav id="topnav" aria-label="Primary"><div class="nav-in"><a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span><span class="brand-t">Kavin JS</span></a><ul><li><a href="/#projects" class="cur">Work</a></li><li><a href="/#about">Track</a></li><li><a href="/#pst-s-skills">Skills</a></li><li><a href="/#contact">Contact</a></li></ul><span class="r"><span class="nav-pal"><button type="button" class="nav-dot" aria-label="Color palette options" aria-expanded="false" aria-haspopup="menu" title="Color palette"></button><span class="nav-acc" role="menu" aria-label="Color palette options" hidden><button type="button" role="menuitemradio" data-acc="studio" class="on" aria-checked="true"><i class="sw" aria-hidden="true"></i><span>Titanium · Swiss</span></button><button type="button" role="menuitemradio" data-acc="ironman" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Iron Man</span></button><button type="button" role="menuitemradio" data-acc="cap" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Captain America</span></button><button type="button" role="menuitemradio" data-acc="emerald" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Precision Emerald</span></button><button type="button" role="menuitemradio" data-acc="cadmium" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Carbon &amp; Cadmium</span></button></span></span><a class="nav-pill" href="/">← Portfolio</a><button id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark theme">◐</button></span></div></nav>
-<main id="main">
-<header class="ch" data-tone="dark">
-  <canvas class="ch-fx" aria-hidden="true"></canvas>
-  <div class="ch-in">
-    <div class="ch-top m">
-      <div class="ch-crumb"><a class="ch-back" href="/#projects">← All projects</a><span class="ch-num">Case study 07 / 08</span></div>
-      <span class="ch-status"><i aria-hidden="true"></i>Capstone</span>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
+<script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/fusion.css?v=406">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=406">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<main class="pst" id="top" data-pst-root="true">
+  <div class="pst-bezel" aria-hidden="true"><i class="pst-bezel-win"></i></div>
+
+  <!-- 00 · POSTER CASE HERO + EXPANDING DISC INTO OVERVIEW -->
+  <section class="pst-sec pst-hero pst-theme-dark" id="pst-hero" aria-labelledby="pst-name" style="z-index:1" data-sec="hero" data-name="Case Hero" data-ink="black" data-mode="dark" data-tail="" data-hero="true">
+    <div class="pst-hero-pin pst-theme-light" data-pin="true">
+      <div class="pst-poster is-hero" data-poster="hero">
+        <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
+        <div class="pst-pink is-a" data-pink="a">
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="56"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT ·</textPath></text></svg></span>
+          <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All Projects</span></a></p>
+          <p class="pst-pl is-tr">Case Study 08 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">ESP32 · C++ · IoT · 2025</span></p>
+          <p class="pst-mono pst-pl is-br"><a href="#lab">Live Lab ↓</a></p>
+          <h1 class="pst-pname" id="pst-name"><span class="pst-sr">BLE Classroom Presence</span><span class="pst-stack is-d" style="--k:0.1566" aria-hidden="true"><span class="pst-sl" style="--em:5.11">BLE PRESENCE</span></span><span class="pst-stack is-m" style="--k:0.4396" aria-hidden="true"><span class="pst-sl" style="--em:1.19">BLE</span><span class="pst-sl" style="--em:3.64">PRESENCE</span></span></h1>
+        </div>
+        <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
+        <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="56"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT · ESP32 · 3-NODE RSSI · IOT ·</textPath></text></svg></span>
+          <p class="pst-mono pst-pl is-tl">← All Projects</p>
+          <p class="pst-pl is-tr">Case Study 08 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">ESP32 · C++ · IoT · 2025</span></p>
+          <p class="pst-mono pst-pl is-br">Live Lab ↓</p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1566" aria-hidden="true"><span class="pst-sl" style="--em:5.11">BLE PRESENCE</span></span><span class="pst-stack is-m" style="--k:0.4396" aria-hidden="true"><span class="pst-sl" style="--em:1.19">BLE</span><span class="pst-sl" style="--em:3.64">PRESENCE</span></span></p>
+        </div>
+      </div>
     </div>
-    <div class="cfx" data-t="BLE Presence"><canvas aria-hidden="true"></canvas><h1 class="ch-title">BLE Classroom Presence</h1><span class="cfx-hint m" aria-hidden="true">Swipe or click · GPU Fluid</span></div>
-    <p class="ch-sub">Multi-node ESP32 indoor presence verification fusing noisy BLE RSSI readings over Wi-Fi with median smoothing and auditable rule checks.</p>
-    <div class="ch-acts">
-      <a class="btn lime" data-mag href="#lab">Launch Interactive Lab ↓</a>
-      <a class="btn glass" data-mag href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener">Source on GitHub ↗</a>
-      <a class="btn glass" data-mag href="#arch">System Architecture ↓</a>
-    </div>
-    <dl class="meta"><div><dt>Role</dt><dd>Design and implementation</dd></div><div><dt>Stack</dt><dd>ESP32 · BLE · Embedded systems</dd></div><div><dt>Status</dt><dd>Capstone</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
-  </div>
-</header>
-<section class="cs" data-tone="light">
-  <div class="cs-in">
-    <div class="cs-bar"><span class="sec-num"><b>01</b>Overview</span><div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div></div>
-    <div class="rv">
-      <div class="cs-lead" data-spot><p class="stmt">My capstone: multi-node classroom presence verification using ESP32 nodes. They read BLE signal strength (RSSI), report over Wi-Fi, and a set of rule-based checks decides whether a device is really in the room.</p></div>
+
+    <!-- 01 · CASE OVERVIEW & ENGINEERING DECISIONS -->
+    <div class="pst-body pst-bio pst-case-ov" id="overview" data-body="true">
+      <div class="pst-case-ov-top">
+        <div>
+          <p class="pst-mono pst-lnote">01 // Overview · BLE Classroom Presence</p>
+          <p class="pst-case-sub">Multi-node ESP32 indoor presence verification fusing noisy BLE RSSI readings over Wi-Fi with median smoothing and auditable rule checks.</p>
+        </div>
+        <div class="pst-case-acts">
+          <a href="#lab" class="pst-pill">Try Live Lab ↓</a>
+          <a href="#arch" class="pst-pill is-ghost">Architecture ↓</a>
+          <a href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener noreferrer" class="pst-pill is-ghost">GitHub ↗</a>
+        </div>
+      </div>
+
+      <p class="pst-bio-t" data-lines="true">
+        <span class="pst-sr">My capstone: multi-node classroom presence verification using ESP32 nodes. They read BLE signal strength (RSSI), report over Wi-Fi, and a set of rule-based checks decides whether a device is really in the room.</span>
+        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">My</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">capstone:</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">multi-node</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">classroom</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">presence</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">verification</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">using</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">ESP32</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">nodes.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">They</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">read</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">BLE</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">signal</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">strength</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">(RSSI),</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">report</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">over</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Wi-Fi,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">set</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">of</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rule-based</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">checks</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">decides</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">whether</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">device</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">is</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">really</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">in</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">room.</span></span></span>
+      </p>
+
+      <dl class="pst-case-meta"><div><dt>Role</dt><dd>Design and implementation</dd></div><div><dt>Stack</dt><dd>ESP32 · BLE · Embedded systems</dd></div><div><dt>Status</dt><dd>Capstone</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+
+      <div class="cs-bar">
+        <span class="pst-mono pst-lnote">Engineering Notes</span>
+        <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
+      </div>
       <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Multiple vantage points</h3><p>Several ESP32 nodes hear the same device, so no single noisy reading decides the result.</p></div><div data-spot data-tilt="4"><h3>RSSI as evidence</h3><p>Signal strength is noisy, so it is treated as evidence to combine, not as a precise distance.</p></div><div data-spot data-tilt="4"><h3>Wi-Fi reporting</h3><p>Nodes send their readings to a collector over Wi-Fi.</p></div><div data-spot data-tilt="4"><h3>Rule-based checks</h3><p>Explicit rules turn smoothed readings into a present / not-present verdict you can inspect and tune.</p></div></div>
-      <div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot data-tilt="4"><h3>Human bodies attenuating 2.4 GHz BLE</h3><p>Students walking between a phone and an ESP32 node caused 10–15 dB RSSI drops; switching from raw readings to a 10-sample median window stabilized verdicts.</p></div><div data-spot data-tilt="4"><h3>Corridor false positives</h3><p>A student standing right outside the classroom wall occasionally tripped a single node; requiring ≥ 2 strong nodes plus 8/10 consistent window checks cut false accepts sharply.</p></div><div data-spot data-tilt="4"><h3>Clock skew across Wi-Fi nodes</h3><p>Unsynchronized ESP32 timestamps misaligned trilateration packets until collector-side arrival bucketing was added.</p></div><div data-spot data-tilt="4"><h3>Path-loss exponent drift</h3><p>Textbook free-space n=2.0 overestimated indoor distances; empirical classroom calibration around n≈2.4 tightened position error.</p></div></div>
-      <div class="dec dec-next" data-cpane="next" hidden><div data-spot data-tilt="4"><h3>Kalman filter smoothing</h3><p>Replace median-only filtering with a lightweight 1D Kalman filter per node for faster entry/exit responsiveness.</p></div><div data-spot data-tilt="4"><h3>ESP-NOW fallback transport</h3><p>Relay node telemetry over ESP-NOW when campus Wi-Fi APs throttle or drop connections.</p></div><div data-spot data-tilt="4"><h3>Live room heatmap dashboard</h3><p>Stream collector verdicts over WebSockets into a live classroom floorplan UI.</p></div></div>
     </div>
-  </div>
-</section>
-<section class="lab" id="lab" data-tone="dark"><div class="lab-in"><div class="lab-top"><span class="sec-num"><b>02</b>Interactive lab</span><span class="tag">Interactive · signal model</span></div><h2>Signal lab</h2>
-<p class="sub">Three ESP32 nodes measure the signal strength (RSSI) of a student's BLE device. Drag the device around the room and out of the door. The lab adds realistic noise, smooths it, estimates the position by trilateration and applies the rule checks. Turn the noise up to see why rules and smoothing matter.</p>
-<div class="pn" style="grid-template-columns:1.5fr 1fr"><div><canvas id="rm" aria-label="Classroom map: drag the BLE device"></canvas><p class="m" style="margin:10px 0 0;color:var(--mut)">Drag the device · ✕ = estimated position · rings = distance estimated by each node</p></div>
+  </section>
+
+  <!-- 02 · INTERACTIVE BROWSER LAB (Poster Shear Handoff Curtain!) -->
+  <section class="pst-sec pst-case-lab pst-theme-light" id="lab" aria-labelledby="lab-h" style="z-index:2" data-sec="lab" data-name="Live Lab" data-ink="paper" data-mode="light" data-tail="">
+    <div class="pst-ho" data-ho="shear" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
+    <div class="pst-body" data-body="true">
+      <header class="pst-lhead">
+        <p class="pst-mono pst-lnote">02 // Interactive Browser Lab · Runs 100% client-side</p>
+        <h2 class="pst-h2 pst-lh" id="lab-h" style="--em:3.2500" data-head="foot">Live Lab</h2>
+      </header>
+      <p class="lab-sub"><strong>Signal lab:</strong> Three ESP32 nodes measure the signal strength (RSSI) of a student's BLE device. Drag the device around the room and out of the door. The lab adds realistic noise, smooths it, estimates the position by trilateration and applies the rule checks. Turn the noise up to see why rules and smoothing matter.</p>
+      <div class="lab">
+        <div class="lab-badge-row">
+          <span class="m" style="color:var(--mut)">Interactive Simulation Workbench</span>
+          <span class="tag">Live · Client-Side</span>
+        </div>
+        <div class="pn" style="grid-template-columns:1.5fr 1fr"><div><canvas id="rm" aria-label="Classroom map: drag the BLE device"></canvas><p class="m" style="margin:10px 0 0;color:var(--mut)">Drag the device · ✕ = estimated position · rings = distance estimated by each node</p></div>
 <div class="bx"><h3>Environment</h3><div class="ctl" style="grid-template-columns:1fr;gap:18px;margin:0 0 14px"><div><label for="sg">Signal noise σ · <span id="sgv">3 dB</span></label><input id="sg" type="range" min="0" max="8" step="1" value="3"></div><div><label for="ne">Path-loss exponent · <span id="nev">2.4</span></label><input id="ne" type="range" min="2" max="3.5" step=".1" value="2.4"></div></div>
-<h3>Node readings (median of last 10)</h3><div class="hist" id="rs3" style="margin-bottom:16px"></div><h3>Rule checks</h3><div id="rl3"></div><div class="alert ok" id="vd3" style="font-weight:700;text-align:center"></div><p class="m" style="margin:14px 0 0;color:var(--mut)">Position error: <span id="er" style="color:var(--lime)"></span></p></div></div></div></section>
-<section class="cs" id="arch" data-tone="light">
-  <div class="cs-in">
-    <div class="cs-bar"><span class="sec-num"><b>03</b>Architecture</span><span class="m sec-hint">Component Flow &amp; System Design</span></div>
-    <div class="rv">
-      <h2 class="big">How it fits together</h2>
+<h3>Node readings (median of last 10)</h3><div class="hist" id="rs3" style="margin-bottom:16px"></div><h3>Rule checks</h3><div id="rl3"></div><div class="alert ok" id="vd3" style="font-weight:700;text-align:center"></div><p class="m" style="margin:14px 0 0;color:var(--mut)">Position error: <span id="er" style="color:var(--lime)"></span></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · SYSTEM ARCHITECTURE (Poster Valley Handoff Curtain!) -->
+  <section class="pst-sec pst-case-arch pst-theme-dark" id="arch" aria-labelledby="arch-h" style="z-index:3" data-sec="arch" data-name="Architecture" data-ink="black" data-mode="dark" data-tail="">
+    <div class="pst-ho" data-ho="valley" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
+    <div class="pst-body" data-body="true">
+      <header class="pst-lhead">
+        <p class="pst-mono pst-lnote">03 // Component Flow &amp; Interactive 3D Orbit</p>
+        <h2 class="pst-h2 pst-lh" id="arch-h" style="--em:4.9800" data-head="drift">Architecture</h2>
+      </header>
       <div class="vz2 a2" data-p="6"></div>
+    
+    </div>
+  </section>
+
+  <!-- 04 · NEXT CASE STUDY (Poster Wave Handoff Curtain!) -->
+  <footer class="pst-sec pst-case-next pst-theme-light" style="z-index:4" data-sec="end" data-name="Next Case" data-ink="paper" data-mode="light" data-end="true">
+    <div class="pst-ho" data-ho="wave" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
+    <div class="pst-body" data-body="true">
+      <a class="pst-next-spread" href="/work/vericache.html">
+        <div>
+          <span class="pst-mono pst-next-k">Next Case Study · 01 / 08</span>
+          <span class="pst-next-t">VeriCache</span>
+        </div>
+        <span class="pst-next-arr" aria-hidden="true">→</span>
+      </a>
+      <div class="pst-colophon">
+        <p>© 2026 Kavin JS</p>
+        <p class="kjs-colo-links">
+          <a href="/" class="pst-link">Home</a>
+          <a href="/#projects" class="pst-link">All Projects</a>
+          <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener noreferrer" class="pst-link">GitHub</a>
+          <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener noreferrer" class="pst-link">LinkedIn</a>
+          <a href="#top" class="pst-link">Back to top<span aria-hidden="true"> ↑</span></a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- Floating Bottom Social & Theme Control Dock (Synced across all pages!) -->
+<nav aria-label="Social links">
+  <div class="kjs-dock-bar">
+    <a href="/" aria-label="Back to Home" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <i class="kjs-dock-sep" aria-hidden="true"></i>
+    <span class="kjs-pal-wrap">
+      <button type="button" class="kjs-pal-dot" id="kjs-pal-dot" aria-label="Switch color theme (Water-Glass Break)" aria-expanded="false" aria-haspopup="menu" title="Switch Theme"></button>
+      <span class="kjs-pal-menu" id="kjs-pal-menu" role="menu" aria-label="Color themes" hidden>
+        <button type="button" role="menuitemradio" data-pal="poster" class="on" aria-checked="true"><i class="sw" aria-hidden="true"></i><span>Monochrome Poster</span></button>
+        <button type="button" role="menuitemradio" data-pal="titanium" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Raw Titanium &amp; Steel</span></button>
+        <button type="button" role="menuitemradio" data-pal="swiss" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Swiss Editorial Press</span></button>
+        <button type="button" role="menuitemradio" data-pal="cadmium" aria-checked="false"><i class="sw" aria-hidden="true"></i><span>Carbon &amp; Cadmium</span></button>
+      </span>
+    </span>
+    <button type="button" class="kjs-dock-btn" id="kjs-inv-btn" aria-label="Invert light and dark polarity" title="Invert Polarity (◐)">◐</button>
+    <button type="button" class="kjs-dock-btn kjs-dock-brief" data-brief-open title="Brief Version (B)">Brief</button>
+    <i class="kjs-dock-sep" aria-hidden="true"></i>
+    <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 448 512" fill="currentColor"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+    </a>
+    <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume PDF" title="Resume PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+    </a>
+    <a href="mailto:kavinjs.dev@gmail.com" aria-label="Email" title="Email Kavin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- Floating Sparkle Orb & Theme-Adaptive AI Assistant -->
+<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open chat with Kavin JS AI Assistant" aria-expanded="false" aria-controls="kjs-ai-panel" title="Chat with Kavin JS">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+</button>
+
+<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Chat with Kavin JS" hidden>
+  <header class="kjs-ai-hd">
+    <span class="kjs-ai-av-wrap"><img class="kjs-ai-av" src="/assets/img/profile-640.jpg" alt="Kavin JS"><i class="kjs-ai-av-dot" aria-hidden="true"></i></span>
+    <div><b>Kavin JS</b><span>AI Assistant · Online</span></div>
+    <button type="button" class="kjs-ai-close" id="kjs-ai-close" aria-label="Close chat">×</button>
+  </header>
+  <div class="kjs-ai-body" id="kjs-ai-body">
+    <p class="kjs-ai-intro">Ask about Kavin's projects, stack, Amrita CSE, or internship availability.</p>
+    <div class="kjs-ai-chips">
+      <button type="button">What's his tech stack?</button>
+      <button type="button">Is he open to internships?</button>
+      <button type="button">What are his top projects?</button>
     </div>
   </div>
-</section>
-</main>
-<a class="nx" href="/work/ragforge.html" data-tone="lime"><div class="nx-in"><div><span class="m">Next case study →</span><b>RagForge</b></div><span class="nx-arr" data-mag aria-hidden="true">→</span></div></a>
-<footer class="cft"><div class="cft-in m"><span>© 2026 Kavin JS · Engineering Case Studies</span><span class="cft-links"><a href="/#projects">All 8 projects</a><a href="/#about">Dual Track</a><a href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">Send mail ↗</a></span></div></footer>
-<script src="/assets/js/arch-data.js?v=405" defer></script><script src="/assets/js/fluid.js?v=405" defer></script><script src="/assets/js/case.js?v=405" defer></script><script src="/assets/js/arch3d.js?v=405" defer></script><script src="/assets/js/arch2d.js?v=405" defer></script><script src="/assets/js/lab-ble.js?v=405" defer></script>
-<script src="/assets/js/sheet.js?v=405" defer></script>
-<script src="/assets/js/fx3d.js?v=405" defer></script>
-<script src="/assets/js/ultra.js?v=405" defer></script>
-<script src="/assets/js/master.js?v=405" defer></script>
-<script src="/assets/js/tap.js?v=405" defer></script>
-</body></html>
+  <form class="kjs-ai-foot" id="kjs-ai-form">
+    <input type="text" id="kjs-ai-input" placeholder="Ask a question..." autocomplete="off" aria-label="Ask a question about Kavin">
+    <button type="submit" class="kjs-ai-send" aria-label="Send question">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+    </button>
+  </form>
+</aside>
+
+<!-- Brief Version Modal -->
+<dialog class="kjs-dlg" id="kjs-brief" aria-labelledby="kjs-brief-h">
+  <div class="kjs-dlg-box">
+    <div class="kjs-dlg-top">
+      <div>
+        <span class="kjs-dlg-kicker">Executive Overview · Kavin JS</span>
+        <h2 id="kjs-brief-h">Brief Version</h2>
+      </div>
+      <button type="button" class="kjs-dlg-x" data-brief-close aria-label="Close Brief Version">×</button>
+    </div>
+    <div class="kjs-bento">
+      <div class="kjs-bcard">
+        <h4>Profile &amp; Availability</h4>
+        <p>3rd-year B.Tech CSE Core @ <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (<strong>8.02 CGPA</strong> · Class of 2028). Open to Software Engineering, AI/ML &amp; Data internships.</p>
+      </div>
+      <div class="kjs-bcard">
+        <h4>Flagship Engineering Builds</h4>
+        <ul>
+          <li><strong>VeriCache:</strong> Zero-LLM verified hybrid semantic caching gateway (FastAPI, Redis, FAISS, spaCy)</li>
+          <li><strong>RagForge:</strong> BM25 + dense RRF hybrid RAG + cross-encoder reranking</li>
+          <li><strong>AIKA:</strong> Multi-tenant FastAPI + pgvector + Argon2id + Redis</li>
+        </ul>
+      </div>
+      <div class="kjs-bcard">
+        <h4>Core Daily Stack</h4>
+        <p>Python, SQL, FastAPI, React, PostgreSQL, Java, C++, Git, Docker, Linux, Hybrid RAG &amp; LLM validation pipelines.</p>
+      </div>
+      <div class="kjs-bcard">
+        <h4>Leadership &amp; Credentials</h4>
+        <p><strong>PR Lead @ AMCFOSS</strong> (200+ active members) · HackerRank SQL (Advanced) · IBM Generative AI in Action · Amrita DBMS.</p>
+      </div>
+    </div>
+    <div class="kjs-dlg-acts">
+      <a class="hi" href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Open Resume PDF ↗</a>
+      <a href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship">Email Kavin ↗</a>
+      <button type="button" data-copy="kavinjs.dev@gmail.com">Copy Email</button>
+      <button type="button" data-vcf>Save vCard ↓</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/assets/js/poster-engine.js?v=406" defer></script>
+<script src="/assets/js/fusion.js?v=406" defer></script>
+<script src="/assets/js/arch-data.js?v=406" defer></script>
+<script src="/assets/js/arch3d.js?v=406" defer></script>
+<script src="/assets/js/arch2d.js?v=406" defer></script>
+<script src="/assets/js/lab-ble.js?v=406" defer></script>
+</body>
+</html>
