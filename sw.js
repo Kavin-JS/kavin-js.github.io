@@ -1,10 +1,11 @@
-/* Kavin JS · Monochrome Poster Portfolio Service Worker (v310) */
-const CACHE = "kjs-poster-v310";
+/* Kavin JS · KJS_Fusion Service Worker (v400) */
+const CACHE = "kjs-fusion-v400";
 const CORE = [
   "/",
   "/index.html",
-  "/assets/css/poster.css?v=310",
-  "/assets/js/poster.js?v=310",
+  "/assets/css/fusion.css?v=400",
+  "/assets/js/poster-engine.js?v=400",
+  "/assets/js/fusion.js?v=400",
   "/assets/fonts/inter-latin-wght-normal.woff2",
   "/assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "/assets/favicon.svg",

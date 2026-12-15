@@ -1,3 +1,9 @@
+## Current Release — `KJS_Fusion` (`v52` · `?v=400` / `kjs-fusion-v400`) — Poster × KJS_Portfolio Unique Hybrid
+* **Ported exact Poster visual & scroll choreography engine to zero-dependency Vanilla JS (`assets/css/fusion.css`, `assets/js/poster-engine.js`):** Preserved the `.pst-bezel` frame, `.ffl--poster` iris intro, dual-layer `clip-path: circle(...)` optical inversion, all 6 project deck transitions (`iris`, `sweep`, halftone canvas `screen`, `rise`, `behind`, `register`), 6 geometric section handoffs (`shear`, `valley`, `lift`, `stair`, `tilt`, `wave`), gliding Skills band, rolling Experience Year Reel, Activity odometer + 53-week grid, and pinned punched Certification tickets—with native `<= 760px` mobile rules.
+* **Fused signature KJS_Portfolio features (`assets/js/fusion.js`, `index.html`):** Embedded a live 60 FPS Canvas2D 3D torus-knot/gyroscope inside the Hero disc (drag to spin, click to morph), added the 7-palette glowing dot switcher (`Monochrome Poster`, `Raw Titanium & Steel`, `Swiss Editorial Press`, `Iron Man`, `Captain America`, `Precision Emerald`, `Carbon & Cadmium`) with Clear Water-Glass Break shatter + `◐` polarity flip, wired calligraphic signature replay, `30s` Recruiter Brief (`T`), collapsible Skills Physics Ball Pit drawer, on-demand 3D Architecture Orbit (`arch3d.js`), all 8 `/work/*.html` browser labs, live GitHub API hydration, and `Chat with Kavin JS` AI assistant.
+
+---
+
 # NEON — Portfolio Engineering Change Log
 
 Complete record of architectural iterations, visual features, bug fixes, cleanups, and mobile/performance engineering performed on **Kavin JS's Portfolio** (`kavinjs.me`), leading up to the current production build (**`KJS_Portfolio` (`v49` Clear Water-Glass Break · cache `kjs-v108`)**).
