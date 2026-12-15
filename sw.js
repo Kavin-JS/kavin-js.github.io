@@ -1,15 +1,15 @@
-/* Kavin JS · KJS_Fusion Service Worker (v404)
+/* Kavin JS · KJS_Fusion Service Worker (v405)
    Network-First for HTML/CSS/JS so updates appear immediately + offline cache fallback. */
-const CACHE = "kjs-fusion-v404";
+const CACHE = "kjs-fusion-v405";
 const CORE = [
   "/",
   "/index.html",
-  "/assets/css/fusion.css?v=404",
-  "/assets/js/poster-engine.js?v=404",
-  "/assets/js/fusion.js?v=404",
+  "/assets/css/fusion.css?v=405",
+  "/assets/js/poster-engine.js?v=405",
+  "/assets/js/fusion.js?v=405",
   "/assets/fonts/inter-latin-wght-normal.woff2",
   "/assets/fonts/jetbrains-mono-latin-400-normal.woff2",
-  "/assets/favicon.svg?v=404",
+  "/assets/favicon.svg?v=405",
   "/site.webmanifest"
 ];
 

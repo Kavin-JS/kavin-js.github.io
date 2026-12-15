@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v404)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v405)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -538,10 +538,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = 'assets/js/arch-data.js?v=404';
+      s1.src = 'assets/js/arch-data.js?v=405';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = 'assets/js/arch3d.js?v=404';
+        s2.src = 'assets/js/arch3d.js?v=405';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -584,7 +584,7 @@
     if (/open|avail|hire|intern|work|job|chennai|role/.test(s)) {
       return 'Yes — Kavin is open to <strong>Software Engineering, AI/ML &amp; Data internships</strong> (6th-semester B.Tech CSE at Amrita Vishwa Vidyapeetham, Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or grab his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
     }
-    if (/impress|best|project|ragforge|aika|stylemind|ble|research|vericache|lab/.test(s)) {
+    if (/impress|best|top|project|ragforge|aika|stylemind|ble|research|vericache|lab/.test(s)) {
       return 'His flagship systems are <strong>RagForge</strong> (BM25 + dense RRF hybrid retrieval &amp; cross-encoder reranking — <a href="/work/ragforge.html">Open Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Open Lab →</a>), <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe), and his active cloud project <strong>VeriCache</strong> (zero-LLM verified hybrid semantic caching gateway using FastAPI, Redis, FAISS &amp; spaCy).';
     }
     if (/edu|college|amrita|cgpa|gpa|degree/.test(s)) {
@@ -594,7 +594,7 @@
       return 'Kavin is <strong>Public Relations Lead at AMCFOSS</strong>, Amrita\'s 200+ member Free &amp; Open Source Software club, leading corporate sponsorships, outreach, and campus dev events.';
     }
     if (/cert|hackerrank|ibm|dbms/.test(s)) {
-      return 'Verified credentials: <strong>HackerRank SQL (Advanced)</strong>, <strong>IBM Generative AI in Action</strong>, and <strong>Amrita DBMS Certificate</strong>.';
+      return 'Verified credentials: <strong>HackerRank SQL (Advanced)</strong>, <strong>IBM Generative AI in Action</strong>, and <strong>Amrita Database Management Systems (DBMS)</strong>.';
     }
     if (/resume|cv|contact|email|github|linkedin|leetcode/.test(s)) {
       return 'Email: <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> · Resume: <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">KavinJS_Resume.pdf ↗</a> · GitHub: <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">@Kavin-JS ↗</a> · LinkedIn: <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">in/kavinjs ↗</a>.';
