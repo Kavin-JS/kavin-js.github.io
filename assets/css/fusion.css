@@ -474,3 +474,48 @@ dialog.kjs-dlg::backdrop{background:rgba(8,10,16,.78);animation:kjsFadeIn .22s e
   .kjs-ai-panel{right:10px;left:10px;width:auto;bottom:68px}
   .pst-clinks .pst-pill{min-height:38px;padding:0 14px;font-size:13px}
 }
+
+
+/* ---------- 7. Engineering Metrics & 4-Pillar Domain Matrix (Replaces Sparse Heatmap) ---------- */
+.kjs-scope-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,2vw,24px);
+  margin-top:2vh;
+}
+.kjs-scope-card{
+  display:flex;flex-direction:column;gap:14px;
+  padding:clamp(20px,2.4vw,28px);
+  border-radius:18px;
+  border:1.5px solid var(--rule);
+  background:rgba(255,255,255,.03);
+  transition:border-color .22s cubic-bezier(.25,1,.5,1),transform .22s cubic-bezier(.25,1,.5,1);
+}
+[data-invert="1"] .pst-act .kjs-scope-card{background:rgba(17,17,17,.035)}
+.kjs-scope-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.kjs-sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.kjs-sc-top .pst-mono{font-size:13px;color:var(--fg2)}
+.kjs-sc-num{
+  font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;
+  font-size:clamp(30px,3vw,44px);line-height:.85;color:var(--acc);letter-spacing:-.01em;
+}
+.kjs-sc-bar{
+  width:100%;height:5px;border-radius:999px;background:var(--l0);overflow:hidden;
+}
+.kjs-sc-bar i{
+  display:block;height:100%;width:var(--w,80%);border-radius:999px;background:var(--acc);
+}
+.kjs-sc-desc{
+  margin:0;font:450 15.5px/1.5 var(--pst-font);color:var(--fg);max-width:46ch;
+}
+.kjs-sc-tags{
+  margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);
+  font-size:11.5px;letter-spacing:.06em;color:var(--fg2);
+}
+@media(max-width:760px){
+  .kjs-scope-grid{grid-template-columns:1fr;gap:12px}
+  .kjs-scope-card{padding:18px 16px;gap:10px}
+  .kjs-sc-desc{font-size:14.5px}
+  .pst-chead .pst-pindex{gap:4px 20px}
+  .pst-chead .pst-pindex-a{padding:7px 0;font-size:16px}
+}

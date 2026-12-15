@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v402)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v403)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -368,9 +368,28 @@
      3. BRIEF VERSION MODAL (Auto-closes AI Assistant & Palette Menu cleanly!)
      ========================================================================= */
   const briefDlg = $('#kjs-brief');
+  const paperDlg = $('#kjs-paper');
+  function closePaper() {
+    if (!paperDlg) return;
+    if (typeof paperDlg.close === 'function' && paperDlg.open) paperDlg.close();
+    else paperDlg.removeAttribute('open');
+  }
+  function openPaper() {
+    if (!paperDlg) return;
+    closePal(false);
+    closeBrief();
+    if (aiPanel && !aiPanel.hidden) setChat(false);
+    if (typeof paperDlg.showModal === 'function') paperDlg.showModal();
+    else paperDlg.setAttribute('open', '');
+  }
+  $$('[data-paper-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openPaper(); }));
+  $$('[data-paper-close]').forEach(el => el.addEventListener('click', closePaper));
+  if (paperDlg) paperDlg.addEventListener('click', e => { if (e.target === paperDlg) closePaper(); });
+
   function openBrief() {
     if (!briefDlg) return;
     closePal(false);
+    closePaper();
     if (aiPanel && !aiPanel.hidden) setChat(false);
     if (typeof briefDlg.showModal === 'function') briefDlg.showModal();
     else briefDlg.setAttribute('open', '');
@@ -519,10 +538,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = 'assets/js/arch-data.js?v=402';
+      s1.src = 'assets/js/arch-data.js?v=403';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = 'assets/js/arch3d.js?v=402';
+        s2.src = 'assets/js/arch3d.js?v=403';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -543,6 +562,7 @@
     if (open) {
       closePal(false);
       closeBrief();
+      closePaper();
       aiPanel.hidden = false;
       requestAnimationFrame(() => aiPanel.classList.add('open'));
       aiFab.setAttribute('aria-expanded', 'true');
@@ -608,63 +628,31 @@
   }
 
   /* =========================================================================
-     7. LIVE GITHUB PUBLIC API HYDRATION FOR POSTER ACTIVITY GRID & STATS
+     7. LIVE GITHUB PUBLIC REPO COUNT HYDRATION (Single lightweight API call, 1h cache)
      ========================================================================= */
   (() => {
-    const GH_KEY = 'kjs-gh-fus-v1';
-    async function hydrateGH() {
-      const grid = $('#kjs-gh-grid'), reposEl = $('#kjs-gh-repos'), starsEl = $('#kjs-gh-stars'), daysEl = $('#kjs-gh-days');
-      if (!grid) return;
-      let data = null;
+    const GH_KEY = 'kjs-gh-repos-v1';
+    const reposEl = $('#kjs-gh-repos');
+    if (!reposEl) return;
+    async function hydrateRepos() {
+      let count = null;
       try {
         const raw = localStorage.getItem(GH_KEY);
-        if (raw) { const p = JSON.parse(raw); if (Date.now() - p.ts < 3600000) data = p; }
+        if (raw) { const p = JSON.parse(raw); if (Date.now() - p.ts < 3600000 && p.repos > 0) count = p.repos; }
       } catch (e) {}
-      if (!data && navigator.onLine !== false) {
+      if (!count && navigator.onLine !== false) {
         try {
-          const hdr = { headers: { Accept: 'application/vnd.github+json' } };
-          const [uR, rR, eR] = await Promise.all([
-            fetch('https://api.github.com/users/Kavin-JS', hdr),
-            fetch('https://api.github.com/users/Kavin-JS/repos?per_page=100&sort=updated', hdr),
-            fetch('https://api.github.com/users/Kavin-JS/events/public?per_page=100', hdr)
-          ]);
-          const u = uR.ok ? await uR.json() : null;
-          const repos = rR.ok ? await rR.json() : [];
-          const events = eR.ok ? await eR.json() : [];
-          if (u && typeof u.public_repos === 'number') {
-            const stars = Array.isArray(repos) ? repos.reduce((s, r) => s + (r.stargazers_count || 0), 0) : 0;
-            const dayMap = {};
-            if (Array.isArray(events)) {
-              events.forEach(ev => {
-                const d = (ev.created_at || '').slice(0, 10);
-                if (d) dayMap[d] = (dayMap[d] || 0) + 1;
-              });
-            }
-            data = { ts: Date.now(), repos: u.public_repos, stars, activeDays: Object.keys(dayMap).length, dayMap };
-            try { localStorage.setItem(GH_KEY, JSON.stringify(data)); } catch (e) {}
+          const res = await fetch('https://api.github.com/users/Kavin-JS', { headers: { Accept: 'application/vnd.github+json' } });
+          const u = res.ok ? await res.json() : null;
+          if (u && typeof u.public_repos === 'number' && u.public_repos > 0) {
+            count = u.public_repos;
+            try { localStorage.setItem(GH_KEY, JSON.stringify({ ts: Date.now(), repos: count })); } catch (e) {}
           }
         } catch (e) {}
       }
-      if (!data) return;
-      if (reposEl) reposEl.textContent = String(data.repos);
-      if (starsEl) starsEl.textContent = String(data.stars);
-      if (daysEl) daysEl.textContent = `${data.activeDays} days`;
-
-      const cells = [...grid.querySelectorAll('.pst-sq')];
-      if (cells.length && data.dayMap) {
-        const today = new Date(); today.setHours(0, 0, 0, 0);
-        const total = cells.length;
-        for (let i = 0; i < Math.min(90, total); i++) {
-          const iso = new Date(today.getTime() - i * 86400000).toISOString().slice(0, 10);
-          const cnt = data.dayMap[iso] || 0;
-          if (cnt > 0) {
-            const lvl = cnt >= 5 ? 4 : cnt >= 3 ? 3 : cnt >= 2 ? 2 : 1;
-            cells[total - 1 - i].className = `pst-sq is-${lvl}`;
-          }
-        }
-      }
+      if (count) reposEl.textContent = String(count);
     }
-    hydrateGH();
+    hydrateRepos();
   })();
 
   /* =========================================================================
