@@ -1,14 +1,16 @@
-/* Kavin JS Editorial Portfolio Service Worker (v201)
-   Network-First for HTML + Stale-While-Revalidate for versioned assets. */
-const CACHE = "kjs-new-v201";
+/* Kavin JS Portfolio Service Worker (v108)
+   Network-First for HTML pages (updates appear immediately on reload) +
+   Stale-While-Revalidate for versioned CSS/JS/fonts/images (instant repeat loads & offline support). */
+const CACHE = "kjs-v108";
 const CORE = [
   "/",
   "/index.html",
-  "/assets/css/editorial.css?v=201",
-  "/assets/js/editorial.js?v=201",
+  "/assets/css/v2.css?v=108",
+  "/assets/css/sheet.css?v=108",
   "/assets/fonts/inter-latin-wght-normal.woff2",
   "/assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "/assets/favicon.svg",
+  "/assets/img/grain.png",
   "/site.webmanifest"
 ];
 
