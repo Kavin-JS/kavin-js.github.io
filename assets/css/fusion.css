@@ -59,12 +59,13 @@ html,body{
 .ffl-pst-disc{background:var(--hero-disc)}
 .ffl-pst-win{box-shadow:0 0 0 200vmax var(--k-dk-bg),inset 0 0 0 1.5px rgba(255,255,255,.15)}
 
-/* Hero & Closing Poster Theme Identity (Visibly transforms per colorway!) */
-:root:not([data-invert="1"]) .pst-poster{background:var(--hero-bg);color:var(--hero-fg)}
-:root:not([data-invert="1"]) .pst-poster .pst-pink.is-a{color:var(--hero-fg);--halo:var(--hero-bg)}
-:root:not([data-invert="1"]) .pst-poster .pst-pink.is-a .pst-ring-t{fill:var(--hero-ring)}
-:root:not([data-invert="1"]) .pst-poster .pst-pdisc{background:var(--hero-disc)}
-:root:not([data-invert="1"]) .pst-poster .pst-pink.is-b{color:var(--hero-inv);--halo:var(--hero-disc)}
+/* Hero Poster Theme Identity (Closing .is-end inherits .pst-end dark polarity for crisp wave contrast over Contact) */
+:root:not([data-invert="1"]) .pst-poster.is-hero{background:var(--hero-bg);color:var(--hero-fg)}
+:root:not([data-invert="1"]) .pst-poster.is-hero .pst-pink.is-a{color:var(--hero-fg);--halo:var(--hero-bg)}
+:root:not([data-invert="1"]) .pst-poster.is-hero .pst-pink.is-a .pst-ring-t{fill:var(--hero-ring)}
+:root:not([data-invert="1"]) .pst-poster.is-hero .pst-pdisc{background:var(--hero-disc)}
+:root:not([data-invert="1"]) .pst-poster.is-hero .pst-pink.is-b{color:var(--hero-inv);--halo:var(--hero-disc)}
+[data-pal]:not([data-pal="poster"]) .pst-poster.is-end .pst-pink.is-a .pst-ring-t{fill:var(--acc)}
 
 /* Distinct Accent Highlights for Non-Monochrome Palettes (Titanium / Swiss / Cadmium) */
 [data-pal="titanium"] .pst-bezel-win{box-shadow:0 0 0 200vmax #090f1d,inset 0 0 0 1.5px rgba(56,189,248,.28)}
@@ -80,12 +81,13 @@ html,body{
 [data-pal]:not([data-pal="poster"]) .pst-pill:not(.is-ghost):hover{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 [data-pal]:not([data-pal="poster"]) .pst-orb-ring{box-shadow:inset 0 0 0 3px var(--acc)}
 [data-pal]:not([data-pal="poster"]) .pst-band{background:var(--acc)}
-[data-pal]:not([data-pal="poster"]) .pst-ticket{background:var(--k-dk-bg);color:var(--k-dk-fg);border:1.5px solid rgba(var(--k-accent-rgb),.45)}
-[data-pal]:not([data-pal="poster"]) .pst-tk-k>span:last-child{color:var(--k-accent)}
-[data-pal]:not([data-pal="poster"]) .pst-punch{background:var(--k-lt-bg);outline-color:var(--k-accent)}
+[data-pal]:not([data-pal="poster"]) .pst-ticket{background:var(--fg);color:var(--bg);border:1.5px solid rgba(var(--k-accent-rgb),.4)}
+[data-pal]:not([data-pal="poster"]) .pst-tk-k>span:last-child{color:var(--k-acc-l)}
+[data-invert="1"][data-pal]:not([data-pal="poster"]) .pst-tk-k>span:last-child{color:var(--k-acc-d)}
+[data-pal]:not([data-pal="poster"]) .pst-punch{background:var(--bg);outline-color:var(--k-accent)}
 [data-pal]:not([data-pal="poster"]) .pst-mail-a{color:var(--acc)}
-[data-pal]:not([data-pal="poster"]) .pst-form-btn{background:var(--k-acc-l);color:#ffffff}
-[data-pal]:not([data-pal="poster"]) .pst-form-btn:hover{background:transparent;color:var(--k-acc-l);box-shadow:inset 0 0 0 2px var(--k-acc-l)}
+[data-pal]:not([data-pal="poster"]) .pst-form-btn{background:var(--acc);color:var(--bg)}
+[data-pal]:not([data-pal="poster"]) .pst-form-btn:hover{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 
 /* Smooth color transition when switching palettes */
 .pst-poster,.pst-sec,.pst-card,.kjs-ai-panel,.kjs-ai-hd,.kjs-dlg-box,.kjs-dock-bar{
@@ -476,46 +478,7 @@ dialog.kjs-dlg::backdrop{background:rgba(8,10,16,.78);animation:kjsFadeIn .22s e
 }
 
 
-/* ---------- 7. Engineering Metrics & 4-Pillar Domain Matrix (Replaces Sparse Heatmap) ---------- */
-.kjs-scope-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(14px,2vw,24px);
-  margin-top:2vh;
-}
-.kjs-scope-card{
-  display:flex;flex-direction:column;gap:14px;
-  padding:clamp(20px,2.4vw,28px);
-  border-radius:18px;
-  border:1.5px solid var(--rule);
-  background:rgba(255,255,255,.03);
-  transition:border-color .22s cubic-bezier(.25,1,.5,1),transform .22s cubic-bezier(.25,1,.5,1);
-}
-[data-invert="1"] .pst-act .kjs-scope-card{background:rgba(17,17,17,.035)}
-.kjs-scope-card:hover{border-color:var(--acc);transform:translateY(-2px)}
-.kjs-sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.kjs-sc-top .pst-mono{font-size:13px;color:var(--fg2)}
-.kjs-sc-num{
-  font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;
-  font-size:clamp(30px,3vw,44px);line-height:.85;color:var(--acc);letter-spacing:-.01em;
-}
-.kjs-sc-bar{
-  width:100%;height:5px;border-radius:999px;background:var(--l0);overflow:hidden;
-}
-.kjs-sc-bar i{
-  display:block;height:100%;width:var(--w,80%);border-radius:999px;background:var(--acc);
-}
-.kjs-sc-desc{
-  margin:0;font:450 15.5px/1.5 var(--pst-font);color:var(--fg);max-width:46ch;
-}
-.kjs-sc-tags{
-  margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);
-  font-size:11.5px;letter-spacing:.06em;color:var(--fg2);
-}
 @media(max-width:760px){
-  .kjs-scope-grid{grid-template-columns:1fr;gap:12px}
-  .kjs-scope-card{padding:18px 16px;gap:10px}
-  .kjs-sc-desc{font-size:14.5px}
   .pst-chead .pst-pindex{gap:4px 20px}
   .pst-chead .pst-pindex-a{padding:7px 0;font-size:16px}
 }

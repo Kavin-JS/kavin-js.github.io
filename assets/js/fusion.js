@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v403)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v404)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -538,10 +538,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = 'assets/js/arch-data.js?v=403';
+      s1.src = 'assets/js/arch-data.js?v=404';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = 'assets/js/arch3d.js?v=403';
+        s2.src = 'assets/js/arch3d.js?v=404';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -585,7 +585,7 @@
       return 'Yes — Kavin is open to <strong>Software Engineering, AI/ML &amp; Data internships</strong> (6th-semester B.Tech CSE at Amrita Vishwa Vidyapeetham, Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or grab his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
     }
     if (/impress|best|project|ragforge|aika|stylemind|ble|research|vericache|lab/.test(s)) {
-      return 'His flagship systems are <strong>RagForge</strong> (BM25 + dense RRF hybrid retrieval &amp; cross-encoder reranking — <a href="/work/ragforge.html">Open Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Open Lab →</a>), <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe), and his cloud LLM research <strong>VeriCache</strong> (verified semantic caching gateway).';
+      return 'His flagship systems are <strong>RagForge</strong> (BM25 + dense RRF hybrid retrieval &amp; cross-encoder reranking — <a href="/work/ragforge.html">Open Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Open Lab →</a>), <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe), and his active cloud project <strong>VeriCache</strong> (zero-LLM verified hybrid semantic caching gateway using FastAPI, Redis, FAISS &amp; spaCy).';
     }
     if (/edu|college|amrita|cgpa|gpa|degree/.test(s)) {
       return 'B.Tech in Computer Science &amp; Engineering at <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (Aug 2024 – May 2028) with an <strong>8.02 CGPA</strong> across DSA, OS, DBMS, Computer Architecture, OOP, and Networks.';
@@ -627,36 +627,9 @@
     }
   }
 
-  /* =========================================================================
-     7. LIVE GITHUB PUBLIC REPO COUNT HYDRATION (Single lightweight API call, 1h cache)
-     ========================================================================= */
-  (() => {
-    const GH_KEY = 'kjs-gh-repos-v1';
-    const reposEl = $('#kjs-gh-repos');
-    if (!reposEl) return;
-    async function hydrateRepos() {
-      let count = null;
-      try {
-        const raw = localStorage.getItem(GH_KEY);
-        if (raw) { const p = JSON.parse(raw); if (Date.now() - p.ts < 3600000 && p.repos > 0) count = p.repos; }
-      } catch (e) {}
-      if (!count && navigator.onLine !== false) {
-        try {
-          const res = await fetch('https://api.github.com/users/Kavin-JS', { headers: { Accept: 'application/vnd.github+json' } });
-          const u = res.ok ? await res.json() : null;
-          if (u && typeof u.public_repos === 'number' && u.public_repos > 0) {
-            count = u.public_repos;
-            try { localStorage.setItem(GH_KEY, JSON.stringify({ ts: Date.now(), repos: count })); } catch (e) {}
-          }
-        } catch (e) {}
-      }
-      if (count) reposEl.textContent = String(count);
-    }
-    hydrateRepos();
-  })();
 
   /* =========================================================================
-     8. COPY EMAIL, VCARD, CONTACT MAILTO FORM & KEYBOARD SHORTCUTS (B/T, Esc)
+     7. COPY EMAIL, VCARD, CONTACT MAILTO FORM & KEYBOARD SHORTCUTS (B/T, Esc)
      ========================================================================= */
   $$('[data-copy]').forEach(btn => {
     btn.addEventListener('click', () => {
