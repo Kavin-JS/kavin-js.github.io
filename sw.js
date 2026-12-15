@@ -1,16 +1,13 @@
-/* Kavin JS Portfolio Service Worker (v108)
-   Network-First for HTML pages (updates appear immediately on reload) +
-   Stale-While-Revalidate for versioned CSS/JS/fonts/images (instant repeat loads & offline support). */
-const CACHE = "kjs-v108";
+/* Kavin JS · Monochrome Poster Portfolio Service Worker (v310) */
+const CACHE = "kjs-poster-v310";
 const CORE = [
   "/",
   "/index.html",
-  "/assets/css/v2.css?v=108",
-  "/assets/css/sheet.css?v=108",
+  "/assets/css/poster.css?v=310",
+  "/assets/js/poster.js?v=310",
   "/assets/fonts/inter-latin-wght-normal.woff2",
   "/assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "/assets/favicon.svg",
-  "/assets/img/grain.png",
   "/site.webmanifest"
 ];
 
