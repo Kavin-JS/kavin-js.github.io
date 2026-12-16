@@ -11,9 +11,9 @@
 <meta property="og:description" content="BLE Classroom Presence: multi-node classroom presence verification with ESP32 nodes, RSSI, Wi-Fi and rule-based checks.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=407">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=407">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -80,7 +80,12 @@
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Multiple vantage points</h3><p>Several ESP32 nodes hear the same device, so no single noisy reading decides the result.</p></div><div data-spot data-tilt="4"><h3>RSSI as evidence</h3><p>Signal strength is noisy, so it is treated as evidence to combine, not as a precise distance.</p></div><div data-spot data-tilt="4"><h3>Wi-Fi reporting</h3><p>Nodes send their readings to a collector over Wi-Fi.</p></div><div data-spot data-tilt="4"><h3>Rule-based checks</h3><p>Explicit rules turn smoothed readings into a present / not-present verdict you can inspect and tune.</p></div></div>
+      <div class="dec" data-cpane="dec"><div><h3>Multiple vantage points</h3><p>Several ESP32 nodes hear the same device, so no single noisy reading decides the result.</p></div><div><h3>RSSI as evidence</h3><p>Signal strength is noisy, so it is treated as evidence to combine, not as a precise distance.</p></div><div><h3>Wi-Fi reporting</h3><p>Nodes send their readings to a collector over Wi-Fi.</p></div><div><h3>Rule-based checks</h3><p>Explicit rules turn smoothed readings into a present / not-present verdict you can inspect and tune.</p></div></div>
+      
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div><h3>Human bodies attenuating 2.4 GHz BLE</h3><p>Students walking between a phone and an ESP32 node caused 10–15 dB RSSI drops; switching from raw readings to a 10-sample median window stabilized verdicts.</p></div><div><h3>Corridor false positives</h3><p>A student standing right outside the classroom wall occasionally tripped a single node; requiring ≥ 2 strong nodes plus 8/10 consistent window checks cut false accepts sharply.</p></div><div><h3>Clock skew across Wi-Fi nodes</h3><p>Unsynchronized ESP32 timestamps misaligned trilateration packets until collector-side arrival bucketing was added.</p></div><div><h3>Path-loss exponent drift</h3><p>Textbook free-space n=2.0 overestimated indoor distances; empirical classroom calibration around n≈2.4 tightened position error.</p></div></div>
+      
+<div class="dec dec-next" data-cpane="next" hidden><div><h3>Kalman filter smoothing</h3><p>Replace median-only filtering with a lightweight 1D Kalman filter per node for faster entry/exit responsiveness.</p></div><div><h3>ESP-NOW fallback transport</h3><p>Relay node telemetry over ESP-NOW when campus Wi-Fi APs throttle or drop connections.</p></div><div><h3>Live room heatmap dashboard</h3><p>Stream collector verdicts over WebSockets into a live classroom floorplan UI.</p></div></div>
+    
     </div>
   </section>
 
@@ -245,11 +250,11 @@
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=407" defer></script>
-<script src="/assets/js/fusion.js?v=407" defer></script>
-<script src="/assets/js/arch-data.js?v=407" defer></script>
-<script src="/assets/js/arch3d.js?v=407" defer></script>
-<script src="/assets/js/arch2d.js?v=407" defer></script>
-<script src="/assets/js/lab-ble.js?v=407" defer></script>
+<script src="/assets/js/poster-engine.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=408" defer></script>
+<script src="/assets/js/arch-data.js?v=408" defer></script>
+<script src="/assets/js/arch3d.js?v=408" defer></script>
+<script src="/assets/js/arch2d.js?v=408" defer></script>
+<script src="/assets/js/lab-ble.js?v=408" defer></script>
 </body>
 </html>

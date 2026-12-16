@@ -12,9 +12,9 @@
 <meta property="og:description" content="Full-stack FastAPI &amp; React engineering, Hybrid RAG pipelines, and 8 interactive browser labs &amp; cloud caching systems.">
 <meta property="og:url" content="https://kavinjs.me/">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/fusion.css?v=407">
+<link rel="stylesheet" href="assets/css/fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -294,72 +294,33 @@
     </div>
   </section>
 
-  <!-- 06 · CONTACT (Poster Tilted Handoff + Giant Wordmark + Dark Message Card) -->
-  <section class="pst-sec pst-contact pst-theme-light" id="contact" aria-labelledby="pst-h-contact" style="z-index:6" data-sec="contact" data-name="Contact" data-ink="paper" data-mode="light" data-tail="">
+  <!-- 06 · CONTACT & COLOPHON (Clean full-width spread, zero repeated email/form/hero) -->
+  <footer class="pst-sec pst-contact pst-theme-light" id="contact" aria-labelledby="pst-h-contact" style="z-index:6" data-sec="contact" data-name="Contact" data-ink="paper" data-mode="light">
     <div class="pst-ho" data-ho="tilt" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
-    <div class="pst-body" data-body="true">
+    <div class="pst-body pst-contact-body" data-body="true">
       <h2 class="pst-giant pst-contact-h" id="pst-h-contact" style="--em:3.1520" data-cword="true">Contact</h2>
-      <div class="pst-contact-grid">
-        <div class="pst-contact-l">
-          <p class="pst-mono pst-lnote">Write to Kavin · Chennai, IST</p>
+      <div class="pst-contact-spread">
+        <div class="pst-contact-hero">
+          <p class="pst-mono pst-lnote">Open to SDE, AI/ML &amp; Data Internships · Chennai, IST</p>
           <p class="pst-mail"><a href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship" class="pst-mail-a">kavinjs.dev@<wbr>gmail.<wbr>com</a></p>
           <p class="pst-hlinks">
-            <button type="button" class="pst-pill" data-copy="kavinjs.dev@gmail.com">Copy Email</button>
+            <a href="mailto:kavinjs.dev@gmail.com?subject=Hello%20Kavin%20%E2%80%94%20SDE%20Internship" class="pst-pill">Send Email<span aria-hidden="true"> ↗</span></a>
+            <button type="button" class="pst-pill is-ghost" data-copy="kavinjs.dev@gmail.com">Copy Email</button>
             <button type="button" class="pst-pill is-ghost" data-vcf>Save vCard ↓</button>
             <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener noreferrer" class="pst-pill is-ghost">Resume PDF ↗</a>
           </p>
-          <ul class="pst-socials">
-            <li><a href="https://github.com/Kavin-JS" target="_blank" rel="noopener noreferrer" class="pst-so"><span class="pst-mono pst-so-k">GitHub</span><span class="pst-so-v">github.<wbr>com/<wbr>Kavin-JS</span></a></li>
-            <li><a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener noreferrer" class="pst-so"><span class="pst-mono pst-so-k">LinkedIn</span><span class="pst-so-v">linkedin.<wbr>com/<wbr>in/<wbr>kavinjs</span></a></li>
-            <li><a href="https://leetcode.com/u/KavinJS" target="_blank" rel="noopener noreferrer" class="pst-so"><span class="pst-mono pst-so-k">LeetCode</span><span class="pst-so-v">leetcode.<wbr>com/<wbr>u/<wbr>KavinJS</span></a></li>
-            <li><a href="mailto:kavinjs.dev@gmail.com" class="pst-so"><span class="pst-mono pst-so-k">Email</span><span class="pst-so-v">kavinjs.dev@<wbr>gmail.<wbr>com</span></a></li>
-          </ul>
         </div>
-        <div class="pst-contact-r pst-form pst-theme-dark">
-          <p class="pst-mono pst-form-k">Or leave a message</p>
-          <form class="pst-contact-form" id="kjs-contact-form">
-            <div class="pst-form-row">
-              <label class="pst-field"><span>Name</span><input id="cf-name" type="text" required maxlength="80" placeholder="Your name"></label>
-              <label class="pst-field"><span>Email</span><input id="cf-email" type="email" required maxlength="120" placeholder="you@company.com"></label>
-            </div>
-            <label class="pst-field"><span>Message</span><textarea id="cf-msg" required maxlength="2000" rows="4" placeholder="Tell me about a role, internship, or project…"></textarea></label>
-            <button type="submit" class="pst-form-btn">Send message</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 07 · CLOSING POSTER MIRROR + COLOPHON -->
-  <footer class="pst-sec pst-end pst-theme-dark" style="z-index:7" data-sec="end" data-name="Index" data-ink="black" data-mode="dark" data-end="true">
-    <div class="pst-ho" data-ho="wave" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
-    <div class="pst-body pst-end-body" data-body="true">
-      <div class="pst-poster is-end" data-poster="end">
-        <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
-        <div class="pst-pink is-a" data-pink="a">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="60"><textPath href="#pst-ring-end-a" textLength="2689.2" lengthAdjust="spacing">SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  </textPath></text></svg></span>
-          <p class="pst-mono pst-pl is-tl">Thanks for visiting · @Kavin-JS</p>
-          <p class="pst-pl is-tr">Software &amp; AI Engineer</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Available for internships</span><span>Chennai, India</span></p>
-          <p class="pst-mono pst-pl is-br">© 2026</p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.2568" aria-hidden="true"><span class="pst-sl" style="--em:3.115">KAVIN JS</span></span><span class="pst-stack is-m" style="--k:0.7619" aria-hidden="true"><span class="pst-sl" style="--em:2.1">KAVIN</span><span class="pst-sl" style="--em:0.95">JS</span></span></p>
-        </div>
-        <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
-        <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="60"><textPath href="#pst-ring-end-b" textLength="2689.2" lengthAdjust="spacing">SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  SOFTWARE &amp; AI ENGINEER  —  </textPath></text></svg></span>
-          <p class="pst-mono pst-pl is-tl">Thanks for visiting · @Kavin-JS</p>
-          <p class="pst-pl is-tr">Software &amp; AI Engineer</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Available for internships</span><span>Chennai, India</span></p>
-          <p class="pst-mono pst-pl is-br">© 2026</p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.2568" aria-hidden="true"><span class="pst-sl" style="--em:3.115">KAVIN JS</span></span><span class="pst-stack is-m" style="--k:0.7619" aria-hidden="true"><span class="pst-sl" style="--em:2.1">KAVIN</span><span class="pst-sl" style="--em:0.95">JS</span></span></p>
-        </div>
+        <ul class="pst-socials pst-socials-3">
+          <li><a href="https://github.com/Kavin-JS" target="_blank" rel="noopener noreferrer" class="pst-so"><span class="pst-mono pst-so-k">GitHub</span><span class="pst-so-v">github.<wbr>com/<wbr>Kavin-JS ↗</span></a></li>
+          <li><a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener noreferrer" class="pst-so"><span class="pst-mono pst-so-k">LinkedIn</span><span class="pst-so-v">linkedin.<wbr>com/<wbr>in/<wbr>kavinjs ↗</span></a></li>
+          <li><a href="https://leetcode.com/u/KavinJS" target="_blank" rel="noopener noreferrer" class="pst-so"><span class="pst-mono pst-so-k">LeetCode</span><span class="pst-so-v">leetcode.<wbr>com/<wbr>u/<wbr>KavinJS ↗</span></a></li>
+        </ul>
       </div>
-      <div class="pst-colophon">
-        <p>© 2026 Kavin JS</p>
+
+      <div class="pst-colophon pst-colophon-in">
+        <p>© 2026 Kavin JS · Chennai, India</p>
         <p class="kjs-colo-links">
-          <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener noreferrer" class="pst-link">GitHub</a>
-          <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener noreferrer" class="pst-link">LinkedIn</a>
-          <a href="#contact" class="pst-link">Contact</a>
           <a href="#top" class="pst-link">Back to top<span aria-hidden="true"> ↑</span></a>
         </p>
       </div>
@@ -505,8 +466,8 @@
   </div>
 </dialog>
 
-<script src="assets/js/poster-engine.js?v=407" defer></script>
-<script src="assets/js/fusion.js?v=407" defer></script>
-<script src="assets/js/lanyard.js?v=407" defer></script>
+<script src="assets/js/poster-engine.js?v=408" defer></script>
+<script src="assets/js/fusion.js?v=408" defer></script>
+<script src="assets/js/lanyard.js?v=408" defer></script>
 </body>
 </html>

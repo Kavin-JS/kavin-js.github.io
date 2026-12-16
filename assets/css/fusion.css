@@ -86,8 +86,6 @@ html,body{
 [data-invert="1"][data-pal]:not([data-pal="poster"]) .pst-tk-k>span:last-child{color:var(--k-acc-d)}
 [data-pal]:not([data-pal="poster"]) .pst-punch{background:var(--bg);outline-color:var(--k-accent)}
 [data-pal]:not([data-pal="poster"]) .pst-mail-a{color:var(--acc)}
-[data-pal]:not([data-pal="poster"]) .pst-form-btn{background:var(--acc);color:var(--bg)}
-[data-pal]:not([data-pal="poster"]) .pst-form-btn:hover{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 
 /* Smooth color transition when switching palettes */
 .pst-poster,.pst-sec,.pst-card,.kjs-ai-panel,.kjs-ai-hd,.kjs-dlg-box,.kjs-dock-bar{
@@ -153,31 +151,27 @@ html,body{
 #kjs-pit .kball.g2{background:var(--bg);color:var(--fg)}
 #kjs-pit .kball.g3{background:rgba(244,242,238,.16);color:var(--fg)}
 
-/* ---------- 3. Contact Form ---------- */
-.pst-contact-form{display:flex;flex-direction:column;gap:14px}
-.pst-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.pst-form-row{grid-template-columns:1fr}}
-.pst-field{display:block}
-.pst-field span{
-  display:block;font:600 13px/1.3 var(--pst-mono);letter-spacing:.04em;
-  text-transform:uppercase;color:var(--fg2);
+/* ---------- 3. Clean Full-Width Contact Spread & Integrated Footer ---------- */
+.pst-contact-body{
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:100svh;
+  padding-bottom:calc(var(--fb) + clamp(82px,10vh,108px))!important;
 }
-.pst-field input,.pst-field textarea{
-  margin-top:4px;width:100%;border:0;border-bottom:2px solid var(--fg);
-  background:transparent;padding:10px 0;font:500 18px/1.4 var(--pst-font);
-  color:var(--fg);outline:none;border-radius:0;resize:vertical;
-  transition:border-bottom-width .15s,border-color .15s;
+.pst-contact-spread{
+  display:flex;flex-direction:column;gap:clamp(34px,5.5vh,64px);
+  margin:auto 0;padding:2vh 0 4vh;
 }
-.pst-field input:focus,.pst-field textarea:focus{border-bottom-width:4px;border-color:var(--acc)}
-.pst-field input::placeholder,.pst-field textarea::placeholder{color:var(--fg2);opacity:.78}
-.pst-form-btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:48px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;
-  background:var(--fg);color:var(--bg);
-  font:600 14px/1 var(--pst-mono);letter-spacing:.04em;text-transform:uppercase;
-  transition:background .2s,color .2s,box-shadow .2s;align-self:flex-start;margin-top:4px;
+.pst-contact-hero{display:flex;flex-direction:column;gap:clamp(18px,2.8vh,30px);max-width:1080px}
+.pst-socials.pst-socials-3{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;
 }
-.pst-form-btn:hover{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.pst-colophon-in{
+  padding:22px 0 0!important;margin-top:clamp(24px,4vh,48px);
+  background:transparent!important;
+}
+@media(max-width:760px){
+  .pst-socials.pst-socials-3{grid-template-columns:1fr;gap:14px}
+}
 
 /* Clean minimal colophon footer */
 .pst-colophon{

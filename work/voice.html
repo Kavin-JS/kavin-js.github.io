@@ -11,9 +11,9 @@
 <meta property="og:description" content="Voice Wake-Word System: offline, real-time wake-word detection with a live dashboard, confidence tracking and a virtual LED.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=407">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=407">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -80,7 +80,12 @@
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Offline recognition</h3><p>Vosk runs locally: no network, no API keys, and audio never leaves the machine.</p></div><div data-spot data-tilt="4"><h3>Real-time streaming</h3><p>SoundDevice streams short audio blocks continuously, so detection keeps up with speech.</p></div><div data-spot data-tilt="4"><h3>Confidence, not yes/no</h3><p>Each detection carries a confidence value, so the threshold can be tuned instead of guessed.</p></div><div data-spot data-tilt="4"><h3>Visible state</h3><p>A live dashboard and a virtual LED make the system's behaviour observable while it runs.</p></div></div>
+      <div class="dec" data-cpane="dec"><div><h3>Offline recognition</h3><p>Vosk runs locally: no network, no API keys, and audio never leaves the machine.</p></div><div><h3>Real-time streaming</h3><p>SoundDevice streams short audio blocks continuously, so detection keeps up with speech.</p></div><div><h3>Confidence, not yes/no</h3><p>Each detection carries a confidence value, so the threshold can be tuned instead of guessed.</p></div><div><h3>Visible state</h3><p>A live dashboard and a virtual LED make the system's behaviour observable while it runs.</p></div></div>
+      
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div><h3>False triggers from background speech</h3><p>Low confidence thresholds fired on TV chatter and similar-sounding phrases; logging confidence distributions exposed the exact knee in the ROC curve.</p></div><div><h3>Audio buffer underruns on Linux</h3><p>Large processing blocks introduced noticeable lag between speaking and LED activation; tuning SoundDevice block sizes stabilized real-time streaming.</p></div><div><h3>Model size vs. responsiveness</h3><p>Larger Vosk acoustic models improved accuracy slightly but bloated RAM usage; the compact English model hit the best offline responsiveness trade-off.</p></div><div><h3>Silent mic permission failures</h3><p>When the default ALSA/PulseAudio device switched, the listener stalled silently until explicit device enumeration and health indicators were added.</p></div></div>
+      
+<div class="dec dec-next" data-cpane="next" hidden><div><h3>Multi-command grammar mode</h3><p>Restrict Vosk's active grammar after wake-word detection so follow-up local commands parse faster with higher precision.</p></div><div><h3>Hardware GPIO / MQTT bridge</h3><p>Mirror the virtual LED over MQTT so speaking the wake word can toggle real desktop scripts or smart-room relays.</p></div><div><h3>Per-user threshold calibration</h3><p>Add a 10-second mic noise calibration routine on startup to auto-tune the confidence floor.</p></div></div>
+    
     </div>
   </section>
 
@@ -248,11 +253,11 @@
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=407" defer></script>
-<script src="/assets/js/fusion.js?v=407" defer></script>
-<script src="/assets/js/arch-data.js?v=407" defer></script>
-<script src="/assets/js/arch3d.js?v=407" defer></script>
-<script src="/assets/js/arch2d.js?v=407" defer></script>
-<script src="/assets/js/lab-voice.js?v=407" defer></script>
+<script src="/assets/js/poster-engine.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=408" defer></script>
+<script src="/assets/js/arch-data.js?v=408" defer></script>
+<script src="/assets/js/arch3d.js?v=408" defer></script>
+<script src="/assets/js/arch2d.js?v=408" defer></script>
+<script src="/assets/js/lab-voice.js?v=408" defer></script>
 </body>
 </html>

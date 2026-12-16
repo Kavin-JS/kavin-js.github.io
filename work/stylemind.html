@@ -11,9 +11,9 @@
 <meta property="og:description" content="StyleMind AI: an AI personal stylist with a PostgreSQL virtual wardrobe, pretrained computer vision models and an LLM chat interface.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=407">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=407">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -80,7 +80,12 @@
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Virtual wardrobe</h3><p>Everything you own, stored in PostgreSQL, so recommendations come from clothes you actually have.</p></div><div data-spot data-tilt="4"><h3>Computer vision</h3><p>Pretrained vision models read garments from photos, so adding an item is a picture, not a form.</p></div><div data-spot data-tilt="4"><h3>LLM chat interface</h3><p>Ask for an outfit in plain language and get recommendations grounded in the wardrobe.</p></div><div data-spot data-tilt="4"><h3>Built on ShonoWear</h3><p>The previous version is public; this build rewrites the stack for a cleaner, more capable platform.</p></div></div>
+      <div class="dec" data-cpane="dec"><div><h3>Virtual wardrobe</h3><p>Everything you own, stored in PostgreSQL, so recommendations come from clothes you actually have.</p></div><div><h3>Computer vision</h3><p>Pretrained vision models read garments from photos, so adding an item is a picture, not a form.</p></div><div><h3>LLM chat interface</h3><p>Ask for an outfit in plain language and get recommendations grounded in the wardrobe.</p></div><div><h3>Built on ShonoWear</h3><p>The previous version is public; this build rewrites the stack for a cleaner, more capable platform.</p></div></div>
+      
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div><h3>Noisy clothing photos</h3><p>Cluttered bedroom backgrounds tricked pretrained classifiers into tagging floor colors instead of garments until foreground cropping was added.</p></div><div><h3>Hallucinated wardrobe items</h3><p>Unconstrained LLM prompts suggested jackets the user did not own; switching to structured JSON prompts grounded strictly on PostgreSQL item IDs eliminated phantom pieces.</p></div><div><h3>Slow synchronous image uploads</h3><p>Running vision inference inline blocked the HTTP response for seconds; decoupling tagging from initial upload keeps the React UI responsive.</p></div><div><h3>Schema rigidity from ShonoWear</h3><p>Flat category strings made layering logic brittle; normalizing garment slots, seasonality, and HSL color metadata cleaned up recommendation queries.</p></div></div>
+      
+<div class="dec dec-next" data-cpane="next" hidden><div><h3>Publish clean public repository</h3><p>Finalize environment configs, seed scripts, and API docs to publish StyleMind AI cleanly alongside ShonoWear.</p></div><div><h3>Weather &amp; occasion context</h3><p>Factor local forecast and formality tags into the stylist prompt so outfits match real daily conditions.</p></div><div><h3>Visual try-on moodboard</h3><p>Render interactive outfit flat-lays directly from uploaded garment cutouts with one-click swaps.</p></div></div>
+    
     </div>
   </section>
 
@@ -257,10 +262,10 @@
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=407" defer></script>
-<script src="/assets/js/fusion.js?v=407" defer></script>
-<script src="/assets/js/arch-data.js?v=407" defer></script>
-<script src="/assets/js/arch3d.js?v=407" defer></script>
-<script src="/assets/js/lab-style.js?v=407" defer></script>
+<script src="/assets/js/poster-engine.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=408" defer></script>
+<script src="/assets/js/arch-data.js?v=408" defer></script>
+<script src="/assets/js/arch3d.js?v=408" defer></script>
+<script src="/assets/js/lab-style.js?v=408" defer></script>
 </body>
 </html>

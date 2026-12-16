@@ -11,9 +11,9 @@
 <meta property="og:description" content="TransportSense: AI-powered transport emission analytics in pure Haskell with type-safe data pipelines.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=407">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=407">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -80,7 +80,12 @@
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Pure functions</h3><p>Every transformation is side-effect free, so it is easy to test and reason about.</p></div><div data-spot data-tilt="4"><h3>Type-safe pipelines</h3><p>Malformed data is rejected where it enters, as a typed error, not discovered later as a wrong number.</p></div><div data-spot data-tilt="4"><h3>Functional architecture</h3><p>Data flows through composed functions: parse, transform, analyse, report.</p></div><div data-spot data-tilt="4"><h3>Emission analytics</h3><p>The pipeline turns cleaned trip data into emissions you can compare and act on.</p></div></div>
+      <div class="dec" data-cpane="dec"><div><h3>Pure functions</h3><p>Every transformation is side-effect free, so it is easy to test and reason about.</p></div><div><h3>Type-safe pipelines</h3><p>Malformed data is rejected where it enters, as a typed error, not discovered later as a wrong number.</p></div><div><h3>Functional architecture</h3><p>Data flows through composed functions: parse, transform, analyse, report.</p></div><div><h3>Emission analytics</h3><p>The pipeline turns cleaned trip data into emissions you can compare and act on.</p></div></div>
+      
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div><h3>Stringly-typed CSV parsing</h3><p>Early prototypes parsed fields loosely and let negative distances silently cancel out emissions; introducing algebraic sum types and Either errors stopped bad rows at the edge.</p></div><div><h3>Space leaks in naive folds</h3><p>Lazy foldl built massive unevaluated thunks on large trip logs; switching to strict foldl' kept memory usage flat.</p></div><div><h3>Mixed unit assumptions</h3><p>Combining per-vehicle and per-passenger emission factors caused subtle miscalculations until explicit newtypes enforced units at compile time.</p></div><div><h3>Cryptic error messages</h3><p>Raw parser failures were hard to read; structured TripError constructors turned failures into clean, actionable diagnostics.</p></div></div>
+      
+<div class="dec dec-next" data-cpane="next" hidden><div><h3>Property-based QuickCheck suite</h3><p>Verify invariants like non-negative emissions and rail-swap monotonicity across thousands of generated trip logs.</p></div><div><h3>Streaming Conduit / Pipes I/O</h3><p>Process multi-gigabyte municipal transit CSVs in constant memory.</p></div><div><h3>Interactive CLI + JSON export</h3><p>Emit structured JSON reports so web dashboards can plot Haskell pipeline outputs directly.</p></div></div>
+    
     </div>
   </section>
 
@@ -248,11 +253,11 @@ report    :: [Trip] -&gt; Report      <span style="color:#9a9d95">-- pure fold</
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=407" defer></script>
-<script src="/assets/js/fusion.js?v=407" defer></script>
-<script src="/assets/js/arch-data.js?v=407" defer></script>
-<script src="/assets/js/arch3d.js?v=407" defer></script>
-<script src="/assets/js/arch2d.js?v=407" defer></script>
-<script src="/assets/js/lab-ts.js?v=407" defer></script>
+<script src="/assets/js/poster-engine.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=408" defer></script>
+<script src="/assets/js/arch-data.js?v=408" defer></script>
+<script src="/assets/js/arch3d.js?v=408" defer></script>
+<script src="/assets/js/arch2d.js?v=408" defer></script>
+<script src="/assets/js/lab-ts.js?v=408" defer></script>
 </body>
 </html>

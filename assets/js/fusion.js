@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v407)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v408)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -570,10 +570,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=407';
+      s1.src = '/assets/js/arch-data.js?v=408';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=407';
+        s2.src = '/assets/js/arch3d.js?v=408';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -683,19 +683,6 @@
     });
   });
 
-  const cForm = $('#kjs-contact-form');
-  if (cForm) {
-    cForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const name = ($('#cf-name')?.value || '').trim();
-      const email = ($('#cf-email')?.value || '').trim();
-      const msg = ($('#cf-msg')?.value || '').trim();
-      const subj = name ? `Hello Kavin — from ${name}` : 'Hello Kavin — SDE / AI Internship';
-      const body = [msg || 'Hey Kavin, reaching out about an SDE / AI internship.', '', name ? `From: ${name}` : '', email ? `Reply-to: ${email}` : ''].filter(Boolean).join('\n');
-      location.href = `mailto:kavinjs.dev@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-      toast('Opening mail app…');
-    });
-  }
 
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { closePal(true); if (aiPanel && !aiPanel.hidden) setChat(false); return; }

@@ -11,9 +11,9 @@
 <meta property="og:description" content="AIKA: a production-oriented, multi-tenant RAG knowledge platform with strict tenant isolation and Argon2id authentication.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=407">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=407">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -80,7 +80,12 @@
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Modular monolith</h3><p>One deployable unit with hard module boundaries: the simplicity of a monolith, with seams that can be split later if needed.</p></div><div data-spot data-tilt="4"><h3>Strict tenant isolation</h3><p>Every customer's data stays theirs. The lab below shows why that has to hold in the data layer.</p></div><div data-spot data-tilt="4"><h3>Argon2id authentication</h3><p>Passwords are hashed with Argon2id, a memory-hard function designed to make large-scale cracking expensive.</p></div><div data-spot data-tilt="4"><h3>Instruction-aware embeddings</h3><p>Queries and documents are embedded with different instructions, which improves how well they align in vector space.</p></div></div>
+      <div class="dec" data-cpane="dec"><div><h3>Modular monolith</h3><p>One deployable unit with hard module boundaries: the simplicity of a monolith, with seams that can be split later if needed.</p></div><div><h3>Strict tenant isolation</h3><p>Every customer's data stays theirs. The lab below shows why that has to hold in the data layer.</p></div><div><h3>Argon2id authentication</h3><p>Passwords are hashed with Argon2id, a memory-hard function designed to make large-scale cracking expensive.</p></div><div><h3>Instruction-aware embeddings</h3><p>Queries and documents are embedded with different instructions, which improves how well they align in vector space.</p></div></div>
+      
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div><h3>Leaking tenant context in async helpers</h3><p>Passing tenant_id manually through service functions made it too easy to forget a filter; moving tenant resolution into request-scoped dependency injection fixed the root cause.</p></div><div><h3>Migration drift between local &amp; Docker</h3><p>Early Alembic migrations succeeded locally but failed on fresh containers until the pgvector extension bootstrap was pinned into the first migration.</p></div><div><h3>Over-tuning Argon2id cost</h3><p>Setting memory cost too high starved concurrent login requests inside a constrained Docker container; profiling under load found a safe OWASP-compliant balance.</p></div><div><h3>Premature microservice split</h3><p>Starting with separate services slowed iteration dramatically; consolidating into a modular monolith with strict package boundaries restored velocity.</p></div></div>
+      
+<div class="dec dec-next" data-cpane="next" hidden><div><h3>Ship v0.3 Document Ingestion</h3><p>Complete chunking, background indexing workers, and pgvector HNSW index tuning with strict Row-Level Security policies.</p></div><div><h3>Tenant audit trail &amp; quota guards</h3><p>Log every retrieval and auth event per tenant and enforce per-workspace rate limits in Redis.</p></div><div><h3>End-to-end leak fuzz tests</h3><p>Add automated pytest suites that attempt cross-tenant ID injection on every endpoint in CI.</p></div></div>
+    
     </div>
   </section>
 
@@ -266,10 +271,10 @@
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=407" defer></script>
-<script src="/assets/js/fusion.js?v=407" defer></script>
-<script src="/assets/js/arch-data.js?v=407" defer></script>
-<script src="/assets/js/arch3d.js?v=407" defer></script>
-<script src="/assets/js/lab-aika.js?v=407" defer></script>
+<script src="/assets/js/poster-engine.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=408" defer></script>
+<script src="/assets/js/arch-data.js?v=408" defer></script>
+<script src="/assets/js/arch3d.js?v=408" defer></script>
+<script src="/assets/js/lab-aika.js?v=408" defer></script>
 </body>
 </html>

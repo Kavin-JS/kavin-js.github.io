@@ -1,4 +1,4 @@
-/* Kavin JS · Interactive Physics Lanyard ID Badge (v407)
+/* Kavin JS · Interactive Physics Lanyard ID Badge (v408)
    Inspired by React Bits Lanyard — pure Vanilla JS Verlet ribbon + 3D rigid-body badge,
    0% idle CPU auto-sleep, theme-adaptive, 60 FPS on 4GB phones & 8GB laptops. */
 (() => {

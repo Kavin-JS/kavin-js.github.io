@@ -11,9 +11,9 @@
 <meta property="og:description" content="Real-Time Recommendation System: a deep learning recommender with heuristic ranking and an inference pipeline, in Python.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
-<link rel="icon" href="/favicon.ico?v=407" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
+<link rel="icon" href="/favicon.ico?v=408" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=407">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=407">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -80,7 +80,12 @@
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot data-tilt="4"><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div data-spot data-tilt="4"><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div data-spot data-tilt="4"><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div data-spot data-tilt="4"><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div>
+      <div class="dec" data-cpane="dec"><div><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div>
+      
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div><h3>Popularity bias echo chamber</h3><p>Pure learned scores repeatedly recommended the same top-5 popular items; adding a popularity penalty and genre diversity re-ranker fixed list monotony.</p></div><div><h3>Cold-start user collapse</h3><p>New users with zero interactions fell back to noisy random dot products until global + item bias terms were separated out.</p></div><div><h3>Overfitting small interaction matrices</h3><p>Too many latent factors memorized training noise and hurt test RMSE; adding L2 regularization and tracking train/test curves caught the inflection point.</p></div><div><h3>Training/serving skew</h3><p>Early notebooks coupled preprocessing with model scoring; splitting out a clean inference pipeline made latency predictable per request.</p></div></div>
+      
+<div class="dec dec-next" data-cpane="next" hidden><div><h3>Real-time session feedback</h3><p>Update user preference vectors incrementally on clicks/skips without waiting for a full offline retraining job.</p></div><div><h3>Approximate nearest neighbor serving</h3><p>Index item embeddings with FAISS or HNSW to scale candidate retrieval from hundreds to millions of items.</p></div><div><h3>Offline NDCG@10 &amp; coverage suite</h3><p>Track catalog coverage and intra-list diversity alongside RMSE to measure real ranking quality.</p></div></div>
+    
     </div>
   </section>
 
@@ -246,11 +251,11 @@
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=407" defer></script>
-<script src="/assets/js/fusion.js?v=407" defer></script>
-<script src="/assets/js/arch-data.js?v=407" defer></script>
-<script src="/assets/js/arch3d.js?v=407" defer></script>
-<script src="/assets/js/arch2d.js?v=407" defer></script>
-<script src="/assets/js/lab-rec.js?v=407" defer></script>
+<script src="/assets/js/poster-engine.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=408" defer></script>
+<script src="/assets/js/arch-data.js?v=408" defer></script>
+<script src="/assets/js/arch3d.js?v=408" defer></script>
+<script src="/assets/js/arch2d.js?v=408" defer></script>
+<script src="/assets/js/lab-rec.js?v=408" defer></script>
 </body>
 </html>

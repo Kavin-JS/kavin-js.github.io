@@ -1,4 +1,13 @@
-## Current Release — `KJS_Fusion` (`v59` · `?v=407` / `kjs-fusion-v407`) — Interactive Physics Lanyard ID Card in About
+## Current Release — `KJS_Fusion` (`v60` · `?v=408` / `kjs-fusion-v408`) — Deduplicated Contact Ending & Complete Case-Study Tabs
+* **Eliminated Contact repetition & duplicate Closing Hero (`index.html`, `assets/css/fusion.css`, `assets/js/fusion.js`):**
+  * Removed the redundant `mailto:` message form, removed the duplicate `EMAIL` row from the Contact profile strip (now a crisp 3-column `GitHub` / `LinkedIn` / `LeetCode` bar), and removed the duplicate full-screen Closing `KAVIN JS` Hero Poster + creeping bottom wave.
+  * Converted `#contact` into the final full-width editorial spread with `Send Email ↗`, `Copy Email`, `Save vCard ↓`, `Resume PDF ↗`, the 3-column profile strip, and a clean single-line `© 2026 Kavin JS · Chennai, India` + `Back to top ↑` footer.
+* **Restored `What Went Wrong` & `Next Steps` Overview tab panes across all 7 migrated `/work/*.html` labs:** Every one of the 8 case-study pages now has all 3 Overview tabs working with real content.
+* **Cache sync:** Bumped `sw.js` (`kjs-fusion-v408`) and all HTML pages to `?v=408`.
+
+---
+
+## Previous Release — `KJS_Fusion` (`v59` · `?v=407` / `kjs-fusion-v407`) — Interactive Physics Lanyard ID Card in About
 * **Replaced static portrait in `#about` with React Bits-style Interactive Physics Lanyard (`assets/js/lanyard.js`, `assets/css/fusion.css`, `index.html`):** Built a zero-dependency 9-node Verlet fabric strap + coupled 3D rigid-body ID badge hanging from the top of `#about`—featuring grab/drag/toss physics (with corner-torque rotation & dynamic laminated glare), click/tap 180° 3D spring flip revealing verified credentials & barcode on the back, scroll-into-view drop impulse, full 4-theme + polarity adaptation, touch-scroll safety (`touch-action: pan-y` on stage, `none` on card), and `0%` idle CPU auto-sleep.
 * **Cache & cursor sync:** Added `/assets/js/lanyard.js?v=407` to `sw.js` (`kjs-fusion-v407`), hid the custom ring cursor over `.kjs-lan-card` for clean grab feedback, and bumped all pages to `?v=407`.
 
