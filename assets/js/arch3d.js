@@ -15,8 +15,8 @@
     let selNode = -1, hovNode = -1, stepIdx = 0, lastStepAt = 0;
     let vis = true, raf = 0, W = 900, H = 460, dpr = 1;
     let projected = [];
-    const getAcc = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || getAcc());
-    const accRgba = (a) => { const h = getAcc().replace("#", ""); const r = parseInt(h.slice(0, 2), 16) || 212, g = parseInt(h.slice(2, 4), 16) || 255, b = parseInt(h.slice(4, 6), 16) || 58; return `rgba(${r},${g},${b},${a})`; };
+    const getAcc = () => (getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#f4f2ee");
+    const accRgba = (a) => { const raw = getAcc().replace("#", ""); const h = raw.length === 3 ? raw.split("").map(c => c + c).join("") : raw; const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return `rgba(${Number.isFinite(r) ? r : 244},${Number.isFinite(g) ? g : 242},${Number.isFinite(b) ? b : 238},${a})`; };
 
     host.innerHTML = `
       <div class="a3-wrap">
@@ -220,9 +220,9 @@
         ctx.globalAlpha = planned ? depthAlpha * 0.58 : depthAlpha;
         const grad = ctx.createRadialGradient(nd.sx - r * 0.35, nd.sy - r * 0.35, r * 0.12, nd.sx, nd.sy, r * 1.15);
         if (isSel) {
-          grad.addColorStop(0, "#f5ffba"); grad.addColorStop(0.55, getAcc()); grad.addColorStop(1, "#6c8a08");
+          grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.55, getAcc()); grad.addColorStop(1, accRgba(0.32));
         } else if (isFlow) {
-          grad.addColorStop(0, "#313b14"); grad.addColorStop(0.65, "#191d11"); grad.addColorStop(1, "#0b0c0e");
+          grad.addColorStop(0, accRgba(0.30)); grad.addColorStop(0.65, "#171a22"); grad.addColorStop(1, "#0b0c0f");
         } else {
           grad.addColorStop(0, "#2b2f3c"); grad.addColorStop(0.65, "#151720"); grad.addColorStop(1, "#090a0e");
         }
@@ -321,6 +321,8 @@
       else if (act === "next") { stepIdx = (stepIdx + 1) % p.e.length; lastStepAt = performance.now(); updateInspector(); wake(); }
     });
 
+
+    addEventListener("kjs:accent", () => { if (RM) draw(performance.now()); else wake(); });
     new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) wake(); }, { threshold: 0.05 }).observe(host);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && vis) wake(); });
     addEventListener("resize", size);
@@ -333,4 +335,37 @@
   }
 
   window.mountArch3D = mountArch3D;
+
+  /* Modal launcher for Home Project Deck (`3D Orbit` buttons) */
+  let dlg = null, inst = null;
+  function closeArch3D() {
+    if (!dlg) return;
+    if (typeof dlg.close === "function" && dlg.open) dlg.close();
+    else dlg.removeAttribute("open");
+  }
+  function openArch3D(projectIndex = 0) {
+    if (!window.ARCH_DATA || !window.ARCH_DATA.length) return;
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "a3-modal";
+      dlg.setAttribute("aria-label", "3D System Architecture Explorer");
+      dlg.innerHTML = `<div class="a3-box"><div class="a3-hd"><b>3D Architecture Orbit</b><button type="button" class="kjs-dlg-x" data-a3-close aria-label="Close 3D Orbit">×</button></div><div class="a3-host"></div></div>`;
+      document.body.append(dlg);
+      dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-a3-close]")) closeArch3D(); });
+      inst = mountArch3D(dlg.querySelector(".a3-host"), { projectIndex, switcher: true });
+    }
+    if (typeof dlg.showModal === "function") {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+    if (inst) {
+      inst.selectProject(Math.max(0, Math.min(window.ARCH_DATA.length - 1, projectIndex)));
+      requestAnimationFrame(() => inst.size());
+      setTimeout(() => inst.size(), 90);
+    }
+  }
+  window.openArch3D = openArch3D;
+  window.closeArch3D = closeArch3D;
 })();
+

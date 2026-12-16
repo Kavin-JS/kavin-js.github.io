@@ -11,9 +11,9 @@
 <meta property="og:description" content="AIKA: a production-oriented, multi-tenant RAG knowledge platform with strict tenant isolation and Argon2id authentication.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=408">
-<link rel="icon" href="/favicon.ico?v=408" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=408">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=409">
+<link rel="icon" href="/favicon.ico?v=409" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=409">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=408">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=408">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=409">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=409">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -46,7 +46,7 @@
         <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
         <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
           <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="56"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">MULTI-TENANT RAG · FASTAPI · MULTI-TENANT RAG · FASTAPI · MULTI-TENANT RAG · FASTAPI · MULTI-TENANT RAG · FASTAPI · MULTI-TENANT RAG · FASTAPI · MULTI-TENANT RAG · FASTAPI ·</textPath></text></svg></span>
-          <p class="pst-mono pst-pl is-tl">← All Projects</p>
+          <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All Projects</span></span></p>
           <p class="pst-pl is-tr">Case Study 03 / 08</p>
           <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">FastAPI · pgvector · 2026</span></p>
           <p class="pst-mono pst-pl is-br">Live Lab ↓</p>
@@ -125,20 +125,20 @@
         <p class="pst-mono pst-lnote">03 // Component Flow &amp; Interactive 3D Orbit</p>
         <h2 class="pst-h2 pst-lh" id="arch-h" style="--em:4.9800" data-head="drift">Architecture</h2>
       </header>
-      <div class="vz2" data-p="1"><div class="vz2-hd m"><strong>System Architecture · AIKA</strong><div class="a2-sw"><button type="button" data-m="2d" aria-pressed="true">Schematic</button><button type="button" data-m="3d" aria-pressed="false">3D Orbit ✦</button></div></div><div class="vz2-stage"><svg class="viz" viewbox="0 0 560 340" role="img" aria-label="AIKA architecture: Next.js client, FastAPI modular monolith with identity and tenancy, PostgreSQL with pgvector and Redis, isolated per tenant, inside Docker">
-  <rect x="14" y="14" width="532" height="312" rx="18" class="ln-d"></rect><text x="530" y="34" text-anchor="end" class="t-sm">DOCKER</text>
-  <rect x="40" y="52" width="480" height="44" rx="12" class="fl"></rect><text x="280" y="79" text-anchor="middle" class="t-ink">Next.js client</text>
-  <rect x="40" y="128" width="480" height="96" rx="14" class="fl-soft"></rect><text x="58" y="148" class="t-sm">FASTAPI · MODULAR MONOLITH</text><text x="504" y="148" text-anchor="end" class="t-sm">DASHED = PLANNED</text>
-  <rect x="58" y="160" width="104" height="44" rx="10" class="ac-soft"></rect><text x="110" y="187" text-anchor="middle" class="t-ink">Identity</text>
-  <rect x="172" y="160" width="104" height="44" rx="10" class="ac-soft"></rect><text x="224" y="187" text-anchor="middle" class="t-ink">Tenancy</text>
-  <rect x="286" y="160" width="104" height="44" rx="10" class="ln-d"></rect><text x="338" y="187" text-anchor="middle" class="t">Documents</text>
-  <rect x="400" y="160" width="104" height="44" rx="10" class="ln-d"></rect><text x="452" y="187" text-anchor="middle" class="t">Retrieval</text>
-  <path class="ln-d" d="M120 96 V252"></path><path class="ln-d" d="M250 96 V252"></path><path class="ln-d" d="M440 224 V252"></path>
-  <rect x="40" y="252" width="300" height="58" rx="12" class="fl"></rect><text x="56" y="271" class="t-sm">POSTGRESQL + PGVECTOR</text>
-  <rect x="56" y="280" width="130" height="20" rx="5" class="ac-soft"></rect><text x="64" y="294" class="t-ac">tenant A</text>
-  <rect x="196" y="280" width="130" height="20" rx="5" class="fl-soft"></rect><text x="204" y="294" class="t-sm">tenant B</text>
-  <rect x="360" y="252" width="160" height="58" rx="12" class="fl"></rect><text x="440" y="287" text-anchor="middle" class="t-ink">Redis</text>
-  <circle r="4" class="ac-f"><animatemotion path="M120 96 V252" dur="2.8s" begin="0s" repeatcount="indefinite"></animatemotion><animate attributename="opacity" values="0;1;1;0" keytimes="0;.06;.9;1" dur="2.8s" begin="0s" repeatcount="indefinite"></animate></circle><circle r="4" class="dot-b"><animatemotion path="M250 96 V252" dur="2.8s" begin="1.4s" repeatcount="indefinite"></animatemotion><animate attributename="opacity" values="0;1;1;0" keytimes="0;.06;.9;1" dur="2.8s" begin="1.4s" repeatcount="indefinite"></animate></circle>
+      <div class="vz2" data-p="1"><div class="vz2-hd m"><strong>System Architecture · AIKA</strong><div class="a2-sw"><button type="button" data-m="2d" aria-pressed="true">Schematic</button><button type="button" data-m="3d" aria-pressed="false">3D Orbit ✦</button></div></div><div class="vz2-stage"><svg class="viz" viewBox="0 0 560 340" role="img" aria-label="AIKA architecture: Next.js client, FastAPI modular monolith with identity and tenancy, PostgreSQL with pgvector and Redis, isolated per tenant, inside Docker">
+  <rect x="14" y="14" width="532" height="312" rx="18" class="ln-d"/><text x="530" y="34" text-anchor="end" class="t-sm">DOCKER</text>
+  <rect x="40" y="52" width="480" height="44" rx="12" class="fl"/><text x="280" y="79" text-anchor="middle" class="t-ink">Next.js client</text>
+  <rect x="40" y="128" width="480" height="96" rx="14" class="fl-soft"/><text x="58" y="148" class="t-sm">FASTAPI · MODULAR MONOLITH</text><text x="504" y="148" text-anchor="end" class="t-sm">DASHED = PLANNED</text>
+  <rect x="58" y="160" width="104" height="44" rx="10" class="ac-soft"/><text x="110" y="187" text-anchor="middle" class="t-ink">Identity</text>
+  <rect x="172" y="160" width="104" height="44" rx="10" class="ac-soft"/><text x="224" y="187" text-anchor="middle" class="t-ink">Tenancy</text>
+  <rect x="286" y="160" width="104" height="44" rx="10" class="ln-d"/><text x="338" y="187" text-anchor="middle" class="t">Documents</text>
+  <rect x="400" y="160" width="104" height="44" rx="10" class="ln-d"/><text x="452" y="187" text-anchor="middle" class="t">Retrieval</text>
+  <path class="ln-d" d="M120 96 V252"/><path class="ln-d" d="M250 96 V252"/><path class="ln-d" d="M440 224 V252"/>
+  <rect x="40" y="252" width="300" height="58" rx="12" class="fl"/><text x="56" y="271" class="t-sm">POSTGRESQL + PGVECTOR</text>
+  <rect x="56" y="280" width="130" height="20" rx="5" class="ac-soft"/><text x="64" y="294" class="t-ac">tenant A</text>
+  <rect x="196" y="280" width="130" height="20" rx="5" class="fl-soft"/><text x="204" y="294" class="t-sm">tenant B</text>
+  <rect x="360" y="252" width="160" height="58" rx="12" class="fl"/><text x="440" y="287" text-anchor="middle" class="t-ink">Redis</text>
+  <circle r="4" class="ac-f"><animateMotion path="M120 96 V252" dur="2.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="2.8s" begin="0s" repeatCount="indefinite"/></circle><circle r="4" class="dot-b"><animateMotion path="M250 96 V252" dur="2.8s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="2.8s" begin="1.4s" repeatCount="indefinite"/></circle>
 </svg></div><div class="a3-pane" hidden></div></div>
     
     </div>
@@ -271,10 +271,10 @@
   </div>
 </dialog>
 
-<script src="/assets/js/poster-engine.js?v=408" defer></script>
-<script src="/assets/js/fusion.js?v=408" defer></script>
-<script src="/assets/js/arch-data.js?v=408" defer></script>
-<script src="/assets/js/arch3d.js?v=408" defer></script>
-<script src="/assets/js/lab-aika.js?v=408" defer></script>
+<script src="/assets/js/fusion.js?v=409" defer></script>
+<script src="/assets/js/arch-data.js?v=409" defer></script>
+<script src="/assets/js/arch3d.js?v=409" defer></script>
+<script src="/assets/js/lab-aika.js?v=409" defer></script>
+<script src="/assets/js/poster-engine.js?v=409" defer></script>
 </body>
 </html>

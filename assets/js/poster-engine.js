@@ -1,4 +1,4 @@
-/* Kavin JS · Exact Poster Scroll & Optical-Inversion Engine (Vanilla JS Port · v408)
+/* Kavin JS · Exact Poster Scroll & Optical-Inversion Engine (Vanilla JS Port · v409)
    Drives hero disc expansion, bio word reveal, all 6 project deck transitions (iris/sweep/screen/rise/behind/register),
    6 geometric section handoffs, gliding Skills band, rolling Experience year reel, Activity odometer, and punched Cert tickets. */
 (() => {
@@ -139,6 +139,7 @@
       if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
       if (document.documentElement.classList.contains('ffl-lock')) return;
       if (document.querySelector('dialog[open]')) return;
+      if (e.target && e.target.closest && e.target.closest('.a3-cv, #rm, #kjs-pit, .kjs-ai-panel, .kjs-pal-menu')) return;
       if (wCanScrollInner(e.target, e.deltaY)) return;
       e.preventDefault();
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -177,16 +178,27 @@
   window.addEventListener('wheel', () => { if (anchorRaf) { cancelAnimationFrame(anchorRaf); anchorRaf = 0; } }, { passive: true });
   window.addEventListener('touchstart', () => { if (anchorRaf) { cancelAnimationFrame(anchorRaf); anchorRaf = 0; } }, { passive: true });
   document.addEventListener('click', e => {
-    const el = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    const el = e.target && e.target.closest && e.target.closest('a[href^="#"], a[href^="/#"]');
     if (!el) return;
-    const h = el.getAttribute('href');
+    const rawH = el.getAttribute('href') || '';
+    const isRootHash = rawH.startsWith('/#');
+    if (isRootHash && location.pathname !== '/' && location.pathname !== '/index.html') return;
+    const h = isRootHash ? rawH.slice(1) : rawH;
     if (!h || h === '#' || h === '#tldr') return;
     if (h === '#top') { e.preventDefault(); glideTo(0); return; }
     const target = document.querySelector(h);
     if (!target) return;
     e.preventDefault();
-    let y = 0, cur = target;
-    while (cur) { y += cur.offsetTop; cur = cur.offsetParent; }
+    let y = 0;
+    if (target.classList.contains('pst-body') && target.parentElement) {
+      let p = target.parentElement;
+      while (p) { y += p.offsetTop; p = p.offsetParent; }
+      const pin = target.parentElement.querySelector('[data-pin]');
+      if (pin) y += pin.offsetHeight;
+    } else {
+      let cur = target;
+      while (cur) { y += cur.offsetTop; cur = cur.offsetParent; }
+    }
     glideTo(y);
   });
 
@@ -204,6 +216,33 @@ let l,r,E,C,W,T,P,B=document.querySelector("main.pst");if(!B||new URLSearchParam
     }
     mount();
     rmQ.addEventListener('change', mount);
+
+    /* Observe real height changes in .pst-body sections (labs, arch2d, tabs) without thrashing on slider drags */
+    if (typeof ResizeObserver !== 'undefined') {
+      const prevH = new WeakMap();
+      let roT = 0;
+      const ro = new ResizeObserver(entries => {
+        let changed = false;
+        for (const en of entries) {
+          const el = en.target;
+          const h = Math.round(el.offsetHeight);
+          const old = prevH.get(el);
+          if (old === undefined) { prevH.set(el, h); }
+          else if (Math.abs(h - old) >= 2) { prevH.set(el, h); changed = true; }
+        }
+        if (changed) {
+          clearTimeout(roT);
+          roT = setTimeout(invalidateLayout, 36);
+        }
+      });
+      document.querySelectorAll('main.pst .pst-body, main.pst .pst-sec').forEach(el => {
+        prevH.set(el, Math.round(el.offsetHeight));
+        ro.observe(el);
+      });
+    }
+    /* One-shot post-render settle after deferred labs & fonts paint */
+    setTimeout(invalidateLayout, 180);
+    setTimeout(invalidateLayout, 650);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootPoster, { once: true });
   else bootPoster();

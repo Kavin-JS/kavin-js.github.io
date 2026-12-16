@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v408)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v409)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -392,6 +392,7 @@
     closePal(false);
     closePaper();
     if (aiPanel && !aiPanel.hidden) setChat(false);
+    if (window.closeArch3D) window.closeArch3D();
     if (typeof briefDlg.showModal === 'function') briefDlg.showModal();
     else briefDlg.setAttribute('open', '');
   }
@@ -570,10 +571,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=408';
+      s1.src = '/assets/js/arch-data.js?v=409';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=408';
+        s2.src = '/assets/js/arch3d.js?v=409';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -595,6 +596,7 @@
       closePal(false);
       closeBrief();
       closePaper();
+      if (window.closeArch3D) window.closeArch3D();
       aiPanel.hidden = false;
       requestAnimationFrame(() => aiPanel.classList.add('open'));
       aiFab.setAttribute('aria-expanded', 'true');
@@ -611,7 +613,7 @@
   function replyTo(q) {
     const s = q.toLowerCase();
     if (/stack|skill|lang|tech|tool|python|fastapi|react|sql/.test(s)) {
-      return 'Kavin\'s core daily stack is <strong>Python, SQL, FastAPI, React, JavaScript, PostgreSQL, Git &amp; Linux</strong>, backed by Java, C++, C, Haskell, Hybrid RAG, LLM integration, and Computer Vision. Jump to <a href="#pst-s-skills">Skills</a> (or try the Physics Ball Pit!).';
+      return 'Kavin\'s core daily stack is <strong>Python, SQL, FastAPI, React, JavaScript, PostgreSQL, Git &amp; Linux</strong>, backed by Java, C++, C, Haskell, Hybrid RAG, LLM integration, and Computer Vision. Jump to <a href="/#pst-s-skills">Skills</a> (or try the Physics Ball Pit!).';
     }
     if (/open|avail|hire|intern|work|job|chennai|role/.test(s)) {
       return 'Yes — Kavin is open to <strong>Software Engineering, AI/ML &amp; Data internships</strong> (6th-semester B.Tech CSE at Amrita Vishwa Vidyapeetham, Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or grab his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';

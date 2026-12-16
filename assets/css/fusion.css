@@ -420,22 +420,76 @@ dialog.kjs-dlg::backdrop{background:rgba(8,10,16,.78);animation:kjsFadeIn .22s e
 .kjs-dlg-acts a:hover,.kjs-dlg-acts button:hover{transform:translateY(-1px);background:var(--ai-user-bg);color:var(--ai-user-fg);border-color:var(--ai-user-bg)}
 .kjs-dlg-acts a.hi,.kjs-dlg-acts button.hi{background:var(--ai-user-bg);border-color:var(--ai-user-bg);color:var(--ai-user-fg)}
 
-/* 3D Architecture Orbit Modal (arch3d.js hooks) */
+/* 3D Architecture Orbit Viewer & Modal (Shared by index.html modal + all 8 /work/*.html pages) */
 .a3-modal{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;font-family:var(--pst-font)}
-.a3-modal::backdrop{background:rgba(5,6,10,.82)}
+.a3-modal::backdrop{background:rgba(5,7,12,.82);animation:kjsFadeIn .22s ease both}
 .a3-box{
-  width:min(1040px,calc(100vw - 24px));max-height:calc(100svh - 28px);overflow:hidden;
-  margin:14px auto;border-radius:20px;background:#0a0b0f;color:#f4f2ee;
-  border:1.5px solid rgba(244,242,238,.24);display:flex;flex-direction:column;
+  width:min(1060px,calc(100vw - 24px));max-height:calc(100svh - 28px);overflow-y:auto;
+  margin:14px auto;border-radius:20px;background:#0a0b10;color:#f4f2ee;
+  border:1.5px solid rgba(244,242,238,.26);box-shadow:0 34px 86px -18px rgba(0,0,0,.85);
+  display:flex;flex-direction:column;animation:kjsDlgIn .26s cubic-bezier(.25,1,.5,1) both;
 }
-.a3-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(244,242,238,.14)}
-.a3-hd b{font:700 18px/1.1 var(--pst-font)}
-.a3-stage{position:relative;height:min(520px,62svh);background:#07080c}
-.a3-stage canvas{width:100%;height:100%;display:block}
-.a3-hud-tl{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:4}
-.a3-hud-tl button{padding:7px 11px;border-radius:999px;border:1px solid rgba(244,242,238,.28);background:rgba(12,13,18,.88);color:#f4f2ee;font:600 11px/1 var(--pst-mono);text-transform:uppercase;cursor:pointer}
-.a3-hud-tl button[aria-pressed="true"]{background:var(--k-accent);color:var(--k-on-acc);border-color:var(--k-accent)}
-.a3-card{padding:14px 18px;border-top:1px solid rgba(244,242,238,.14);font:450 14px/1.45 var(--pst-font);color:#d0cfc9}
+.a3-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(244,242,238,.14);background:#0d0f16}
+.a3-hd b{font:800 17px/1.1 var(--pst-font);letter-spacing:-.01em}
+.a3-wrap{background:#0a0b10;color:#f4f2ee;--lime:var(--k-acc-d);--lime-rgb:var(--k-acc-rgb)}
+.a3-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(244,242,238,.12)}
+.a3-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.a3-tabs button{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1px solid rgba(244,242,238,.18);background:rgba(255,255,255,.04);color:#cfd0d8;
+  font:600 11px/1.1 var(--pst-mono);cursor:pointer;transition:background .16s,color .16s,border-color .16s;
+}
+.a3-tabs button span{color:var(--lime)}
+.a3-tabs button:hover{border-color:var(--lime);color:#ffffff}
+.a3-tabs button[aria-selected="true"]{background:var(--lime);color:#0a0b10;border-color:var(--lime);font-weight:700}
+.a3-tabs button[aria-selected="true"] span{color:#0a0b10}
+.a3-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#9ea2ad;font:600 11.5px/1.2 var(--pst-mono);text-transform:uppercase;letter-spacing:.06em}
+.a3-title strong{color:var(--lime)}
+.a3-tools{display:inline-flex;align-items:center;gap:6px}
+.a3-btn{
+  padding:6px 10px;border-radius:8px;border:1px solid rgba(244,242,238,.2);
+  background:rgba(255,255,255,.05);color:#eae9e4;cursor:pointer;
+  font:600 11px/1 var(--pst-mono);text-transform:uppercase;transition:background .16s,color .16s,border-color .16s;
+}
+.a3-btn:hover,.a3-btn[aria-pressed="true"]{background:var(--lime);color:#0a0b10;border-color:var(--lime)}
+.a3-stage{position:relative;height:clamp(380px,52svh,520px);background:#07080c}
+.a3-cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.a3-cv:active{cursor:grabbing}
+.a3-hud-tl{position:absolute;top:14px;left:16px;z-index:2;pointer-events:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.a3-pill{padding:4px 10px;border-radius:999px;background:rgba(var(--lime-rgb),.14);border:1px solid rgba(var(--lime-rgb),.42);color:var(--lime);font:700 11px/1.1 var(--pst-mono);text-transform:uppercase}
+.a3-coords,.a3-hud-tr{color:#969aa6;font:500 11px/1.1 var(--pst-mono);text-transform:uppercase}
+.a3-hud-tr{position:absolute;top:16px;right:16px;z-index:2;pointer-events:none}
+.a3-card{
+  position:absolute;left:16px;bottom:16px;z-index:3;width:min(370px,calc(100% - 32px));
+  padding:15px 17px;border-radius:14px;background:rgba(11,12,17,.94);
+  border:1px solid rgba(244,242,238,.18);box-shadow:0 16px 36px -12px rgba(0,0,0,.7);
+}
+.a3-ck{display:block;color:var(--lime);font:600 10px/1.1 var(--pst-mono);margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em}
+.a3-card h4{margin:0 0 6px;font:700 17px/1.15 var(--pst-font);color:#f4f2ee}
+.a3-card p{margin:0 0 11px;font:450 13.5px/1.45 var(--pst-font);color:#c2c6d0}
+.a3-cacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.a3-cacts .lk{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;
+  background:var(--lime);color:#0a0b10;text-decoration:none;
+  font:600 11px/1 var(--pst-mono);letter-spacing:.05em;text-transform:uppercase;
+  transition:opacity .16s,transform .16s;
+}
+.a3-cacts .lk:hover{opacity:.88;transform:translateY(-1px)}
+.a3-cacts .lk.ghost{background:transparent;color:#f4f2ee;border:1px solid rgba(244,242,238,.34)}
+.a3-cacts .lk.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.a3-foot{display:flex;align-items:center;gap:12px;padding:12px 18px;background:rgba(0,0,0,.38);border-top:1px solid rgba(244,242,238,.12)}
+.a3-step{margin:0;flex:1;font:500 13.5px/1.35 var(--pst-font);color:#f4f2ee}
+.a3-foot .rb{
+  flex:none;width:36px;height:36px;border:1px solid rgba(244,242,238,.24);border-radius:50%;
+  background:rgba(255,255,255,.05);color:#f4f2ee;cursor:pointer;font-size:18px;
+  display:grid;place-items:center;transition:background .18s,color .18s,border-color .18s;
+}
+.a3-foot .rb:hover{background:var(--lime);color:#0a0b10;border-color:var(--lime)}
+@media(max-width:760px){
+  .a3-hud-tr{display:none}
+  .a3-stage{height:380px}
+  .a3-card{padding:12px 14px}
+}
 
 /* Custom Disc Cursor (Desktop fine pointer, hidden inside dialogs/chat/menus!) */
 #kjs-disc-cur{

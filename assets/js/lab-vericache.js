@@ -1,4 +1,4 @@
-/* VeriCache Interactive Browser Lab (v406)
+/* VeriCache Interactive Browser Lab (v409)
    Zero-LLM L1 (Redis Exact) -> L2 (FAISS Dense Vector) -> L2.5 (Bypass + Adaptive Tau + Entity/Number/Negation Guard) Simulator. */
 (() => {
   'use strict';
