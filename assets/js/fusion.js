@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v409)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v410)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -571,10 +571,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=409';
+      s1.src = '/assets/js/arch-data.js?v=410';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=409';
+        s2.src = '/assets/js/arch3d.js?v=410';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };

@@ -1,4 +1,14 @@
-## Current Release — `KJS_Fusion` (`v61` · `?v=409` / `kjs-fusion-v409`) — Full Subpage Stability, 3D Orbit Modal & SVG Repair
+## Current Release — `KJS_Fusion` (`v62` · `?v=410` / `kjs-fusion-v410`) — Kinetic Fluid & Constellation Case Studies + Lab Overflow Fix
+* **Rebuilt all 8 `/work/*.html` case studies & `404.html` with interactive GPU Fluid + Constellation stages (`assets/js/fluid.js`, `assets/js/case-fx.js`, `assets/js/fx3d.js`, `assets/css/case-fusion.css`):**
+  * Replaced the crushed circular SVG text ring on subpages with the interactive **WebGL2 / Water-Pond Fluid Title Banner (`.cfx`)** + **Blueprint Constellation Canvas (`.ch-fx`)** framed inside `.pst-bezel`.
+  * Restored **3D Pointer Tilt + Pixel-Exact Spotlight Cards** (`[data-spot]`, `[data-tilt]`) across all 3 Overview tabs (`Design Decisions`, `What Went Wrong` / `Failure Modes`, `Next Steps` / `Benchmarks`) and magnetic pull (`[data-mag]`) on buttons.
+  * Gave dark lab stages vibrant studio accent telemetry across all 4 colorways (including warm amber-gold `#f5b82e` when `Monochrome Poster` is active on Home) so labs never look dull or washed-out.
+* **Fixed RagForge ranked-list overflow (`assets/css/case-fusion.css`):** Added `overflow: hidden` on `.rl` so row 7 (`Inverted index`) and hidden rows stay cleanly clipped inside `#rl`.
+* **Cache sync:** Precached `fluid.js`, `case-fx.js`, and `fx3d.js` in `sw.js` (`kjs-fusion-v410`) and synced all pages to `?v=410`.
+
+---
+
+## Previous Release — `KJS_Fusion` (`v61` · `?v=409` / `kjs-fusion-v409`) — Full Subpage Stability, 3D Orbit Modal & SVG Repair
 * **Fixed subpage curtain clipping & sticky section desync (`assets/js/poster-engine.js`, all 8 `work/*.html`):** Added a height-gated `ResizeObserver` on `.pst-body` / `.pst-sec` (only re-measuring on `>= 2px` height deltas so interactive sliders stay 60 FPS), moved `poster-engine.js` to execute AFTER `arch2d.js` and `lab-*.js` on every `/work/*.html` page, upgraded sticky-safe anchor scrolling (handling `/#id` seamlessly), and prevented desktop wheel damping from fighting interactive canvases.
 * **Fixed `3D Orbit` modal & theme colors (`assets/js/arch3d.js`, `assets/css/fusion.css`):** Implemented `window.openArch3D(projectIndex)` / `window.closeArch3D()` so every `3D Orbit` button on `index.html` opens an interactive, theme-synced 3D architecture modal; fixed the infinite-recursion fallback in `getAcc()`; replaced hardcoded neon-lime node gradients with live palette colors + `kjs:accent` redraw; moved unified `.a3-*` styles into `fusion.css`.
 * **Restored camelCase SVG animations & missing `.viz` styles (`work/ragforge.html`, `work/aika.html`, `work/stylemind.html`, `assets/css/case-fusion.css`):** Restored exact `viewBox`, `attributeName`, `keyTimes`, and `repeatCount` attributes from the original SVGs and restored `.viz .glyph`, `.viz .scan`, `.viz .typing`, `.viz .dot-b`, `.viz .fit`, and scan/typing keyframes.
