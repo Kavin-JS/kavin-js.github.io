@@ -155,7 +155,6 @@ html,body{
 .pst-contact-body{
   display:flex;flex-direction:column;justify-content:space-between;
   min-height:100svh;
-  padding-bottom:calc(var(--fb) + clamp(82px,10vh,108px))!important;
 }
 .pst-contact-spread{
   display:flex;flex-direction:column;gap:clamp(34px,5.5vh,64px);
@@ -669,4 +668,220 @@ dialog.kjs-dlg::backdrop{background:rgba(8,10,16,.78);animation:kjsFadeIn .22s e
     border-top:1px solid var(--rule);
   }
   .kjs-lan-card{width:204px;height:294px}
+}
+
+
+/* ---------- 9. Visual Craft & Tactile Studio Polish (v413) ---------- */
+
+/* 9a. Reading-Progress Hairline pinned flush inside top bezel */
+#prog{
+  position:fixed;
+  top:var(--ft,14px);
+  left:calc(var(--fx,14px) + var(--fr,22px));
+  right:calc(var(--fx,14px) + var(--fr,22px));
+  height:2.5px;
+  border-radius:999px;
+  z-index:44;
+  pointer-events:none;
+  background:var(--k-accent);
+  box-shadow:0 0 12px rgba(var(--k-accent-rgb),.55);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  will-change:transform;
+  opacity:.92;
+}
+[data-pal="poster"] #prog{
+  background:linear-gradient(90deg,#111111 0%,#78756e 50%,#f4f2ee 100%);
+  box-shadow:none;
+  mix-blend-mode:difference;
+}
+@media(max-width:760px){
+  #prog{top:6px;left:22px;right:22px;height:2px}
+}
+
+/* 9b. Subtle Print-Stock Micro-Grain Overlay inside Bezel (Zero Runtime Cost, Zero Blur) */
+.pst-bezel::after{
+  content:"";
+  position:fixed;
+  inset:var(--ft,14px) var(--fx,14px) var(--fb,14px) var(--fx,14px);
+  border-radius:var(--fr,22px);
+  pointer-events:none;
+  opacity:.034;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+
+/* 9c. Floating Editorial Chapter Indicator & Quick-Jump Rail (Home) */
+.kjs-chap{
+  position:fixed;top:calc(var(--ft,14px) + 12px);left:50%;z-index:46;
+  transform:translate3d(-50%,-16px,0);
+  opacity:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:opacity .26s cubic-bezier(.25,1,.5,1),transform .3s cubic-bezier(.25,1,.5,1);
+}
+.kjs-chap.on{opacity:1;pointer-events:auto;transform:translate3d(-50%,0,0)}
+.kjs-chap-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.22);
+  background:var(--k-dk-bg);color:var(--k-dk-fg);
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
+  font:600 10.5px/1 var(--pst-mono);letter-spacing:.1em;text-transform:uppercase;
+  transition:transform .2s cubic-bezier(.25,1,.5,1),border-color .2s,background .2s;
+}
+.kjs-chap-btn:hover{transform:translateY(1px);border-color:rgba(255,255,255,.45)}
+.kjs-chap-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--k-accent);
+  box-shadow:0 0 8px rgba(var(--k-accent-rgb),.8);
+}
+[data-pal="poster"] .kjs-chap-dot{background:#f4f2ee;box-shadow:0 0 6px rgba(244,242,238,.6)}
+.kjs-chap-chev{opacity:.6;font-size:10px;transition:transform .2s}
+.kjs-chap-btn[aria-expanded="true"] .kjs-chap-chev{transform:rotate(180deg)}
+
+.kjs-chap-rail{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+  padding:6px;border-radius:14px;
+  background:var(--k-dk-bg);color:var(--k-dk-fg);
+  border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 22px 48px -14px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.14);
+  opacity:0;transform:translateY(-6px) scale(.97);pointer-events:none;
+  transition:opacity .2s cubic-bezier(.25,1,.5,1),transform .24s cubic-bezier(.25,1,.5,1);
+}
+.kjs-chap-rail.open{opacity:1;transform:none;pointer-events:auto}
+.kjs-chap-rail[hidden]{display:none!important}
+.kjs-chap-rail a{
+  padding:7px 11px;border-radius:9px;text-decoration:none;color:var(--k-dk-fg2);
+  font:600 10px/1 var(--pst-mono);letter-spacing:.08em;text-transform:uppercase;
+  transition:background .16s,color .16s;white-space:nowrap;
+}
+.kjs-chap-rail a:hover{background:rgba(255,255,255,.1);color:var(--k-dk-fg)}
+.kjs-chap-rail a.cur{background:var(--k-accent);color:var(--k-on-acc)}
+[data-pal="poster"] .kjs-chap-rail a.cur{background:#f4f2ee;color:#111111}
+@media(max-width:760px){.kjs-chap{display:none!important}}
+
+/* 9d. Architectural Orbital Medallions on Project Discs (.pst-orb-disc) */
+.pst-orb-disc{
+  box-shadow:
+    inset 0 0 0 1px rgba(128,128,128,.22),
+    0 24px 60px -24px rgba(0,0,0,.38);
+}
+.pst-orb-disc::before{
+  content:"";position:absolute;inset:4.5%;border-radius:50%;pointer-events:none;z-index:1;
+  border:1px dashed currentColor;opacity:.22;
+}
+.pst-orb-disc::after{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.16),transparent 54%);
+}
+.pst-theme-dark .pst-orb-disc::after{
+  background:radial-gradient(circle at 28% 22%,rgba(17,17,17,.08),transparent 54%);
+}
+.pst-cover{z-index:3}
+.pst-cover-k{
+  letter-spacing:.1em;opacity:.78;
+}
+.pst-cover-n{
+  position:relative;padding:2.2cqw 0;
+}
+.pst-cover-n::before,.pst-cover-n::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);
+  width:18cqw;height:1px;background:currentColor;opacity:.3;
+}
+.pst-cover-n::before{top:0}
+.pst-cover-n::after{bottom:0}
+
+/* 9e. Editorial Fill-Sweep Hover on Project Index (.pst-pindex-a) */
+.pst-pindex-a{
+  position:relative;border-radius:0;
+  transition:background-color .22s cubic-bezier(.25,1,.5,1),color .22s,padding .22s cubic-bezier(.25,1,.5,1),border-color .22s;
+}
+.pst-pindex-a:hover{
+  background:var(--fg);color:var(--bg)!important;
+  padding-inline:12px;border-top-color:var(--fg)!important;border-radius:10px;
+}
+.pst-pindex-a:hover .pst-pindex-n,.pst-pindex-a:hover .pst-pindex-l{color:var(--bg)!important;opacity:.82}
+.pst-pindex-a:hover .pst-pindex-t{text-decoration:none}
+
+/* 9f. Living Pulse on Availability Status Dot */
+.pst-avail:before{
+  box-shadow:0 0 0 0 currentColor;
+  animation:kjsAvailPulse 2.6s cubic-bezier(.25,1,.5,1) infinite;
+}
+@keyframes kjsAvailPulse{
+  0%{box-shadow:0 0 0 0 rgba(var(--k-accent-rgb),.55)}
+  70%{box-shadow:0 0 0 7px rgba(var(--k-accent-rgb),0)}
+  100%{box-shadow:0 0 0 0 rgba(var(--k-accent-rgb),0)}
+}
+[data-pal="poster"] .pst-avail:before{animation-name:kjsAvailPulseMono}
+@keyframes kjsAvailPulseMono{
+  0%{box-shadow:0 0 0 0 rgba(128,128,128,.5)}
+  70%{box-shadow:0 0 0 7px rgba(128,128,128,0)}
+  100%{box-shadow:0 0 0 0 rgba(128,128,128,0)}
+}
+
+/* 9g. Tactile Pill Arrow Nudge & Press Compression */
+.pst a.pst-pill,.pst-pill{
+  transition:background-color .22s,color .22s,box-shadow .22s,transform .18s cubic-bezier(.25,1,.5,1);
+}
+.pst a.pst-pill:active,.pst-pill:active{transform:scale(.965)}
+.pst-pill>span[aria-hidden="true"]{
+  display:inline-block;transition:transform .22s cubic-bezier(.25,1,.5,1);
+}
+.pst-pill:hover>span[aria-hidden="true"]{transform:translate(2.5px,-1.5px)}
+
+/* 9h. Foil-Stamped Collectible Boarding Pass Sheen on Certification Tickets */
+.pst-ticket{
+  overflow:hidden;
+  box-shadow:0 24px 52px -24px rgba(0,0,0,.48);
+  transition:transform .28s cubic-bezier(.25,1,.5,1),box-shadow .28s;
+}
+.pst-ticket::before{
+  content:"";position:absolute;inset:-40%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.26) 50%,transparent 62%);
+  transform:translateX(-75%);
+  transition:transform .72s cubic-bezier(.22,1,.36,1);
+}
+.pst-ticket:hover{transform:translateY(-5px);box-shadow:0 32px 64px -22px rgba(0,0,0,.58)}
+.pst-ticket:hover::before{transform:translateX(75%)}
+.pst-tk-d{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pst-tk-d::after{
+  content:"● VERIFIED";font-size:11px;letter-spacing:.1em;opacity:.75;
+}
+
+/* 9i. Editorial Inverted-Bar Hover Sweep on Contact Social Rows */
+.pst-so{
+  padding:14px 4px 12px;border-radius:0;
+  transition:background-color .22s cubic-bezier(.25,1,.5,1),color .22s,padding .22s cubic-bezier(.25,1,.5,1),border-color .22s;
+}
+.pst-so:hover{
+  background:var(--fg);color:var(--bg);
+  padding:14px 14px 12px;border-radius:10px;border-top-color:var(--fg);
+}
+.pst-so:hover .pst-so-k{color:var(--bg);opacity:.72}
+.pst-so:hover .pst-so-v{text-decoration:none}
+
+/* 9j. Lanyard Holographic Micro-Prism Crown & Elevated Studio Depth */
+.kjs-lan-face::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;pointer-events:none;z-index:6;
+  background:linear-gradient(90deg,transparent,rgba(var(--k-accent-rgb),.85),rgba(255,255,255,.75),rgba(var(--k-accent-rgb),.85),transparent);
+  opacity:.72;
+}
+[data-pal="poster"] .kjs-lan-face::before{
+  background:linear-gradient(90deg,transparent,rgba(17,17,17,.35),rgba(255,255,255,.85),rgba(17,17,17,.35),transparent);
+}
+
+/* 9k. Specular Rim Light on Floating Dock & Subtle Breathing Halo on Closed AI FAB */
+.kjs-dock-bar{
+  box-shadow:0 0 0 2px rgba(0,0,0,.45),0 18px 40px -10px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.kjs-ai-fab[aria-expanded="false"]{
+  animation:kjsFabGlow 3.6s ease-in-out infinite;
+}
+@keyframes kjsFabGlow{
+  0%,100%{box-shadow:0 14px 34px -10px rgba(0,0,0,.68),0 0 0 0 rgba(var(--k-accent-rgb),.34)}
+  50%{box-shadow:0 14px 34px -10px rgba(0,0,0,.68),0 0 0 7px rgba(var(--k-accent-rgb),0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pst-avail:before,.kjs-ai-fab[aria-expanded="false"]{animation:none}
 }

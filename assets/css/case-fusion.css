@@ -1,146 +1,72 @@
-/* Kavin JS · Kinetic Poster-Framed Case Study, Interactive Lab & 404 Styles (v410)
-   Fuses KJS_Fusion's .pst-bezel, 4-theme switcher, Water-Glass Break, AI Assistant & Brief Version
-   with GPU Fluid title ripples, constellation particle hero, 3D tilt spotlight cards, and vibrant lab telemetry. */
+/* Kavin JS · Unified Poster Case Study, Interactive Lab & 404 Layer (v415)
+   Matches index.html 1:1 — same Poster optical-inversion Hero, rotating SVG ring,
+   expanding disc into dark Overview, shear/valley/wave curtains, framed dark Lab console,
+   2D/3D Architecture explorer, and Closing Poster Next-Project spread. */
 
 .m{font-family:var(--pst-mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600}
 
-/* Studio accent tokens for dark stages (never washed-out grey even when Monochrome Poster is active!) */
-.ch,.lab,.vz2,.nx{
+/* Studio accent tokens for dark instrument panels (vivid across all 4 themes including Monochrome Poster) */
+.lab,.vz2{
   --lime:#f5b82e;
   --lime-rgb:245,184,46;
-  --ct-bg:#f4f2ee;
-  --ct-ink:#111111;
 }
-[data-pal="titanium"] .ch,[data-pal="titanium"] .lab,[data-pal="titanium"] .vz2,[data-pal="titanium"] .nx{
-  --lime:#38bdf8;--lime-rgb:56,189,248;--ct-bg:#38bdf8;--ct-ink:#0b1324;
-}
-[data-pal="swiss"] .ch,[data-pal="swiss"] .lab,[data-pal="swiss"] .vz2,[data-pal="swiss"] .nx{
-  --lime:#fb7185;--lime-rgb:251,113,133;--ct-bg:#e11d48;--ct-ink:#ffffff;
-}
-[data-pal="cadmium"] .ch,[data-pal="cadmium"] .lab,[data-pal="cadmium"] .vz2,[data-pal="cadmium"] .nx{
-  --lime:#f59e0b;--lime-rgb:245,158,11;--ct-bg:#f59e0b;--ct-ink:#0b0f19;
-}
+[data-pal="titanium"] .lab,[data-pal="titanium"] .vz2{--lime:#38bdf8;--lime-rgb:56,189,248}
+[data-pal="swiss"] .lab,[data-pal="swiss"] .vz2{--lime:#fb7185;--lime-rgb:251,113,133}
+[data-pal="cadmium"] .lab,[data-pal="cadmium"] .vz2{--lime:#f59e0b;--lime-rgb:245,158,11}
 
-/* Smooth reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-
-/* ---------- 1. Kinetic Blueprint + GPU Fluid Case Hero (.ch) ---------- */
-.ch{
-  position:relative;overflow:clip;
-  margin:var(--ft) var(--fx) 0;
-  border-radius:var(--fr) var(--fr) 0 0;
-  padding:clamp(26px,3.6vw,44px) var(--m) clamp(40px,5.5vw,68px);
-  background-color:#0b0c10;
-  color:#f4f2ee;
-  background-image:
-    radial-gradient(ellipse 62% 56% at 82% 22%,rgba(var(--lime-rgb),.18),transparent 70%),
-    radial-gradient(ellipse 52% 48% at 14% 92%,rgba(var(--lime-rgb),.10),transparent 70%),
-    linear-gradient(rgba(244,242,238,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(244,242,238,.055) 1px,transparent 1px),
-    linear-gradient(rgba(244,242,238,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(244,242,238,.025) 1px,transparent 1px);
-  background-size:100% 100%,100% 100%,120px 120px,120px 120px,24px 24px,24px 24px;
-  border-bottom:1px solid rgba(244,242,238,.14);
-}
-[data-pal="titanium"] .ch{background-color:#0b1324}
-[data-pal="cadmium"] .ch{background-color:#090d16}
-
-.ch-fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
-.ch-in{position:relative;z-index:2;max-width:1360px;margin:0 auto}
-
-.ch-top{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
-  padding-bottom:18px;margin-bottom:clamp(24px,3.6vw,42px);
-  border-bottom:1px solid rgba(244,242,238,.12);
-}
-.ch-crumb{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
-.ch-back{
+/* ---------- 1. Poster Case Hero Back Pill (Clean Optical Inversion in .is-a & .is-b) ---------- */
+.pst-pl:has(.pst-case-back){-webkit-text-stroke:0;paint-order:normal}
+.pst-pink.is-a .pst-pl.is-tl a,.pst-pink.is-a .pst-pl.is-br a{pointer-events:auto}
+.pst-case-back{
   display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;
-  background:rgba(255,255,255,.06);border:1.5px solid rgba(244,242,238,.22);
-  text-decoration:none;color:#f4f2ee;
-  transition:background .2s,color .2s,border-color .2s,transform .2s;
+  border:1.5px solid currentColor;background:var(--halo);color:inherit;text-decoration:none;
+  font:600 12.5px/1 var(--pst-mono);letter-spacing:.06em;text-transform:uppercase;
+  -webkit-text-stroke:0;transition:background .18s,color .18s,transform .18s;
 }
-.ch-back:hover{background:var(--lime);color:#0b0c10;border-color:var(--lime);transform:translateX(-2px)}
-.ch-num{color:#9ca0ab}
+a.pst-case-back:hover{background:currentColor;transform:translateX(-2px)}
+a.pst-case-back:hover span{color:var(--halo)}
 
-.ch-status{
-  display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
-  background:rgba(var(--lime-rgb),.12);border:1px solid rgba(var(--lime-rgb),.42);
-  color:var(--lime);font-weight:600;
+/* ---------- 2. Dark Poster Overview Section (.pst-bio.pst-case-ov) ---------- */
+.pst-bio.pst-case-ov{
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:clamp(28px,4vh,44px);
+  padding:calc(var(--ft) + 12vh) var(--L) clamp(84px,12vh,140px);
 }
-.ch-status i{
-  width:7px;height:7px;border-radius:50%;background:var(--lime);
-  box-shadow:0 0 10px var(--lime);animation:bl 2s infinite;
+.pst-case-ov-top{
+  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:18px 36px;
+  padding-bottom:22px;border-bottom:1px solid var(--rule);
 }
-@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+.pst-case-sub{
+  margin:10px 0 0;max-width:48ch;
+  font:450 clamp(17px,1.35vw,21px)/1.52 var(--pst-font);color:var(--fg2);
+}
+.pst-case-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pst-case-ov .pst-bio-t{max-width:28em}
 
-/* Interactive GPU Fluid Title Stage (.cfx) */
-.ch .cfx{
-  position:relative;width:100%;aspect-ratio:1/.22;min-height:116px;max-height:240px;margin:0;
-  border-radius:18px;overflow:hidden;border:1px solid rgba(244,242,238,.14);
-  background:#090a0f;
-  box-shadow:inset 0 1px 0 rgba(var(--lime-rgb),.22),0 24px 60px -30px rgba(0,0,0,.8);
-  display:flex;align-items:center;padding:0 clamp(18px,2.6vw,30px);
+/* 4-Column Poster Hairline Metadata Strip */
+.pst-case-meta{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1.5px solid var(--rule);border-left:1px solid var(--rule);
 }
-.ch .cfx canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:crosshair}
-.ch .cfx.fx canvas{display:block}
-.ch-title{
-  margin:0;font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;
-  font-size:clamp(44px,8.5vw,124px);line-height:.88;letter-spacing:-.015em;text-transform:uppercase;
-  color:#f4f2ee;
+.pst-case-meta>div{
+  padding:18px 20px;border-right:1px solid var(--rule);border-bottom:1.5px solid var(--rule);
+  transition:background .2s;
 }
-.ch .cfx.fx .ch-title{
-  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+.pst-case-meta>div:hover{background:rgba(128,128,128,.07)}
+.pst-case-meta dt{
+  font:600 11px/1.2 var(--pst-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);margin-bottom:8px;
 }
-.cfx-hint{
-  position:absolute;right:14px;bottom:11px;z-index:3;pointer-events:none;
-  padding:5px 11px;border-radius:999px;background:rgba(10,11,16,.84);
-  border:1px solid rgba(var(--lime-rgb),.36);color:var(--lime);font-size:10.5px;
-  opacity:0;transition:opacity .35s;
+.pst-case-meta dd{
+  margin:0;font:600 15.5px/1.35 var(--pst-font);color:var(--fg);word-break:break-word;
 }
-.ch .cfx.fx .cfx-hint{opacity:.9}
+.pst-case-meta a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 
-.ch-sub{
-  margin:22px 0 0;max-width:48em;
-  font:450 clamp(17px,1.4vw,21px)/1.55 var(--pst-font);color:#cfd2dc;
-}
-.ch-acts{display:flex;flex-wrap:wrap;gap:11px;margin:26px 0 clamp(30px,4vw,46px)}
-.ch-acts .pst-pill{background:var(--lime);color:#0b0c10}
-.ch-acts .pst-pill:hover{background:transparent;color:var(--lime);box-shadow:inset 0 0 0 2px var(--lime)}
-.ch-acts .pst-pill.is-ghost{background:rgba(255,255,255,.05);color:#f4f2ee;box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.28)}
-.ch-acts .pst-pill.is-ghost:hover{background:var(--lime);color:#0b0c10;box-shadow:none}
-
-/* 4-Column Glass Metadata Matrix */
-.meta{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;
-  border-radius:16px;overflow:hidden;
-  background:rgba(244,242,238,.14);border:1px solid rgba(244,242,238,.16);
-  box-shadow:inset 0 1px 0 rgba(var(--lime-rgb),.24),0 24px 60px -32px #000;
-}
-.meta>div{padding:17px 20px;background:rgba(13,15,21,.9);transition:background .22s,box-shadow .22s}
-.meta>div:hover{background:rgba(22,25,34,.96);box-shadow:inset 0 2px 0 var(--lime)}
-.meta dt{font:600 10.5px/1 var(--pst-mono);letter-spacing:.1em;text-transform:uppercase;color:#9297a4}
-.meta dd{margin:8px 0 0;font:600 15.5px/1.35 var(--pst-font);color:#f4f2ee}
-.meta a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(var(--lime-rgb),.45);padding-bottom:1px}
-.meta a:hover{border-bottom-color:var(--lime)}
-
-/* ---------- 2. Overview Band with Spotlight 3D Tilt Cards (.cs-ov) ---------- */
-.cs-ov{
-  margin:0 var(--fx);
-  padding:clamp(54px,7vw,92px) var(--m);
-  background:var(--bg);color:var(--fg);
-  border-bottom:1px solid var(--rule);
-}
-.cs-in{max-width:1360px;margin:0 auto}
+/* Overview Tabs & 3D Spotlight Decision Cards */
 .cs-bar{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
-  padding-bottom:16px;margin-bottom:clamp(24px,3.2vw,38px);border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  padding-top:8px;padding-bottom:14px;border-bottom:1px solid var(--rule);
 }
-.sec-num{display:inline-flex;align-items:baseline;gap:12px;font:600 12.5px/1 var(--pst-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg2)}
-.sec-num b{font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;font-size:26px;color:var(--fg)}
-
 .cs-tabs{
   display:inline-flex;padding:4px;border-radius:999px;gap:4px;flex-wrap:wrap;
   border:1.5px solid var(--rule);background:rgba(128,128,128,.08);
@@ -150,18 +76,10 @@
   font:600 11.5px/1 var(--pst-mono);letter-spacing:.06em;text-transform:uppercase;
   cursor:pointer;transition:background .18s,color .18s;
 }
-.cs-tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.cs-tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);box-shadow:0 6px 18px -6px rgba(0,0,0,.38)}
 [data-pal]:not([data-pal="poster"]) .cs-tabs button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
+.cs-tabs button:hover:not([aria-pressed="true"]){color:var(--fg)}
 
-.cs-lead{
-  position:relative;overflow:hidden;
-  padding:clamp(22px,3vw,34px);border-radius:18px;
-  border:1.5px solid var(--rule);border-left:4px solid var(--acc);
-  background:rgba(128,128,128,.05);margin-bottom:22px;
-}
-.cs-lead .stmt{margin:0;font:600 clamp(19px,2vw,28px)/1.36 var(--pst-font);letter-spacing:-.02em;color:var(--fg)}
-
-/* Spotlight & 3D Tilt Cards (fx3d.js hooks) */
 .dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:dec}
 .dec[hidden]{display:none!important}
 .dec>div{
@@ -169,12 +87,12 @@
   border:1.5px solid var(--rule);background:rgba(128,128,128,.05);
   transition:border-color .22s,box-shadow .25s;
 }
-.dec>div::after,.cs-lead::after{
+.dec>div::after{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
   background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(var(--k-accent-rgb),.16),transparent 65%);
 }
-.dec>div.spot-on::after,.cs-lead.spot-on::after{opacity:1}
-.dec>div:hover{border-color:var(--acc);box-shadow:0 18px 40px -24px rgba(0,0,0,.25)}
+.dec>div.spot-on::after{opacity:1}
+.dec>div:hover{border-color:var(--acc);box-shadow:0 18px 40px -24px rgba(0,0,0,.3)}
 .dec>div::before{
   content:"0" counter(dec);display:inline-block;margin-bottom:12px;padding:4px 9px;border-radius:6px;
   border:1px solid var(--rule);font:600 11px/1 var(--pst-mono);color:var(--acc);
@@ -186,42 +104,42 @@
 .dec h3{margin:0 0 8px;font:700 19px/1.2 var(--pst-font);letter-spacing:-.025em;color:var(--fg)}
 .dec p{margin:0;font:450 15px/1.58 var(--pst-font);color:var(--fg2)}
 
-/* ---------- 3. High-Craft Dark Obsidian Interactive Lab (.lab) ---------- */
+/* ---------- 3. Poster Interactive Lab Section (.pst-case-lab + Framed Dark Console) ---------- */
+.pst-case-lab>.pst-body,.pst-case-arch>.pst-body{padding:var(--T) var(--L) var(--mb)}
+.lab-sub{max-width:54ch;margin:-3vh 0 3.5vh;font:450 17px/1.55 var(--pst-font);color:var(--fg2)}
+
 .lab{
-  margin:0 var(--fx);
-  padding:clamp(54px,7vw,92px) var(--m);
+  padding:clamp(22px,3vw,36px);
+  border-radius:var(--fr);
   background-color:#0b0c10;
   color:#f4f2ee;
   --ink:#f4f2ee;--paper:#0b0c10;--surf:#12141c;--surf2:#181b25;
   --ln:rgba(244,242,238,.14);--ln-strong:rgba(244,242,238,.28);--mut:#9ca0ab;
   --sans:var(--pst-font);--mono:var(--pst-mono);--e:cubic-bezier(.22,1,.36,1);
+  border:1.5px solid var(--rule);
   background-image:radial-gradient(ellipse 56% 48% at 85% 15%,rgba(var(--lime-rgb),.11),transparent 70%);
-  border-bottom:1px solid rgba(244,242,238,.12);
+  box-shadow:0 30px 72px -28px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.08);
 }
 [data-pal="titanium"] .lab{background-color:#0b1324}
 [data-pal="cadmium"] .lab{background-color:#090d16}
 
-.lab-in{max-width:1360px;margin:0 auto}
-.lab-top{
+.lab-badge-row{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
   padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--ln);
 }
-.lab .sec-num{color:#9ca0ab}.lab .sec-num b{color:#f4f2ee}
 .lab .tag{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
   border:1px solid rgba(var(--lime-rgb),.42);background:rgba(var(--lime-rgb),.1);
   color:var(--lime);font:600 11px/1 var(--pst-mono);letter-spacing:.08em;text-transform:uppercase;
 }
 .lab .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:bl 1.8s infinite}
-.lab h2{
-  margin:0 0 12px;font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;
-  font-size:clamp(34px,5vw,66px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;color:#f4f2ee;
-}
-.lab .sub{max-width:52em;color:var(--mut);margin:0 0 28px;font:450 16px/1.6 var(--pst-font)}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
 
 .lab .io{
   display:flex;gap:12px;align-items:center;padding:11px 16px;border-radius:14px;
-  background:#131620;border:1.5px solid var(--ln);transition:border-color .2s,box-shadow .2s;
+  background:#131620;border:1.5px solid var(--ln);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .2s,box-shadow .2s;
 }
 .lab .io:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(var(--lime-rgb),.16)}
 .lab input[type=text],.lab input[type=password]{
@@ -271,7 +189,7 @@
 .lab .btn.ghost{background:rgba(255,255,255,.03);color:#e6e7ec;border-color:var(--ln-strong)}
 .lab .btn.ghost:hover{background:var(--lime);color:#0b0c10;border-color:var(--lime)}
 
-/* RagForge Ranked List (overflow:hidden fixes row 7 leaking out bottom!) */
+/* RagForge Ranked List (overflow:hidden keeps offscreen rows cleanly clipped) */
 .rl{position:relative;margin-top:16px;overflow:hidden;border-radius:12px}
 .rr{
   position:absolute;left:0;right:0;height:84px;
@@ -373,20 +291,11 @@ select.sl option{background:#0b0c10;color:#f4f2ee}
 #rm{touch-action:none;cursor:grab}#rm:active{cursor:grabbing}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
 
-/* ---------- 4. System Architecture Band (.cs-arch + .vz2) ---------- */
-.cs-arch{
-  margin:0 var(--fx);
-  padding:clamp(54px,7vw,92px) var(--m);
-  background:var(--bg);color:var(--fg);
-  border-bottom:1px solid var(--rule);
-}
-.cs-arch .big{
-  margin:0 0 22px;font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;
-  font-size:clamp(38px,6vw,84px);line-height:.88;letter-spacing:-.015em;text-transform:uppercase;
-}
+/* ---------- 4. 2D Schematic / 3D Architecture Explorer (.vz2) ---------- */
 .vz2{
   border-radius:var(--fr);overflow:hidden;background:#0a0b10;color:#f4f2ee;
-  border:1.5px solid var(--rule);box-shadow:0 28px 68px -28px rgba(0,0,0,.55);
+  border:1.5px solid var(--rule);
+  box-shadow:0 30px 72px -28px rgba(0,0,0,.58),inset 0 1px 0 rgba(var(--lime-rgb),.2);
   --obs:#0a0b10;
 }
 .vz2-hd{
@@ -447,56 +356,19 @@ select.sl option{background:#0b0c10;color:#f4f2ee}
 }
 .astep .rb:hover{background:var(--lime);color:#0a0b10;border-color:var(--lime)}
 
-/* ---------- 5. Full-Bleed Accent Next Case Study Banner (.nx) & Colophon ---------- */
-.nx{
-  display:block;position:relative;overflow:hidden;
-  margin:0 var(--fx);
-  padding:clamp(54px,7vw,92px) var(--m);
-  background:radial-gradient(circle at 86% 18%,rgba(255,255,255,.22),transparent 54%),var(--ct-bg);
-  color:var(--ct-ink);text-decoration:none;
-}
-.nx-in{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.nx .m{opacity:.74;display:block;margin-bottom:10px}
-.nx b{
-  display:block;font-family:var(--pst-font);font-variation-settings:"wdth" 75;font-weight:900;
-  font-size:clamp(42px,8vw,116px);line-height:.86;letter-spacing:-.015em;text-transform:uppercase;
-  transition:transform .36s cubic-bezier(.22,1,.36,1);
-}
-.nx-arr{
-  width:64px;height:64px;border-radius:50%;background:var(--ct-ink);color:var(--ct-bg);
-  display:grid;place-items:center;font-size:26px;flex-shrink:0;
-  transition:transform .36s cubic-bezier(.22,1,.36,1);
-}
-.nx:hover b{transform:translateX(12px)}
-.nx:hover .nx-arr{transform:translateX(8px) scale(1.06)}
+/* ---------- 5. Closing Poster Next Case Study Links ---------- */
+.pst-poster.is-end .pst-pl.is-br a{pointer-events:auto}
+.pst-poster.is-end .pst-pl.is-tl a{pointer-events:auto}
 
-.cft{
-  margin:0 var(--fx) var(--fb);
-  border-radius:0 0 var(--fr) var(--fr);
-  background:#0b0c10;color:#9ca0ab;
-  border-top:1px solid rgba(244,242,238,.12);
-  padding:24px var(--m) calc(74px + env(safe-area-inset-bottom,0px));
+/* 404 Diagnostic Code Strip inside .pst-bio */
+.kjs-404-code{
+  padding:14px 18px;border-radius:12px;border:1.5px solid var(--rule);background:rgba(128,128,128,.08);
+  font:500 13.5px/1.6 var(--pst-mono);color:var(--fg);max-width:44ch;overflow-x:auto;
 }
-.cft-in{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-.cft-links{display:flex;gap:20px;flex-wrap:wrap}
-.cft a{color:#f4f2ee;text-decoration:none;opacity:.84;transition:color .18s,opacity .18s}
-.cft a:hover{color:var(--lime);opacity:1}
-
-/* 404 Hero Strip */
-.nf-hero{
-  min-height:calc(100svh - var(--ft) - var(--fb));
-  display:flex;flex-direction:column;justify-content:space-between;
-  border-radius:var(--fr);margin-bottom:var(--fb);
-}
-.nf-diag{
-  margin-top:26px;padding:15px 18px;border-radius:14px;
-  border:1px solid rgba(244,242,238,.16);background:rgba(13,15,21,.88);
-  font:500 13.5px/1.6 var(--pst-mono);color:#cfd2dc;max-width:56ch;
-}
-.nf-diag b{color:var(--lime)}
+.kjs-404-code b{color:var(--acc)}
 
 @media(max-width:960px){
-  .meta{grid-template-columns:1fr 1fr}
+  .pst-case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dec,.dec.dec-next,.pn,.sty,.ctl,.row3,.minis,.vc-stages{grid-template-columns:1fr!important}
   .rr{grid-template-columns:34px 1fr 70px;height:auto;min-height:80px;padding:10px 6px}
   .rr .bars{display:none}
@@ -504,11 +376,7 @@ select.sl option{background:#0b0c10;color:#f4f2ee}
   .a2h{display:block;padding:0 18px 10px;color:#9ea2ad;font-size:11px}
 }
 @media(max-width:760px){
-  .ch{padding:20px var(--m) 30px}
-  .ch .cfx{aspect-ratio:1/.32;min-height:92px}
-  .cfx-hint{display:none}
-  .meta{grid-template-columns:1fr}
-  .cs-ov,.lab,.cs-arch,.nx{padding-inline:var(--m)}
+  .pst-case-meta{grid-template-columns:1fr}
+  .lab{padding:18px 14px}
   .lab .tg2{flex-wrap:wrap}
-  .nx-arr{width:50px;height:50px;font-size:20px}
 }

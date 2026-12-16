@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Real-Time Recommender · Case study · Kavin JS</title>
-<meta name="description" content="Real-Time Recommendation System: a deep learning recommender with heuristic ranking and an inference pipeline, in Python.">
+<meta name="description" content="Real-Time Recommender: neural user-item embeddings paired with diversity and popularity re-ranking per request.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://kavinjs.me/work/recommender.html">
 <meta property="og:title" content="Real-Time Recommender · Kavin JS">
-<meta property="og:description" content="Real-Time Recommendation System: a deep learning recommender with heuristic ranking and an inference pipeline, in Python.">
+<meta property="og:description" content="Real-Time Recommender: neural user-item embeddings paired with diversity and popularity re-ranking per request.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=410">
-<link rel="icon" href="/favicon.ico?v=410" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=410">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=415">
+<link rel="icon" href="/favicon.ico?v=415" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=415">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=410">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=410">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=415">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=415">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -30,108 +30,155 @@
 <main class="pst" id="top" data-pst-root="true">
   <div class="pst-bezel" aria-hidden="true"><i class="pst-bezel-win"></i></div>
 
-  <!-- 00 · KINETIC CONSTELLATION + GPU FLUID HERO -->
-  <header class="ch" id="hero">
-    <canvas class="ch-fx" aria-hidden="true"></canvas>
-    <div class="ch-in">
-      <div class="ch-top m">
-        <div class="ch-crumb">
-          <a class="ch-back" href="/#projects">← All Projects</a>
-          <span class="ch-num">Case Study 06 / 08</span>
+  <!-- 00 · POSTER OPTICAL-INVERSION CASE HERO (Identical to Home Poster!) -->
+  <section class="pst-sec pst-hero pst-theme-dark" id="pst-hero" aria-labelledby="pst-name" style="z-index:1" data-sec="hero" data-name="Case Hero" data-ink="black" data-mode="dark" data-tail="" data-hero="true">
+    <div class="pst-hero-pin pst-theme-light" data-pin="true">
+      <div class="pst-poster is-hero" data-poster="hero">
+        <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
+        <div class="pst-pink is-a" data-pink="a">
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —</textPath></text></svg></span>
+          <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All Projects</span></a></p>
+          <p class="pst-pl is-tr">Case Study 06 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Python · Deep Learning · ML</span></p>
+          <p class="pst-mono pst-pl is-br"><a href="#lab">Live Lab ↓</a></p>
+          <h1 class="pst-pname" id="pst-name"><span class="pst-sr">Real-Time Recommender</span><span class="pst-stack is-d" style="--k:0.15" aria-hidden="true"><span class="pst-sl" style="--em:5.335">RECOMMENDER</span></span><span class="pst-stack is-m" style="--k:0.5861" aria-hidden="true"><span class="pst-sl" style="--em:2.555">NEURAL</span><span class="pst-sl" style="--em:2.73">RANKER</span></span></h1>
         </div>
-        <span class="ch-status"><i aria-hidden="true"></i>Deep Learning · 2025</span>
+        <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
+        <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —</textPath></text></svg></span>
+          <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All Projects</span></span></p>
+          <p class="pst-pl is-tr">Case Study 06 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Python · Deep Learning · ML</span></p>
+          <p class="pst-mono pst-pl is-br">Live Lab ↓</p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.15" aria-hidden="true"><span class="pst-sl" style="--em:5.335">RECOMMENDER</span></span><span class="pst-stack is-m" style="--k:0.5861" aria-hidden="true"><span class="pst-sl" style="--em:2.555">NEURAL</span><span class="pst-sl" style="--em:2.73">RANKER</span></span></p>
+        </div>
       </div>
-
-      <div class="cfx" data-t="Recommender">
-        <canvas aria-hidden="true"></canvas>
-        <h1 class="ch-title">Real-Time Recommender</h1>
-        <span class="cfx-hint m" aria-hidden="true">Swipe or click · Fluid Canvas</span>
-      </div>
-
-      <p class="ch-sub">Deep learning recommendation engine combining learned user-item embeddings with explainable diversity and popularity re-ranking heuristics.</p>
-
-      <div class="ch-acts">
-        <a class="pst-pill" data-mag href="#lab">Launch Interactive Lab ↓</a>
-        <a class="pst-pill is-ghost" data-mag href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-        <a class="pst-pill is-ghost" data-mag href="#arch">System Architecture ↓</a>
-      </div>
-
-      <dl class="meta"><div><dt>Role</dt><dd>Design and implementation</dd></div><div><dt>Stack</dt><dd>Python · Deep learning · Recommendation systems</dd></div><div><dt>Status</dt><dd>Course project</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
     </div>
-  </header>
 
-  <!-- 01 · OVERVIEW & 3D SPOTLIGHT ENGINEERING NOTES -->
-  <section class="cs-ov pst-theme-light" id="overview">
-    <div class="cs-in">
+    <!-- 01 · DARK POSTER OVERVIEW (Word-by-Word Scroll Reveal + Hairline Metadata + Engineering Tabs) -->
+    <div class="pst-body pst-bio pst-case-ov" id="overview" data-body="true">
+      <div class="pst-case-ov-top">
+        <div>
+          <p class="pst-mono pst-lnote">01 // Overview · Deep Learning · 2025</p>
+          <p class="pst-case-sub">Real-time recommendation pipeline blending neural user-item embeddings with diversity and popularity re-ranking.</p>
+        </div>
+        <div class="pst-case-acts">
+          <a href="#lab" class="pst-pill">Launch Live Lab<span aria-hidden="true"> ↓</span></a>
+          <a href="#arch" class="pst-pill is-ghost">System Pipeline<span aria-hidden="true"> ↓</span></a>
+          <a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener noreferrer" class="pst-pill is-ghost">Source<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </div>
+
+      <p class="pst-bio-t" data-lines="true">
+        <span class="pst-sr">Pure collaborative filtering collapses into popularity echo chambers while hand-written rules miss latent user taste. This architecture decouples offline embedding training from a low-latency inference path that fuses learned scores with transparent diversity and popularity controls.</span>
+        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">Pure</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">collaborative</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">filtering</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">collapses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">into</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">popularity</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">echo</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">chambers</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">while</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">hand-written</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rules</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">miss</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">latent</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">user</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">taste.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">This</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">architecture</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">decouples</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">offline</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">embedding</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">training</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">from</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">low-latency</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">inference</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">path</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">that</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">fuses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">learned</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">scores</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">with</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">transparent</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">diversity</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">popularity</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">controls.</span></span></span>
+      </p>
+
+      <dl class="pst-case-meta"><div><dt>Role</dt><dd>ML Modeling &amp; Ranking Pipeline</dd></div><div><dt>Stack</dt><dd>Python · Matrix Factorization · Neural ML</dd></div><div><dt>Status</dt><dd>Shipped · Real-Time Inference</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+
       <div class="cs-bar">
-        <span class="sec-num"><b>01</b>Overview</span>
+        <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="rv">
-        <div class="cs-lead" data-spot><p class="stmt">My machine learning course project: a deep learning-based real-time recommender. A learned model scores candidates, heuristic ranking refines the final list, and an inference pipeline serves it per request.</p></div>
-        <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div data-spot="" data-tilt="4"><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div data-spot="" data-tilt="4"><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div data-spot="" data-tilt="4"><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div>
+      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div data-spot="" data-tilt="4"><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div data-spot="" data-tilt="4"><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div data-spot="" data-tilt="4"><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div>
       
+
 
 <div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>Popularity bias echo chamber</h3><p>Pure learned scores repeatedly recommended the same top-5 popular items; adding a popularity penalty and genre diversity re-ranker fixed list monotony.</p></div><div data-spot="" data-tilt="4"><h3>Cold-start user collapse</h3><p>New users with zero interactions fell back to noisy random dot products until global + item bias terms were separated out.</p></div><div data-spot="" data-tilt="4"><h3>Overfitting small interaction matrices</h3><p>Too many latent factors memorized training noise and hurt test RMSE; adding L2 regularization and tracking train/test curves caught the inflection point.</p></div><div data-spot="" data-tilt="4"><h3>Training/serving skew</h3><p>Early notebooks coupled preprocessing with model scoring; splitting out a clean inference pipeline made latency predictable per request.</p></div></div>
       
 
+
 <div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Real-time session feedback</h3><p>Update user preference vectors incrementally on clicks/skips without waiting for a full offline retraining job.</p></div><div data-spot="" data-tilt="4"><h3>Approximate nearest neighbor serving</h3><p>Index item embeddings with FAISS or HNSW to scale candidate retrieval from hundreds to millions of items.</p></div><div data-spot="" data-tilt="4"><h3>Offline NDCG@10 &amp; coverage suite</h3><p>Track catalog coverage and intra-list diversity alongside RMSE to measure real ranking quality.</p></div></div>
     
     
-      </div>
+      
     </div>
   </section>
 
-  <!-- 02 · INTERACTIVE CLIENT-SIDE LAB WORKBENCH -->
-  <section class="lab" id="lab">
-    <div class="lab-in">
-      <div class="lab-top">
-        <span class="sec-num"><b>02</b>Interactive Lab</span>
-        <span class="tag">Interactive · Runs in Your Browser</span>
-      </div>
-      <h2>Training lab</h2>
-      <p class="sub">A small matrix-factorization model, standing in for the deep model, learns the tastes of 24 synthetic users over 32 items in four genres. Watch the error fall as it trains, see items of the same genre cluster in the learned space, then get recommendations and re-rank them with heuristics.</p>
-      <div class="pn"><div class="bx"><h3>Train</h3><div class="ctl" style="grid-template-columns:1fr 1fr;margin:0 0 14px"><div><label for="kk">Latent factors · <span id="kv">4</span></label><input id="kk" type="range" min="2" max="8" value="4"></div><div style="display:flex;gap:8px;align-items:end"><button class="btn lime" id="go" type="button">Train</button><button class="btn ghost" id="rs" type="button">Reset</button></div></div>
+  <!-- 02 · LIGHT POSTER INTERACTIVE LAB (Shear Handoff Curtain + Condensed Poster Header) -->
+  <section class="pst-sec pst-case-lab pst-theme-light" id="lab" aria-labelledby="lab-h" style="z-index:2" data-sec="lab" data-name="Live Lab" data-ink="paper" data-mode="light" data-tail="">
+    <div class="pst-ho" data-ho="shear" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
+    <div class="pst-body" data-body="true">
+      <header class="pst-lhead">
+        <p class="pst-mono pst-lnote">02 // Interactive Browser Lab · Runs 100% client-side</p>
+        <h2 class="pst-h2 pst-lh" id="lab-h" style="--em:3.2500" data-head="foot">Live Lab</h2>
+      </header>
+      <p class="lab-sub"><strong>Matrix Factorization Lab:</strong> Train a live SGD matrix-factorization model over 24 users and 32 items in your browser, watch train/test RMSE drop as genre clusters separate in latent space, then apply popularity and diversity re-ranking.</p>
+      <div class="lab">
+        <div class="lab-badge-row">
+          <span class="m" style="color:var(--mut)">Interactive Simulation Workbench</span>
+          <span class="tag">Live · Client-Side</span>
+        </div>
+        <div class="pn"><div class="bx"><h3>Train</h3><div class="ctl" style="grid-template-columns:1fr 1fr;margin:0 0 14px"><div><label for="kk">Latent factors · <span id="kv">4</span></label><input id="kk" type="range" min="2" max="8" value="4"></div><div style="display:flex;gap:8px;align-items:end"><button class="btn lime" id="go" type="button">Train</button><button class="btn ghost" id="rs" type="button">Reset</button></div></div>
 <div class="chart" id="loss"></div><div class="kpi"><div><strong id="ep">0</strong><span>Epochs</span></div><div><strong id="tr">–</strong><span>Train RMSE</span></div><div><strong id="te">–</strong><span>Test RMSE</span></div></div></div>
 <div class="bx"><h3>Recommend</h3><div class="ctl" style="grid-template-columns:1fr;margin:0 0 10px"><div><select class="sl" id="us"></select></div><div style="display:flex;gap:22px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font:500 .86rem var(--sans);color:var(--ink)"><input type="checkbox" id="dv" style="accent-color:var(--lime)">Diversity re-rank (heuristic)</label><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font:500 .86rem var(--sans);color:var(--ink)"><input type="checkbox" id="pp" style="accent-color:var(--lime)">Penalize popularity</label></div></div>
 <p class="m" id="fv" style="color:var(--lime);margin:0 0 4px"></p><div id="rc"></div><h3 style="margin:22px 0 10px">Learned item space · colour = genre</h3><div class="chart" id="map2"></div></div></div>
-    </div>
-  </section>
-
-  <!-- 03 · SYSTEM ARCHITECTURE (2D Schematic + 3D Orbit) -->
-  <section class="cs-arch pst-theme-light" id="arch">
-    <div class="cs-in">
-      <div class="cs-bar">
-        <span class="sec-num"><b>03</b>Architecture</span>
-        <span class="m" style="color:var(--fg2)">Component Flow &amp; 3D Orbit</span>
-      </div>
-      <div class="rv">
-        <h2 class="big">System Pipeline</h2>
-        <div class="vz2 a2" data-p="4"></div>
       </div>
     </div>
   </section>
 
-  <!-- 04 · NEXT CASE STUDY & COLOPHON -->
-  <a class="nx" href="/work/transportsense.html">
-    <div class="nx-in">
-      <div><span class="m">Next case study →</span><b>TransportSense</b></div>
-      <span class="nx-arr" data-mag aria-hidden="true">→</span>
+  <!-- 03 · DARK POSTER SYSTEM ARCHITECTURE (Valley Handoff Curtain + 2D/3D Explorer) -->
+  <section class="pst-sec pst-case-arch pst-theme-dark" id="arch" aria-labelledby="arch-h" style="z-index:3" data-sec="arch" data-name="Pipeline" data-ink="black" data-mode="dark" data-tail="">
+    <div class="pst-ho" data-ho="valley" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
+    <div class="pst-body" data-body="true">
+      <header class="pst-lhead">
+        <p class="pst-mono pst-lnote">03 // Component Flow &amp; Interactive 3D Orbit</p>
+        <h2 class="pst-h2 pst-lh" id="arch-h" style="--em:3.3800" data-head="drift">Pipeline</h2>
+      </header>
+      <div class="vz2 a2" data-p="4"></div>
     </div>
-  </a>
+  </section>
 
-  <footer class="cft">
-    <div class="cft-in m">
-      <span>© 2026 Kavin JS · Engineering Case Studies</span>
-      <span class="cft-links">
-        <a href="/">Home</a>
-        <a href="/#projects">All 08 Projects</a>
-        <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="#top">Back to top ↑</a>
-      </span>
+  <!-- 04 · CLOSING POSTER NEXT-CASE MIRROR (Wave Handoff Curtain + Optical-Inversion Disc!) -->
+  <footer class="pst-sec pst-end pst-theme-light" id="next-case" style="z-index:4" data-sec="end" data-name="Next Case" data-ink="paper" data-mode="light" data-end="true">
+    <div class="pst-ho" data-ho="wave" aria-hidden="true"><i class="pst-ho-p"><i class="pst-ho-s"></i></i></div>
+    <div class="pst-body pst-end-body" data-body="true">
+      <div class="pst-poster is-end" data-poster="end">
+        <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
+        <div class="pst-pink is-a" data-pink="a">
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-end-a" textLength="2689.2" lengthAdjust="spacing">NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —</textPath></text></svg></span>
+          <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All 08 Projects</span></a></p>
+          <p class="pst-pl is-tr">Next Case Study · 07 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Continue Exploring</span></p>
+          <p class="pst-mono pst-pl is-br"><a href="/work/transportsense.html">Open Case ↗</a></p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1256" aria-hidden="true"><span class="pst-sl" style="--em:6.37">TRANSPORTSENSE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:2.275">TRANS</span><span class="pst-sl" style="--em:2.275">SENSE</span></span></p>
+        </div>
+        <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
+        <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-end-b" textLength="2689.2" lengthAdjust="spacing">NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —</textPath></text></svg></span>
+          <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All 08 Projects</span></span></p>
+          <p class="pst-pl is-tr">Next Case Study · 07 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Continue Exploring</span></p>
+          <p class="pst-mono pst-pl is-br">Open Case ↗</p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1256" aria-hidden="true"><span class="pst-sl" style="--em:6.37">TRANSPORTSENSE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:2.275">TRANS</span><span class="pst-sl" style="--em:2.275">SENSE</span></span></p>
+        </div>
+      </div>
+      <div class="pst-colophon">
+        <p>© 2026 Kavin J S</p>
+        <p class="kjs-colo-links">
+          <a href="/work/transportsense.html" class="pst-link">Next: TransportSense ↗</a>
+          <a href="/#projects" class="pst-link">All Projects</a>
+          <a href="#top" class="pst-link">Back to top<span aria-hidden="true"> ↑</span></a>
+        </p>
+      </div>
     </div>
   </footer>
 </main>
+
+<!-- Floating Editorial Chapter Indicator & Quick-Jump Rail -->
+<div class="kjs-chap" id="kjs-chap" aria-label="Section navigator">
+  <button type="button" class="kjs-chap-btn" id="kjs-chap-btn" aria-expanded="false" aria-controls="kjs-chap-rail">
+    <i class="kjs-chap-dot" aria-hidden="true"></i>
+    <span id="kjs-chap-lbl">01 · Overview</span>
+    <span class="kjs-chap-chev" aria-hidden="true">▾</span>
+  </button>
+  <nav class="kjs-chap-rail" id="kjs-chap-rail" aria-label="Quick section jump" hidden>
+    <a href="#overview" data-ch="overview">01 Overview</a>
+    <a href="#lab" data-ch="lab">02 Live Lab</a>
+    <a href="#arch" data-ch="arch">03 Pipeline</a>
+    <a href="#next-case" data-ch="next-case">04 Next Case</a>
+  </nav>
+</div>
 
 <!-- Floating Bottom Social & Theme Control Dock (Synced across all pages!) -->
 <nav aria-label="Social links">
@@ -194,12 +241,12 @@
   </form>
 </aside>
 
-<!-- Brief Version Modal -->
+<!-- Brief Version Dialog -->
 <dialog class="kjs-dlg" id="kjs-brief" aria-labelledby="kjs-brief-h">
   <div class="kjs-dlg-box">
     <div class="kjs-dlg-top">
       <div>
-        <span class="kjs-dlg-kicker">Executive Overview · Kavin JS</span>
+        <span class="kjs-dlg-kicker">Executive Summary · Kavin J S</span>
         <h2 id="kjs-brief-h">Brief Version</h2>
       </div>
       <button type="button" class="kjs-dlg-x" data-brief-close aria-label="Close Brief Version">×</button>
@@ -207,23 +254,23 @@
     <div class="kjs-bento">
       <div class="kjs-bcard">
         <h4>Profile &amp; Availability</h4>
-        <p>3rd-year B.Tech CSE Core @ <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (<strong>8.02 CGPA</strong> · Class of 2028). Open to Software Engineering, AI/ML &amp; Data internships.</p>
+        <p>3rd-year B.Tech CSE student at <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (<strong>8.02 CGPA</strong> · Class of 2028). Seeking Summer 2027 internships in Software Engineering, AI/ML, or Data Systems.</p>
       </div>
       <div class="kjs-bcard">
         <h4>Flagship Engineering Builds</h4>
         <ul>
-          <li><strong>VeriCache:</strong> Zero-LLM verified hybrid semantic caching gateway (FastAPI, Redis, FAISS, spaCy)</li>
-          <li><strong>RagForge:</strong> BM25 + dense RRF hybrid RAG + cross-encoder reranking</li>
-          <li><strong>AIKA:</strong> Multi-tenant FastAPI + pgvector + Argon2id + Redis</li>
+          <li><strong>VeriCache:</strong> Three-stage verified semantic caching gateway for cloud LLMs (FastAPI, Redis, FAISS, spaCy)</li>
+          <li><strong>RagForge:</strong> Hybrid BM25 + dense RRF retrieval with cross-encoder reranking &amp; bootstrap evaluation</li>
+          <li><strong>AIKA:</strong> Multi-tenant FastAPI + pgvector backend with strict tenant isolation &amp; Argon2id auth</li>
         </ul>
       </div>
       <div class="kjs-bcard">
-        <h4>Core Daily Stack</h4>
-        <p>Python, SQL, FastAPI, React, PostgreSQL, Java, C++, Git, Docker, Linux, Hybrid RAG &amp; LLM validation pipelines.</p>
+        <h4>Core Technical Stack</h4>
+        <p>Python, SQL, Java, C++, FastAPI, React, PostgreSQL, Redis, Docker, FAISS, Hybrid RAG, spaCy, Git &amp; Linux.</p>
       </div>
       <div class="kjs-bcard">
         <h4>Leadership &amp; Credentials</h4>
-        <p><strong>PR Lead @ AMCFOSS</strong> (200+ active members) · HackerRank SQL (Advanced) · IBM Generative AI in Action · Amrita DBMS.</p>
+        <p><strong>PR Lead at AMCFOSS</strong> (200+ members · Tantrotsav 2027 outreach) · HackerRank SQL (Advanced) · IBM Generative AI in Action · Amrita DBMS.</p>
       </div>
     </div>
     <div class="kjs-dlg-acts">
@@ -235,14 +282,12 @@
   </div>
 </dialog>
 
-<script src="/assets/js/fluid.js?v=410" defer></script>
-<script src="/assets/js/arch-data.js?v=410" defer></script>
-<script src="/assets/js/arch3d.js?v=410" defer></script>
-<script src="/assets/js/arch2d.js?v=410" defer></script>
-<script src="/assets/js/lab-rec.js?v=410" defer></script>
-<script src="/assets/js/case-fx.js?v=410" defer></script>
-<script src="/assets/js/fx3d.js?v=410" defer></script>
-<script src="/assets/js/fusion.js?v=410" defer></script>
-<script src="/assets/js/poster-engine.js?v=410" defer></script>
+<script src="/assets/js/arch-data.js?v=415" defer></script>
+<script src="/assets/js/arch3d.js?v=415" defer></script>
+<script src="/assets/js/arch2d.js?v=415" defer></script>
+<script src="/assets/js/lab-rec.js?v=415" defer></script>
+<script src="/assets/js/fx3d.js?v=415" defer></script>
+<script src="/assets/js/fusion.js?v=415" defer></script>
+<script src="/assets/js/poster-engine.js?v=415" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v410)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v415)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -27,6 +27,84 @@
     toastEl.classList.add('on');
     clearTimeout(toastT);
     toastT = setTimeout(() => toastEl.classList.remove('on'), 2100);
+  }
+
+
+  /* ---------- Floating Chapter Indicator & Quick-Jump Rail (Home Only) ---------- */
+  (() => {
+    const chap = $('#kjs-chap'), btn = $('#kjs-chap-btn'), rail = $('#kjs-chap-rail'), lbl = $('#kjs-chap-lbl');
+    if (!chap || !btn || !rail || !lbl) return;
+    const CHAPTERS = [
+      { id: 'about',                key: 'about',          label: '01 · About' },
+      { id: 'projects',             key: 'projects',       label: '02 · Projects' },
+      { id: 'pst-s-skills',         key: 'skills',         label: '03 · Skills' },
+      { id: 'pst-s-experience',     key: 'experience',     label: '04 · Experience' },
+      { id: 'pst-s-certifications', key: 'certifications', label: '05 · Certifications' },
+      { id: 'contact',              key: 'contact',        label: '06 · Contact' },
+      { id: 'overview',             key: 'overview',       label: '01 · Overview' },
+      { id: 'lab',                  key: 'lab',            label: '02 · Live Lab' },
+      { id: 'arch',                 key: 'arch',           label: '03 · Pipeline' },
+      { id: 'next-case',            key: 'next-case',      label: '04 · Next Case' }
+    ].map(c => ({ ...c, el: document.getElementById(c.id) })).filter(c => c.el);
+    if (!CHAPTERS.length) return;
+    lbl.textContent = CHAPTERS[0].label;
+
+    function closeRail() {
+      if (rail.hidden) return;
+      rail.classList.remove('open');
+      rail.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (rail.hidden) {
+        closePal(false);
+        rail.hidden = false;
+        requestAnimationFrame(() => rail.classList.add('open'));
+        btn.setAttribute('aria-expanded', 'true');
+      } else closeRail();
+    });
+    rail.querySelectorAll('a').forEach(a => a.addEventListener('click', closeRail));
+    document.addEventListener('pointerdown', e => { if (!rail.hidden && !chap.contains(e.target)) closeRail(); }, { passive: true });
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeRail(); });
+
+    let chQ = 0, lastKey = '';
+    function updateChap() {
+      chQ = 0;
+      const y = scrollY || 0, vh = innerHeight || 800;
+      const show = y > vh * 0.72;
+      chap.classList.toggle('on', show);
+      if (!show) { closeRail(); return; }
+      let cur = CHAPTERS[0];
+      for (const c of CHAPTERS) {
+        const top = c.el.getBoundingClientRect().top;
+        if (top <= vh * 0.42) cur = c;
+      }
+      if (cur && cur.key !== lastKey) {
+        lastKey = cur.key;
+        lbl.textContent = cur.label;
+        rail.querySelectorAll('a').forEach(a => a.classList.toggle('cur', a.dataset.ch === cur.key));
+      }
+    }
+    addEventListener('scroll', () => { if (!chQ) chQ = requestAnimationFrame(updateChap); }, { passive: true });
+    addEventListener('resize', () => { if (!chQ) chQ = requestAnimationFrame(updateChap); }, { passive: true });
+    updateChap();
+  })();
+
+  /* ---------- Subtle Zero-Jitter Magnetic Pull on Primary Poster Pills (Desktop) ---------- */
+  if (FINE && !RM) {
+    $$('.pst-pill:not(.is-ghost)').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        const r = el.getBoundingClientRect();
+        const dx = Math.max(-5, Math.min(5, ((e.clientX - r.left) / r.width - 0.5) * 10));
+        const dy = Math.max(-4, Math.min(4, ((e.clientY - r.top) / r.height - 0.5) * 8));
+        el.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+      }, { passive: true });
+      const clr = () => { el.style.transform = ''; };
+      el.addEventListener('pointerleave', clr);
+      el.addEventListener('pointerdown', clr, { passive: true });
+    });
   }
 
   /* ---------- Scroll Progress Hairline ---------- */
@@ -369,28 +447,9 @@
      3. BRIEF VERSION MODAL (Auto-closes AI Assistant & Palette Menu cleanly!)
      ========================================================================= */
   const briefDlg = $('#kjs-brief');
-  const paperDlg = $('#kjs-paper');
-  function closePaper() {
-    if (!paperDlg) return;
-    if (typeof paperDlg.close === 'function' && paperDlg.open) paperDlg.close();
-    else paperDlg.removeAttribute('open');
-  }
-  function openPaper() {
-    if (!paperDlg) return;
-    closePal(false);
-    closeBrief();
-    if (aiPanel && !aiPanel.hidden) setChat(false);
-    if (typeof paperDlg.showModal === 'function') paperDlg.showModal();
-    else paperDlg.setAttribute('open', '');
-  }
-  $$('[data-paper-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openPaper(); }));
-  $$('[data-paper-close]').forEach(el => el.addEventListener('click', closePaper));
-  if (paperDlg) paperDlg.addEventListener('click', e => { if (e.target === paperDlg) closePaper(); });
-
   function openBrief() {
     if (!briefDlg) return;
     closePal(false);
-    closePaper();
     if (aiPanel && !aiPanel.hidden) setChat(false);
     if (window.closeArch3D) window.closeArch3D();
     if (typeof briefDlg.showModal === 'function') briefDlg.showModal();
@@ -571,10 +630,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=410';
+      s1.src = '/assets/js/arch-data.js?v=415';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=410';
+        s2.src = '/assets/js/arch3d.js?v=415';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -595,7 +654,6 @@
     if (open) {
       closePal(false);
       closeBrief();
-      closePaper();
       if (window.closeArch3D) window.closeArch3D();
       aiPanel.hidden = false;
       requestAnimationFrame(() => aiPanel.classList.add('open'));
@@ -612,20 +670,23 @@
 
   function replyTo(q) {
     const s = q.toLowerCase();
-    if (/stack|skill|lang|tech|tool|python|fastapi|react|sql/.test(s)) {
-      return 'Kavin\'s core daily stack is <strong>Python, SQL, FastAPI, React, JavaScript, PostgreSQL, Git &amp; Linux</strong>, backed by Java, C++, C, Haskell, Hybrid RAG, LLM integration, and Computer Vision. Jump to <a href="/#pst-s-skills">Skills</a> (or try the Physics Ball Pit!).';
+    if (/vericache|semantic cach|cache|cloud/.test(s)) {
+      return '<strong>VeriCache</strong> is Kavin’s active cloud systems project: a zero-LLM verified semantic caching gateway combining Redis L1 exact hashing (~3 ms), FAISS L2 dense vector search, and a CPU-only L2.5 entity, number, and negation guard. Try the live simulator at <a href="/work/vericache.html">VeriCache Lab →</a>.';
     }
-    if (/open|avail|hire|intern|work|job|chennai|role/.test(s)) {
-      return 'Yes — Kavin is open to <strong>Software Engineering, AI/ML &amp; Data internships</strong> (6th-semester B.Tech CSE at Amrita Vishwa Vidyapeetham, Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or grab his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
+    if (/stack|skill|lang|tech|tool|python|fastapi|react|sql|docker|redis/.test(s)) {
+      return 'Kavin’s core stack spans <strong>Python, SQL, Java, C++, FastAPI, React, PostgreSQL, Redis, Docker, FAISS, Hybrid RAG, spaCy, Git &amp; Linux</strong>—24 core skills across four tracks. Jump to <a href="/#pst-s-skills">Skills</a> (or open the Physics Ball Pit).';
     }
-    if (/impress|best|top|project|ragforge|aika|stylemind|ble|research|vericache|lab/.test(s)) {
-      return 'His flagship systems are <strong>RagForge</strong> (BM25 + dense RRF hybrid retrieval &amp; cross-encoder reranking — <a href="/work/ragforge.html">Open Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Open Lab →</a>), <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe), and his active cloud project <strong>VeriCache</strong> (zero-LLM verified hybrid semantic caching gateway using FastAPI, Redis, FAISS &amp; spaCy).';
+    if (/open|avail|hire|intern|work|job|chennai|role|summer/.test(s)) {
+      return 'Yes — Kavin is open to <strong>Summer 2027 internships in Software Engineering, AI/ML &amp; Data Systems</strong> (6th-semester B.Tech CSE at Amrita Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or open his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
+    }
+    if (/impress|best|top|project|ragforge|aika|stylemind|ble|voice|haskell|lab/.test(s)) {
+      return 'His flagship builds are <strong>VeriCache</strong> (verified semantic caching gateway — <a href="/work/vericache.html">Lab →</a>), <strong>RagForge</strong> (BM25 + dense RRF retrieval &amp; reranking — <a href="/work/ragforge.html">Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Lab →</a>), and <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe — <a href="/work/stylemind.html">Lab →</a>).';
     }
     if (/edu|college|amrita|cgpa|gpa|degree/.test(s)) {
-      return 'B.Tech in Computer Science &amp; Engineering at <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (Aug 2024 – May 2028) with an <strong>8.02 CGPA</strong> across DSA, OS, DBMS, Computer Architecture, OOP, and Networks.';
+      return 'B.Tech in Computer Science &amp; Engineering at <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (Aug 2024 – May 2028) with an <strong>8.02 CGPA</strong> across DSA, OS, DBMS, Computer Architecture, OOP, and Computer Networks.';
     }
-    if (/club|amcfoss|lead|pr|sponsor|community/.test(s)) {
-      return 'Kavin is <strong>Public Relations Lead at AMCFOSS</strong>, Amrita\'s 200+ member Free &amp; Open Source Software club, leading corporate sponsorships, outreach, and campus dev events.';
+    if (/club|amcfoss|lead|pr|sponsor|tantrotsav|community/.test(s)) {
+      return 'Kavin serves as <strong>Public Relations Lead at AMCFOSS</strong>, Amrita’s 200+ member open-source club, directing corporate sponsorships, speaker outreach, and workshops for Tantrotsav 2027.';
     }
     if (/cert|hackerrank|ibm|dbms/.test(s)) {
       return 'Verified credentials: <strong>HackerRank SQL (Advanced)</strong>, <strong>IBM Generative AI in Action</strong>, and <strong>Amrita Database Management Systems (DBMS)</strong>.';
@@ -633,7 +694,7 @@
     if (/resume|cv|contact|email|github|linkedin|leetcode/.test(s)) {
       return 'Email: <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> · Resume: <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">KavinJS_Resume.pdf ↗</a> · GitHub: <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">@Kavin-JS ↗</a> · LinkedIn: <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">in/kavinjs ↗</a>.';
     }
-    return 'Ask me about Kavin\'s <strong>projects</strong> (RagForge, AIKA, StyleMind AI, BLE Presence, VeriCache), <strong>tech stack</strong>, <strong>Amrita CSE (8.02 CGPA)</strong>, <strong>AMCFOSS leadership</strong>, <strong>certifications</strong>, or <strong>internship availability</strong>.';
+    return 'Ask me about Kavin’s <strong>projects</strong> (<a href="/work/vericache.html">VeriCache</a>, <a href="/work/ragforge.html">RagForge</a>, <a href="/work/aika.html">AIKA</a>, <a href="/work/stylemind.html">StyleMind AI</a>), <strong>tech stack</strong>, <strong>Amrita CSE (8.02 CGPA)</strong>, <strong>AMCFOSS leadership</strong>, <strong>certifications</strong>, or <strong>internship availability</strong>.';
   }
 
   function pushMsg(txt) {
