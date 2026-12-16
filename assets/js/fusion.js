@@ -1,4 +1,4 @@
-/* Kavin JS · KJS × Poster Fusion Interactive Layer (v406)
+/* Kavin JS · KJS × Poster Fusion Interactive Layer (v407)
    4 Curated Themes + Clear Water-Glass Break + Polarity Flip + Calligraphic Signature
    + Brief Version Modal + Skills Physics Ball Pit + On-Demand 3D Orbit + Live GitHub + AI Assistant. */
 (() => {
@@ -58,7 +58,7 @@
     }
     addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
-      const inOverlay = !!(e.target && e.target.closest && e.target.closest('.kjs-ai-panel, .kjs-dlg, .kjs-pal-menu, .a3-modal'));
+      const inOverlay = !!(e.target && e.target.closest && e.target.closest('.kjs-ai-panel, .kjs-dlg, .kjs-pal-menu, .a3-modal, .kjs-lan-card'));
       if (inOverlay) {
         if (vis) { vis = false; cur.classList.remove('on'); }
         return;
@@ -570,10 +570,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=406';
+      s1.src = '/assets/js/arch-data.js?v=407';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=406';
+        s2.src = '/assets/js/arch3d.js?v=407';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };

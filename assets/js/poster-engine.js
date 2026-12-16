@@ -1,4 +1,4 @@
-/* Kavin JS · Exact Poster Scroll & Optical-Inversion Engine (Vanilla JS Port · v406)
+/* Kavin JS · Exact Poster Scroll & Optical-Inversion Engine (Vanilla JS Port · v407)
    Drives hero disc expansion, bio word reveal, all 6 project deck transitions (iris/sweep/screen/rise/behind/register),
    6 geometric section handoffs, gliding Skills band, rolling Experience year reel, Activity odometer, and punched Cert tickets. */
 (() => {

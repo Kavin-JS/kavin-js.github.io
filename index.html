@@ -12,9 +12,9 @@
 <meta property="og:description" content="Full-stack FastAPI &amp; React engineering, Hybrid RAG pipelines, and 8 interactive browser labs &amp; cloud caching systems.">
 <meta property="og:url" content="https://kavinjs.me/">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=406">
-<link rel="icon" href="/favicon.ico?v=406" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=406">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=407">
+<link rel="icon" href="/favicon.ico?v=407" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=407">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/fusion.css?v=406">
+<link rel="stylesheet" href="assets/css/fusion.css?v=407">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -128,7 +128,44 @@
           <a href="https://leetcode.com/u/KavinJS" target="_blank" rel="noopener noreferrer" class="pst-pill is-ghost">LeetCode<span aria-hidden="true"> ↗</span></a>
         </p>
       </div>
-      <span class="pst-avatar"><picture><source srcset="assets/img/profile-640.webp" type="image/webp"><img src="assets/img/profile-640.jpg" alt="Kavin JS" width="200" height="200" style="filter:url(#pst-tone)"></picture></span>
+      <div class="kjs-lan-stage" id="kjs-lanyard" aria-label="Interactive hanging ID badge for Kavin JS">
+        <canvas class="kjs-lan-cv" id="kjs-lan-cv" aria-hidden="true"></canvas>
+        <div class="kjs-lan-card" id="kjs-lan-card" role="button" tabindex="0" aria-pressed="false" aria-label="Kavin JS ID badge — drag to swing or click to flip">
+          <div class="kjs-lan-3d" id="kjs-lan-3d">
+            <div class="kjs-lan-face kjs-lan-front">
+              <span class="kjs-lan-slot" aria-hidden="true"></span>
+              <span class="kjs-lan-glare" id="kjs-lan-glare" aria-hidden="true"></span>
+              <div class="kjs-lan-hd"><span><i aria-hidden="true"></i>PASS // 26</span><span>@KAVIN-JS</span></div>
+              <div class="kjs-lan-photo">
+                <picture>
+                  <source srcset="assets/img/profile-640.webp" type="image/webp">
+                  <img src="assets/img/profile-640.jpg" alt="Portrait of Kavin JS" width="320" height="320" decoding="async">
+                </picture>
+              </div>
+              <div class="kjs-lan-id">
+                <span class="kjs-lan-name">Kavin JS</span>
+                <span class="kjs-lan-role">Software &amp; AI Engineer</span>
+              </div>
+              <div class="kjs-lan-ft"><span>Amrita CSE</span><span>Chennai · IN</span></div>
+            </div>
+            <div class="kjs-lan-face kjs-lan-back">
+              <span class="kjs-lan-slot" aria-hidden="true"></span>
+              <div class="kjs-lan-hd"><span><i aria-hidden="true"></i>ID · KJS-28</span><span>VERIFIED</span></div>
+              <div class="kjs-lan-bmeta">
+                <div><span>Academics</span><strong>B.Tech CSE · 8.02 CGPA</strong></div>
+                <div><span>Leadership</span><strong>PR Lead · AMCFOSS (200+)</strong></div>
+                <div><span>Core Stack</span><strong>Python · FastAPI · React · RAG</strong></div>
+                <div><span>Direct</span><strong>kavinjs.dev@gmail.com</strong></div>
+              </div>
+              <div>
+                <div class="kjs-lan-bars" aria-hidden="true"><i style="--w:2"></i><i style="--w:1"></i><i style="--w:3"></i><i style="--w:1"></i><i style="--w:2"></i><i style="--w:4"></i><i style="--w:1"></i><i style="--w:2"></i><i style="--w:1"></i><i style="--w:3"></i><i style="--w:2"></i><i style="--w:1"></i><i style="--w:3"></i><i style="--w:1"></i><i style="--w:2"></i></div>
+                <div class="kjs-lan-ft"><span>Click to flip</span><span>↻ Front</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="kjs-lan-hint" aria-hidden="true">Drag to swing · Click to flip</span>
+      </div>
     </div>
   </section>
 
@@ -468,7 +505,8 @@
   </div>
 </dialog>
 
-<script src="assets/js/poster-engine.js?v=406" defer></script>
-<script src="assets/js/fusion.js?v=406" defer></script>
+<script src="assets/js/poster-engine.js?v=407" defer></script>
+<script src="assets/js/fusion.js?v=407" defer></script>
+<script src="assets/js/lanyard.js?v=407" defer></script>
 </body>
 </html>

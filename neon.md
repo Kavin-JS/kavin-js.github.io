@@ -1,4 +1,10 @@
-## Current Release — `KJS_Fusion` (`v58` · `?v=406` / `kjs-fusion-v406`) — Full Subpage Unification (All 8 Labs + 404 + Shonowear)
+## Current Release — `KJS_Fusion` (`v59` · `?v=407` / `kjs-fusion-v407`) — Interactive Physics Lanyard ID Card in About
+* **Replaced static portrait in `#about` with React Bits-style Interactive Physics Lanyard (`assets/js/lanyard.js`, `assets/css/fusion.css`, `index.html`):** Built a zero-dependency 9-node Verlet fabric strap + coupled 3D rigid-body ID badge hanging from the top of `#about`—featuring grab/drag/toss physics (with corner-torque rotation & dynamic laminated glare), click/tap 180° 3D spring flip revealing verified credentials & barcode on the back, scroll-into-view drop impulse, full 4-theme + polarity adaptation, touch-scroll safety (`touch-action: pan-y` on stage, `none` on card), and `0%` idle CPU auto-sleep.
+* **Cache & cursor sync:** Added `/assets/js/lanyard.js?v=407` to `sw.js` (`kjs-fusion-v407`), hid the custom ring cursor over `.kjs-lan-card` for clean grab feedback, and bumped all pages to `?v=407`.
+
+---
+
+## Previous Release — `KJS_Fusion` (`v58` · `?v=406` / `kjs-fusion-v406`) — Full Subpage Unification (All 8 Labs + 404 + Shonowear)
 * **Unified EVERY redirected page onto the Poster × KJS_Fusion design & animation engine (`assets/css/case-fusion.css`, `assets/js/fusion.js`, all 8 `work/*.html`, `404.html`, `shonowear/index.html`):**
   * Rebuilt all 7 existing case studies (`ragforge`, `aika`, `stylemind`, `voice`, `recommender`, `transportsense`, `ble`) and created a brand-new **`/work/vericache.html`** + `assets/js/lab-vericache.js` interactive **L1 Redis → L2 FAISS → L2.5 Zero-LLM Semantic Cache Gate Simulator** (plus VeriCache node graph at `ARCH_DATA[7]`).
   * Every case study now shares the exact `.pst-bezel` frame, dual-layer circular optical-inversion Hero with rotating SVG stack ring, word-by-word Overview statement reveal, `shear` / `valley` / `wave` geometric section handoffs, inertial wheel scroll, custom ring cursor, Brief Version modal, Theme-Adaptive AI Assistant, and the 4-theme glowing-dot switcher with Clear Water-Glass Break & `◐` Polarity Flip synced via `localStorage`.

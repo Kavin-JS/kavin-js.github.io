@@ -482,3 +482,143 @@ dialog.kjs-dlg::backdrop{background:rgba(8,10,16,.78);animation:kjsFadeIn .22s e
   .pst-chead .pst-pindex{gap:4px 20px}
   .pst-chead .pst-pindex-a{padding:7px 0;font-size:16px}
 }
+
+
+/* ---------- 8. Interactive Physics Lanyard ID Card in #about (React Bits-style) ---------- */
+.kjs-lan-stage{
+  position:relative;
+  flex:none;
+  width:clamp(270px,28vw,376px);
+  height:clamp(470px,58vh,560px);
+  align-self:flex-start;
+  margin-top:calc(-1 * (var(--ft) + 15vh));
+  touch-action:pan-y;
+  user-select:none;
+  perspective:1100px;
+}
+.kjs-lan-cv{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  pointer-events:none;z-index:2;
+}
+.kjs-lan-card{
+  position:absolute;top:0;left:0;z-index:3;
+  width:clamp(206px,17.5vw,238px);
+  height:clamp(298px,25.5vw,342px);
+  transform-origin:50% 10px;
+  cursor:grab;
+  touch-action:none;
+  will-change:transform;
+  outline:none;
+}
+.kjs-lan-card.is-grab{cursor:grabbing}
+.kjs-lan-card:focus-visible .kjs-lan-face{outline:3px solid var(--acc);outline-offset:4px}
+
+.kjs-lan-3d{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.kjs-lan-face{
+  position:absolute;inset:0;
+  border-radius:18px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;
+  padding:26px 16px 15px;
+  overflow:hidden;
+  background:var(--k-lt-bg);
+  color:var(--k-lt-fg);
+  border:1.5px solid rgba(17,17,17,.22);
+  box-shadow:0 26px 52px -18px rgba(0,0,0,.62),0 2px 0 rgba(255,255,255,.35) inset;
+}
+[data-pal="titanium"] .kjs-lan-face{
+  background:#111c33;color:#e2e8f0;border-color:rgba(56,189,248,.42);
+  box-shadow:0 26px 56px -18px rgba(0,0,0,.78),0 1px 0 rgba(56,189,248,.22) inset;
+}
+[data-pal="swiss"] .kjs-lan-face{
+  background:#fbf9f4;color:#111111;border-color:rgba(190,18,60,.4);
+}
+[data-pal="cadmium"] .kjs-lan-face{
+  background:#101624;color:#f8fafc;border-color:rgba(245,158,11,.5);
+  box-shadow:0 26px 56px -18px rgba(0,0,0,.8),0 1px 0 rgba(245,158,11,.25) inset;
+}
+[data-invert="1"] .kjs-lan-face{
+  background:var(--k-dk-bg);color:var(--k-dk-fg);border-color:rgba(244,242,238,.28);
+}
+
+/* Punched lanyard slot cutout at top center of badge */
+.kjs-lan-slot{
+  position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:42px;height:8px;border-radius:999px;
+  background:var(--bg);
+  border:1.5px solid rgba(128,128,128,.38);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.35);
+  z-index:4;
+}
+
+/* Specular laminated sheen */
+.kjs-lan-glare{
+  position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:inherit;
+}
+
+.kjs-lan-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:9px;margin-bottom:11px;
+  border-bottom:1px solid rgba(128,128,128,.24);
+  font:600 9.5px/1 var(--pst-mono);letter-spacing:.09em;text-transform:uppercase;
+  opacity:.82;
+}
+.kjs-lan-hd i{
+  width:6px;height:6px;border-radius:50%;background:var(--k-accent);display:inline-block;margin-right:5px;vertical-align:middle;
+}
+[data-pal="poster"] .kjs-lan-hd i{background:currentColor}
+
+.kjs-lan-photo{
+  position:relative;flex:1;min-height:0;border-radius:11px;overflow:hidden;
+  border:1px solid rgba(128,128,128,.24);background:#1b1b1d;
+}
+.kjs-lan-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;
+  pointer-events:none;
+}
+
+.kjs-lan-id{padding-top:11px}
+.kjs-lan-name{
+  display:block;font-family:var(--pst-font);font-variation-settings:"wdth" 75;
+  font-weight:900;font-size:27px;line-height:.88;letter-spacing:-.01em;text-transform:uppercase;
+}
+.kjs-lan-role{
+  display:block;margin-top:4px;
+  font:600 9.5px/1.2 var(--pst-mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--k-acc-l);
+}
+[data-pal="titanium"] .kjs-lan-role,[data-pal="cadmium"] .kjs-lan-role,[data-invert="1"] .kjs-lan-role{color:var(--k-acc-d)}
+
+.kjs-lan-ft{
+  margin-top:10px;padding-top:8px;border-top:1px solid rgba(128,128,128,.22);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font:600 9px/1 var(--pst-mono);letter-spacing:.07em;text-transform:uppercase;opacity:.7;
+}
+
+/* Back face of badge */
+.kjs-lan-back{transform:rotateY(180deg);justify-content:space-between}
+.kjs-lan-bmeta{display:flex;flex-direction:column;gap:9px;margin:4px 0}
+.kjs-lan-bmeta div{padding-bottom:7px;border-bottom:1px solid rgba(128,128,128,.18)}
+.kjs-lan-bmeta span{display:block;font:600 8.5px/1 var(--pst-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.62;margin-bottom:3px}
+.kjs-lan-bmeta strong{display:block;font:650 12.5px/1.25 var(--pst-font)}
+.kjs-lan-bars{display:flex;align-items:stretch;gap:2px;height:28px;opacity:.72;margin-top:6px}
+.kjs-lan-bars i{background:currentColor;border-radius:1px;flex:var(--w,1)}
+
+.kjs-lan-hint{
+  position:absolute;left:50%;bottom:2px;transform:translateX(-50%);
+  font:600 10px/1 var(--pst-mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg2);opacity:.66;white-space:nowrap;pointer-events:none;
+}
+
+@media(max-width:760px){
+  .kjs-lan-stage{
+    width:100%;height:420px;margin-top:10px;
+    border-top:1px solid var(--rule);
+  }
+  .kjs-lan-card{width:204px;height:294px}
+}
