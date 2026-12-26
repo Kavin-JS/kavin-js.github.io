@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BLE Classroom Presence · Case study · Kavin JS</title>
-<meta name="description" content="BLE Classroom Presence: three-node ESP32 indoor presence verification fusing noisy BLE RSSI over Wi-Fi with median smoothing.">
+<meta name="description" content="BLE Classroom Presence: two ESP32 nodes and a Flask server that check attendance across the whole class with simple rules.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://kavinjs.me/work/ble.html">
 <meta property="og:title" content="BLE Classroom Presence · Kavin JS">
-<meta property="og:description" content="BLE Classroom Presence: three-node ESP32 indoor presence verification fusing noisy BLE RSSI over Wi-Fi with median smoothing.">
+<meta property="og:description" content="BLE Classroom Presence: two ESP32 nodes and a Flask server that check attendance across the whole class with simple rules.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=415">
-<link rel="icon" href="/favicon.ico?v=415" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=415">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=416">
+<link rel="icon" href="/favicon.ico?v=416" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=416">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=415">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=415">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=416">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=416">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -36,19 +36,19 @@
       <div class="pst-poster is-hero" data-poster="hero">
         <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
         <div class="pst-pink is-a" data-pink="a">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —</textPath></text></svg></span>
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All Projects</span></a></p>
           <p class="pst-pl is-tr">Case Study 08 / 08</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">ESP32 · C++ · BLE RSSI</span></p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">ESP32 · C++ · Flask</span></p>
           <p class="pst-mono pst-pl is-br"><a href="#lab">Live Lab ↓</a></p>
           <h1 class="pst-pname" id="pst-name"><span class="pst-sr">BLE Classroom Presence</span><span class="pst-stack is-d" style="--k:0.1566" aria-hidden="true"><span class="pst-sl" style="--em:5.11">BLE PRESENCE</span></span><span class="pst-stack is-m" style="--k:0.4396" aria-hidden="true"><span class="pst-sl" style="--em:1.19">BLE</span><span class="pst-sl" style="--em:3.64">PRESENCE</span></span></h1>
         </div>
         <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
         <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —  3-NODE ESP32 IOT SYSTEM  —</textPath></text></svg></span>
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —  2-NODE ESP32 IOT SYSTEM  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All Projects</span></span></p>
           <p class="pst-pl is-tr">Case Study 08 / 08</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">ESP32 · C++ · BLE RSSI</span></p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">ESP32 · C++ · Flask</span></p>
           <p class="pst-mono pst-pl is-br">Live Lab ↓</p>
           <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1566" aria-hidden="true"><span class="pst-sl" style="--em:5.11">BLE PRESENCE</span></span><span class="pst-stack is-m" style="--k:0.4396" aria-hidden="true"><span class="pst-sl" style="--em:1.19">BLE</span><span class="pst-sl" style="--em:3.64">PRESENCE</span></span></p>
         </div>
@@ -60,7 +60,7 @@
       <div class="pst-case-ov-top">
         <div>
           <p class="pst-mono pst-lnote">01 // Overview · Embedded IoT Build · 2025</p>
-          <p class="pst-case-sub">Three-node ESP32 classroom presence system fusing noisy BLE RSSI over Wi-Fi with median smoothing and rule checks.</p>
+          <p class="pst-case-sub">Classroom attendance from two ESP32 nodes and a Flask server, decided by readable rules over the whole class.</p>
         </div>
         <div class="pst-case-acts">
           <a href="#lab" class="pst-pill">Launch Live Lab<span aria-hidden="true"> ↓</span></a>
@@ -70,25 +70,25 @@
       </div>
 
       <p class="pst-bio-t" data-lines="true">
-        <span class="pst-sr">Indoor 2.4 GHz Bluetooth signals swing wildly as people walk through a room, making single-sensor attendance unreliable. By triangulating three ESP32 receivers over Wi-Fi, filtering bursts through a 10-sample median window, and requiring multi-node consensus, the collector isolates true classroom presence from hallway drift.</span>
-        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">Indoor</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">2.4</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">GHz</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Bluetooth</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">signals</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">swing</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">wildly</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">as</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">people</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">walk</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">through</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">room,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">making</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">single-sensor</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">attendance</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">unreliable.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">By</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">triangulating</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">three</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">ESP32</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">receivers</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">over</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Wi-Fi,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">filtering</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">bursts</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">through</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">10-sample</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">median</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">window,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">requiring</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">multi-node</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">consensus,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">collector</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">isolates</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">true</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">classroom</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">presence</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">from</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">hallway</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">drift.</span></span></span>
+        <span class="pst-sr">A single sign-in at the start of class says nothing about who stayed. Two ESP32 nodes listen for registered phones and report to a Flask server, which checks every 10 seconds that both nodes still hear each phone, and decides attendance from the whole class.</span>
+        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">A</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">single</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">sign-in</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">at</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">start</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">of</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">class</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">says</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">nothing</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">about</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">who</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">stayed.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Two</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">ESP32</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">nodes</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">listen</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">for</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">registered</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">phones</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">report</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">to</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Flask</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">server,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">which</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">checks</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">every</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">10</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">seconds</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">that</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">both</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">nodes</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">still</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">hear</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">each</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">phone,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">decides</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">attendance</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">from</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">whole</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">class.</span></span></span>
       </p>
 
-      <dl class="pst-case-meta"><div><dt>Role</dt><dd>Embedded &amp; Signal Processing</dd></div><div><dt>Stack</dt><dd>ESP32 · C++ · BLE RSSI · Wi-Fi</dd></div><div><dt>Status</dt><dd>3-Node Prototype · 2025</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+      <dl class="pst-case-meta"><div><dt>Role</dt><dd>Embedded &amp; Rule-Based Verification</dd></div><div><dt>Stack</dt><dd>ESP32 · C++ · BLE · Flask</dd></div><div><dt>Status</dt><dd>2-Node Prototype · 2025</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/BLE-Classroom-Presence" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
 
       <div class="cs-bar">
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Multiple vantage points</h3><p>Several ESP32 nodes hear the same device, so no single noisy reading decides the result.</p></div><div data-spot="" data-tilt="4"><h3>RSSI as evidence</h3><p>Signal strength is noisy, so it is treated as evidence to combine, not as a precise distance.</p></div><div data-spot="" data-tilt="4"><h3>Wi-Fi reporting</h3><p>Nodes send their readings to a collector over Wi-Fi.</p></div><div data-spot="" data-tilt="4"><h3>Rule-based checks</h3><p>Explicit rules turn smoothed readings into a present / not-present verdict you can inspect and tune.</p></div></div>
+      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Two nodes must agree</h3><p>A phone counts as in range only when both nodes have heard it at least 3 times in the last 30 seconds.</p></div><div data-spot="" data-tilt="4"><h3>Presence over the whole class</h3><p>A check runs every 10 seconds. A student needs to be in range for at least 75% of the counted checks.</p></div><div data-spot="" data-tilt="4"><h3>Signal strength is shown, not trusted</h3><p>RSSI is too noisy to act as a distance, so it appears on the dashboard but never decides the result.</p></div><div data-spot="" data-tilt="4"><h3>Rules you can read</h3><p>There is no ML. Every verdict comes with a stored reason, and the policy values sit together at the top of the server file.</p></div></div>
       
 
 
-<div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>Human bodies attenuating 2.4 GHz BLE</h3><p>Students walking between a phone and an ESP32 node caused 10–15 dB RSSI drops; switching from raw readings to a 10-sample median window stabilized verdicts.</p></div><div data-spot="" data-tilt="4"><h3>Corridor false positives</h3><p>A student standing right outside the classroom wall occasionally tripped a single node; requiring ≥ 2 strong nodes plus 8/10 consistent window checks cut false accepts sharply.</p></div><div data-spot="" data-tilt="4"><h3>Clock skew across Wi-Fi nodes</h3><p>Unsynchronized ESP32 timestamps misaligned trilateration packets until collector-side arrival bucketing was added.</p></div><div data-spot="" data-tilt="4"><h3>Path-loss exponent drift</h3><p>Textbook free-space n=2.0 overestimated indoor distances; empirical classroom calibration around n≈2.4 tightened position error.</p></div></div>
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>Marked present, then walked out</h3><p>The first version recorded attendance once. It now follows presence for the whole class, so leaving partway counts as absent.</p></div><div data-spot="" data-tilt="4"><h3>Congested campus Wi-Fi</h3><p>Round trips ranged from 20 ms to over 6,600 ms, with up to about 40% loss in some samples. Longer timeouts and disabled modem sleep made the nodes tolerate it.</p></div><div data-spot="" data-tilt="4"><h3>Node failures looked like absences</h3><p>If a node stops sending heartbeats, checks pause for everyone, so a network fault never counts against a student.</p></div></div>
       
 
 
-<div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Kalman filter smoothing</h3><p>Replace median-only filtering with a lightweight 1D Kalman filter per node for faster entry/exit responsiveness.</p></div><div data-spot="" data-tilt="4"><h3>ESP-NOW fallback transport</h3><p>Relay node telemetry over ESP-NOW when campus Wi-Fi APs throttle or drop connections.</p></div><div data-spot="" data-tilt="4"><h3>Live room heatmap dashboard</h3><p>Stream collector verdicts over WebSockets into a live classroom floorplan UI.</p></div></div>
+<div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Verify the person, not just the phone</h3><p>A student can still hand a phone to a friend. A second factor would close that gap.</p></div><div data-spot="" data-tilt="4"><h3>Keep advertising with the screen locked</h3><p>Some Android phones stop advertising when locked, which looks like leaving. A dedicated app could avoid it.</p></div></div>
     
     
       
@@ -103,7 +103,7 @@
         <p class="pst-mono pst-lnote">02 // Interactive Browser Lab · Runs 100% client-side</p>
         <h2 class="pst-h2 pst-lh" id="lab-h" style="--em:3.2500" data-head="foot">Live Lab</h2>
       </header>
-      <p class="lab-sub"><strong>RSSI Trilateration Lab:</strong> Drag the BLE device across the classroom and into the corridor, dial up signal noise σ or path-loss exponent n, and inspect how 10-sample median smoothing and multi-node rules stabilize the room verdict.</p>
+      <p class="lab-sub"><strong>BLE Signal Lab:</strong> A three-node simulation of why signal strength is hard to use for location. Drag the device around the room, raise the noise, and watch the estimate drift. The real system uses two nodes and detection counts, not distance.</p>
       <div class="lab">
         <div class="lab-badge-row">
           <span class="m" style="color:var(--mut)">Interactive Simulation Workbench</span>
@@ -139,8 +139,8 @@
           <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All 08 Projects</span></a></p>
           <p class="pst-pl is-tr">Next Case Study · 01 / 08</p>
           <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Continue Exploring</span></p>
-          <p class="pst-mono pst-pl is-br"><a href="/work/vericache.html">Open Case ↗</a></p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.2041" aria-hidden="true"><span class="pst-sl" style="--em:3.92">VERICACHE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:1.645">VERI</span><span class="pst-sl" style="--em:2.275">CACHE</span></span></p>
+          <p class="pst-mono pst-pl is-br"><a href="/work/ragforge.html">Open Case ↗</a></p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.2198" aria-hidden="true"><span class="pst-sl" style="--em:3.64">RAGFORGE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:1.5">RAG</span><span class="pst-sl" style="--em:2.275">FORGE</span></span></p>
         </div>
         <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
         <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
@@ -149,13 +149,13 @@
           <p class="pst-pl is-tr">Next Case Study · 01 / 08</p>
           <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Continue Exploring</span></p>
           <p class="pst-mono pst-pl is-br">Open Case ↗</p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.2041" aria-hidden="true"><span class="pst-sl" style="--em:3.92">VERICACHE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:1.645">VERI</span><span class="pst-sl" style="--em:2.275">CACHE</span></span></p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.2198" aria-hidden="true"><span class="pst-sl" style="--em:3.64">RAGFORGE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:1.5">RAG</span><span class="pst-sl" style="--em:2.275">FORGE</span></span></p>
         </div>
       </div>
       <div class="pst-colophon">
         <p>© 2026 Kavin J S</p>
         <p class="kjs-colo-links">
-          <a href="/work/vericache.html" class="pst-link">Next: VeriCache ↗</a>
+          <a href="/work/ragforge.html" class="pst-link">Next: RagForge ↗</a>
           <a href="/#projects" class="pst-link">All Projects</a>
           <a href="#top" class="pst-link">Back to top<span aria-hidden="true"> ↑</span></a>
         </p>
@@ -214,14 +214,14 @@
 </nav>
 
 <!-- Floating Sparkle Orb & Theme-Adaptive AI Assistant -->
-<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open chat with Kavin JS AI Assistant" aria-expanded="false" aria-controls="kjs-ai-panel" title="Chat with Kavin JS">
+<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open quick answers about Kavin" aria-expanded="false" aria-controls="kjs-ai-panel" title="Quick answers">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
 </button>
 
-<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Chat with Kavin JS" hidden>
+<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Quick answers about Kavin" hidden>
   <header class="kjs-ai-hd">
     <span class="kjs-ai-av-wrap"><img class="kjs-ai-av" src="/assets/img/profile-640.jpg" alt="Kavin JS"><i class="kjs-ai-av-dot" aria-hidden="true"></i></span>
-    <div><b>Kavin JS</b><span>AI Assistant · Online</span></div>
+    <div><b>Kavin JS</b><span>Quick answers · Preset replies</span></div>
     <button type="button" class="kjs-ai-close" id="kjs-ai-close" aria-label="Close chat">×</button>
   </header>
   <div class="kjs-ai-body" id="kjs-ai-body">
@@ -258,9 +258,9 @@
       <div class="kjs-bcard">
         <h4>Flagship Engineering Builds</h4>
         <ul>
-          <li><strong>VeriCache:</strong> Three-stage verified semantic caching gateway for cloud LLMs (FastAPI, Redis, FAISS, spaCy)</li>
-          <li><strong>RagForge:</strong> Hybrid BM25 + dense RRF retrieval with cross-encoder reranking &amp; bootstrap evaluation</li>
-          <li><strong>AIKA:</strong> Multi-tenant FastAPI + pgvector backend with strict tenant isolation &amp; Argon2id auth</li>
+          <li><strong>RagForge:</strong> Hybrid keyword and vector retrieval with cross-encoder reranking and a 200-query test set</li>
+          <li><strong>Recommender compression:</strong> 75% fewer dense FLOPs for 0.010 lower hit rate, on synthetic data over 3 seeds</li>
+          <li><strong>AIKA:</strong> Multi-tenant FastAPI backend with owner-scoped data and Argon2id sign-in (in development)</li>
         </ul>
       </div>
       <div class="kjs-bcard">
@@ -281,12 +281,12 @@
   </div>
 </dialog>
 
-<script src="/assets/js/arch-data.js?v=415" defer></script>
-<script src="/assets/js/arch3d.js?v=415" defer></script>
-<script src="/assets/js/arch2d.js?v=415" defer></script>
-<script src="/assets/js/lab-ble.js?v=415" defer></script>
-<script src="/assets/js/fx3d.js?v=415" defer></script>
-<script src="/assets/js/fusion.js?v=415" defer></script>
-<script src="/assets/js/poster-engine.js?v=415" defer></script>
+<script src="/assets/js/arch-data.js?v=416" defer></script>
+<script src="/assets/js/arch3d.js?v=416" defer></script>
+<script src="/assets/js/arch2d.js?v=416" defer></script>
+<script src="/assets/js/lab-ble.js?v=416" defer></script>
+<script src="/assets/js/fx3d.js?v=416" defer></script>
+<script src="/assets/js/fusion.js?v=416" defer></script>
+<script src="/assets/js/poster-engine.js?v=416" defer></script>
 </body>
 </html>

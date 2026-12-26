@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Real-Time Recommender · Case study · Kavin JS</title>
-<meta name="description" content="Real-Time Recommender: neural user-item embeddings paired with diversity and popularity re-ranking per request.">
+<meta name="description" content="Compressing a sequential recommender under a fixed quality budget: 75% fewer dense FLOPs, measured over 3 seeds on synthetic data.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://kavinjs.me/work/recommender.html">
 <meta property="og:title" content="Real-Time Recommender · Kavin JS">
-<meta property="og:description" content="Real-Time Recommender: neural user-item embeddings paired with diversity and popularity re-ranking per request.">
+<meta property="og:description" content="Compressing a sequential recommender under a fixed quality budget: 75% fewer dense FLOPs, measured over 3 seeds on synthetic data.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=415">
-<link rel="icon" href="/favicon.ico?v=415" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=415">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=416">
+<link rel="icon" href="/favicon.ico?v=416" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=416">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=415">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=415">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=416">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=416">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -36,21 +36,21 @@
       <div class="pst-poster is-hero" data-poster="hero">
         <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
         <div class="pst-pink is-a" data-pink="a">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —</textPath></text></svg></span>
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All Projects</span></a></p>
-          <p class="pst-pl is-tr">Case Study 06 / 08</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Python · Deep Learning · ML</span></p>
+          <p class="pst-pl is-tr">Case Study 02 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">PyTorch · Pruning · INT8</span></p>
           <p class="pst-mono pst-pl is-br"><a href="#lab">Live Lab ↓</a></p>
-          <h1 class="pst-pname" id="pst-name"><span class="pst-sr">Real-Time Recommender</span><span class="pst-stack is-d" style="--k:0.15" aria-hidden="true"><span class="pst-sl" style="--em:5.335">RECOMMENDER</span></span><span class="pst-stack is-m" style="--k:0.5861" aria-hidden="true"><span class="pst-sl" style="--em:2.555">NEURAL</span><span class="pst-sl" style="--em:2.73">RANKER</span></span></h1>
+          <h1 class="pst-pname" id="pst-name"><span class="pst-sr">Real-Time Recommender</span><span class="pst-stack is-d" style="--k:0.15" aria-hidden="true"><span class="pst-sl" style="--em:5.335">RECOMMENDER</span></span><span class="pst-stack is-m" style="--k:0.5861" aria-hidden="true"><span class="pst-sl" style="--em:2.7">NEURAL</span><span class="pst-sl" style="--em:2.73">RANKER</span></span></h1>
         </div>
         <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
         <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —  NEURAL EMBEDDING RANKER  —</textPath></text></svg></span>
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —  GUIDED MODEL COMPRESSION  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All Projects</span></span></p>
-          <p class="pst-pl is-tr">Case Study 06 / 08</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Python · Deep Learning · ML</span></p>
+          <p class="pst-pl is-tr">Case Study 02 / 08</p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">PyTorch · Pruning · INT8</span></p>
           <p class="pst-mono pst-pl is-br">Live Lab ↓</p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.15" aria-hidden="true"><span class="pst-sl" style="--em:5.335">RECOMMENDER</span></span><span class="pst-stack is-m" style="--k:0.5861" aria-hidden="true"><span class="pst-sl" style="--em:2.555">NEURAL</span><span class="pst-sl" style="--em:2.73">RANKER</span></span></p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.15" aria-hidden="true"><span class="pst-sl" style="--em:5.335">RECOMMENDER</span></span><span class="pst-stack is-m" style="--k:0.5861" aria-hidden="true"><span class="pst-sl" style="--em:2.7">NEURAL</span><span class="pst-sl" style="--em:2.73">RANKER</span></span></p>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@
       <div class="pst-case-ov-top">
         <div>
           <p class="pst-mono pst-lnote">01 // Overview · Deep Learning · 2025</p>
-          <p class="pst-case-sub">Real-time recommendation pipeline blending neural user-item embeddings with diversity and popularity re-ranking.</p>
+          <p class="pst-case-sub">Compressing a recommendation model by 75% of its FLOPs while holding quality to a fixed budget.</p>
         </div>
         <div class="pst-case-acts">
           <a href="#lab" class="pst-pill">Launch Live Lab<span aria-hidden="true"> ↓</span></a>
@@ -70,25 +70,25 @@
       </div>
 
       <p class="pst-bio-t" data-lines="true">
-        <span class="pst-sr">Pure collaborative filtering collapses into popularity echo chambers while hand-written rules miss latent user taste. This architecture decouples offline embedding training from a low-latency inference path that fuses learned scores with transparent diversity and popularity controls.</span>
-        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">Pure</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">collaborative</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">filtering</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">collapses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">into</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">popularity</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">echo</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">chambers</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">while</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">hand-written</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rules</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">miss</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">latent</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">user</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">taste.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">This</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">architecture</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">decouples</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">offline</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">embedding</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">training</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">from</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">low-latency</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">inference</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">path</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">that</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">fuses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">learned</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">scores</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">with</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">transparent</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">diversity</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">popularity</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">controls.</span></span></span>
+        <span class="pst-sr">Smaller recommendation models are cheaper to run, but compression can quietly hurt quality. This project compresses a self-attention recommender under a fixed quality budget, fine-tunes the model when it slips, and rejects any version that still misses the target.</span>
+        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">Smaller</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">recommendation</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">models</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">are</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">cheaper</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">to</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">run,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">but</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">compression</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">can</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">quietly</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">hurt</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">quality.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">This</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">project</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">compresses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">self-attention</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">recommender</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">under</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">a</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">fixed</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">quality</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">budget,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">fine-tunes</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">model</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">when</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">it</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">slips,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rejects</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">any</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">version</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">that</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">still</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">misses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">target.</span></span></span>
       </p>
 
-      <dl class="pst-case-meta"><div><dt>Role</dt><dd>ML Modeling &amp; Ranking Pipeline</dd></div><div><dt>Stack</dt><dd>Python · Matrix Factorization · Neural ML</dd></div><div><dt>Status</dt><dd>Shipped · Real-Time Inference</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+      <dl class="pst-case-meta"><div><dt>Role</dt><dd>Model Compression &amp; Evaluation</dd></div><div><dt>Stack</dt><dd>Python · PyTorch · Pruning · INT8</dd></div><div><dt>Status</dt><dd>Research code · 44 tests</dd></div><div><dt>Result</dt><dd>−75% dense FLOPs · Hit Rate@10 0.669 → 0.659 (synthetic data, 3 seeds)</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/Real-Time-Recommendation-System" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
 
       <div class="cs-bar">
         <span class="pst-mono pst-lnote">Engineering Notes</span>
         <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Learned preferences</h3><p>A neural model learns user and item representations from interaction data instead of hand-written rules.</p></div><div data-spot="" data-tilt="4"><h3>Heuristic ranking</h3><p>Rules re-order the model's scores for the final list: diversity, popularity and business logic.</p></div><div data-spot="" data-tilt="4"><h3>Inference pipeline</h3><p>A serving path built for real-time requests, separate from training.</p></div><div data-spot="" data-tilt="4"><h3>Both worlds</h3><p>Learned scores plus transparent heuristics: accurate, and still explainable.</p></div></div>
+      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Quality budget set first</h3><p>Validation loss may not exceed 0.02 on Hit Rate@10 or NDCG@10. The limits were fixed before any run and never relaxed.</p></div><div data-spot="" data-tilt="4"><h3>Recover before rejecting</h3><p>If a compressed model misses the budget, a copy is fine-tuned in short chunks with early stopping, then checked again.</p></div><div data-spot="" data-tilt="4"><h3>Decide on validation only</h3><p>The test split is used for reporting. A unit test checks that decisions do not change when test metrics are replaced.</p></div><div data-spot="" data-tilt="4"><h3>Pick from a Pareto front</h3><p>Accepted models are compared on quality against cost. The selected model keeps 25% of its heads and neurons.</p></div></div>
       
 
 
-<div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>Popularity bias echo chamber</h3><p>Pure learned scores repeatedly recommended the same top-5 popular items; adding a popularity penalty and genre diversity re-ranker fixed list monotony.</p></div><div data-spot="" data-tilt="4"><h3>Cold-start user collapse</h3><p>New users with zero interactions fell back to noisy random dot products until global + item bias terms were separated out.</p></div><div data-spot="" data-tilt="4"><h3>Overfitting small interaction matrices</h3><p>Too many latent factors memorized training noise and hurt test RMSE; adding L2 regularization and tracking train/test curves caught the inflection point.</p></div><div data-spot="" data-tilt="4"><h3>Training/serving skew</h3><p>Early notebooks coupled preprocessing with model scoring; splitting out a clean inference pipeline made latency predictable per request.</p></div></div>
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>The gain was not from compression</h3><p>Some compressed models beat the original baseline, but giving the uncompressed model the same extra training matched or beat them.</p></div><div data-spot="" data-tilt="4"><h3>Distilled models never passed</h3><p>The distilled and combined students were rejected in all 3 seeds, even after recovery.</p></div><div data-spot="" data-tilt="4"><h3>Timings were too noisy to trust</h3><p>The same checkpoint measured 1.58 ms and 0.91 ms at batch size 1, so FLOPs are used as the efficiency signal.</p></div><div data-spot="" data-tilt="4"><h3>A thin margin</h3><p>The selected model’s NDCG margin is within validation noise. That limit is stated next to the result.</p></div></div>
       
 
 
-<div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Real-time session feedback</h3><p>Update user preference vectors incrementally on clicks/skips without waiting for a full offline retraining job.</p></div><div data-spot="" data-tilt="4"><h3>Approximate nearest neighbor serving</h3><p>Index item embeddings with FAISS or HNSW to scale candidate retrieval from hundreds to millions of items.</p></div><div data-spot="" data-tilt="4"><h3>Offline NDCG@10 &amp; coverage suite</h3><p>Track catalog coverage and intra-list diversity alongside RMSE to measure real ranking quality.</p></div></div>
+<div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Test on real interaction logs</h3><p>Results so far use a synthetic dataset with a Taobao-style schema. Real logs are the next check.</p></div><div data-spot="" data-tilt="4"><h3>Benchmark on quieter hardware</h3><p>Measure wall-clock latency on a machine where repeated runs agree.</p></div></div>
     
     
       
@@ -103,7 +103,7 @@
         <p class="pst-mono pst-lnote">02 // Interactive Browser Lab · Runs 100% client-side</p>
         <h2 class="pst-h2 pst-lh" id="lab-h" style="--em:3.2500" data-head="foot">Live Lab</h2>
       </header>
-      <p class="lab-sub"><strong>Matrix Factorization Lab:</strong> Train a live SGD matrix-factorization model over 24 users and 32 items in your browser, watch train/test RMSE drop as genre clusters separate in latent space, then apply popularity and diversity re-ranking.</p>
+      <p class="lab-sub"><strong>Matrix Factorization Lab:</strong> A small companion demo of how recommenders learn, separate from the compression research. Train a matrix-factorization model over 24 users and 32 items in your browser, watch train/test RMSE drop, then apply popularity and diversity re-ranking.</p>
       <div class="lab">
         <div class="lab-badge-row">
           <span class="m" style="color:var(--mut)">Interactive Simulation Workbench</span>
@@ -136,27 +136,27 @@
       <div class="pst-poster is-end" data-poster="end">
         <i class="pst-pmeasure" aria-hidden="true" data-pmeasure="true"></i>
         <div class="pst-pink is-a" data-pink="a">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-end-a" textLength="2689.2" lengthAdjust="spacing">NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —</textPath></text></svg></span>
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-end-a" textLength="2689.2" lengthAdjust="spacing">NEXT CASE STUDY · 03 / 08  —  NEXT CASE STUDY · 03 / 08  —  NEXT CASE STUDY · 03 / 08  —  NEXT CASE STUDY · 03 / 08  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All 08 Projects</span></a></p>
-          <p class="pst-pl is-tr">Next Case Study · 07 / 08</p>
+          <p class="pst-pl is-tr">Next Case Study · 03 / 08</p>
           <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Continue Exploring</span></p>
-          <p class="pst-mono pst-pl is-br"><a href="/work/transportsense.html">Open Case ↗</a></p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1256" aria-hidden="true"><span class="pst-sl" style="--em:6.37">TRANSPORTSENSE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:2.275">TRANS</span><span class="pst-sl" style="--em:2.275">SENSE</span></span></p>
+          <p class="pst-mono pst-pl is-br"><a href="/work/aika.html">Open Case ↗</a></p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.4863" aria-hidden="true"><span class="pst-sl" style="--em:1.645">AIKA</span></span><span class="pst-stack is-m" style="--k:0.9726" aria-hidden="true"><span class="pst-sl" style="--em:1.78">AIKA</span><span class="pst-sl" style="--em:1.645">V0.2</span></span></p>
         </div>
         <i class="pst-pdisc" aria-hidden="true" data-pdisc="true"></i>
         <div class="pst-pink is-b" aria-hidden="true" data-pink="b">
-          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-end-b" textLength="2689.2" lengthAdjust="spacing">NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —  NEXT CASE STUDY · 07 / 08  —</textPath></text></svg></span>
+          <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-end-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-end-b" textLength="2689.2" lengthAdjust="spacing">NEXT CASE STUDY · 03 / 08  —  NEXT CASE STUDY · 03 / 08  —  NEXT CASE STUDY · 03 / 08  —  NEXT CASE STUDY · 03 / 08  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All 08 Projects</span></span></p>
-          <p class="pst-pl is-tr">Next Case Study · 07 / 08</p>
+          <p class="pst-pl is-tr">Next Case Study · 03 / 08</p>
           <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Continue Exploring</span></p>
           <p class="pst-mono pst-pl is-br">Open Case ↗</p>
-          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1256" aria-hidden="true"><span class="pst-sl" style="--em:6.37">TRANSPORTSENSE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:2.275">TRANS</span><span class="pst-sl" style="--em:2.275">SENSE</span></span></p>
+          <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.4863" aria-hidden="true"><span class="pst-sl" style="--em:1.645">AIKA</span></span><span class="pst-stack is-m" style="--k:0.9726" aria-hidden="true"><span class="pst-sl" style="--em:1.78">AIKA</span><span class="pst-sl" style="--em:1.645">V0.2</span></span></p>
         </div>
       </div>
       <div class="pst-colophon">
         <p>© 2026 Kavin J S</p>
         <p class="kjs-colo-links">
-          <a href="/work/transportsense.html" class="pst-link">Next: TransportSense ↗</a>
+          <a href="/work/aika.html" class="pst-link">Next: AIKA ↗</a>
           <a href="/#projects" class="pst-link">All Projects</a>
           <a href="#top" class="pst-link">Back to top<span aria-hidden="true"> ↑</span></a>
         </p>
@@ -215,14 +215,14 @@
 </nav>
 
 <!-- Floating Sparkle Orb & Theme-Adaptive AI Assistant -->
-<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open chat with Kavin JS AI Assistant" aria-expanded="false" aria-controls="kjs-ai-panel" title="Chat with Kavin JS">
+<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open quick answers about Kavin" aria-expanded="false" aria-controls="kjs-ai-panel" title="Quick answers">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
 </button>
 
-<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Chat with Kavin JS" hidden>
+<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Quick answers about Kavin" hidden>
   <header class="kjs-ai-hd">
     <span class="kjs-ai-av-wrap"><img class="kjs-ai-av" src="/assets/img/profile-640.jpg" alt="Kavin JS"><i class="kjs-ai-av-dot" aria-hidden="true"></i></span>
-    <div><b>Kavin JS</b><span>AI Assistant · Online</span></div>
+    <div><b>Kavin JS</b><span>Quick answers · Preset replies</span></div>
     <button type="button" class="kjs-ai-close" id="kjs-ai-close" aria-label="Close chat">×</button>
   </header>
   <div class="kjs-ai-body" id="kjs-ai-body">
@@ -259,9 +259,9 @@
       <div class="kjs-bcard">
         <h4>Flagship Engineering Builds</h4>
         <ul>
-          <li><strong>VeriCache:</strong> Three-stage verified semantic caching gateway for cloud LLMs (FastAPI, Redis, FAISS, spaCy)</li>
-          <li><strong>RagForge:</strong> Hybrid BM25 + dense RRF retrieval with cross-encoder reranking &amp; bootstrap evaluation</li>
-          <li><strong>AIKA:</strong> Multi-tenant FastAPI + pgvector backend with strict tenant isolation &amp; Argon2id auth</li>
+          <li><strong>RagForge:</strong> Hybrid keyword and vector retrieval with cross-encoder reranking and a 200-query test set</li>
+          <li><strong>Recommender compression:</strong> 75% fewer dense FLOPs for 0.010 lower hit rate, on synthetic data over 3 seeds</li>
+          <li><strong>AIKA:</strong> Multi-tenant FastAPI backend with owner-scoped data and Argon2id sign-in (in development)</li>
         </ul>
       </div>
       <div class="kjs-bcard">
@@ -282,12 +282,12 @@
   </div>
 </dialog>
 
-<script src="/assets/js/arch-data.js?v=415" defer></script>
-<script src="/assets/js/arch3d.js?v=415" defer></script>
-<script src="/assets/js/arch2d.js?v=415" defer></script>
-<script src="/assets/js/lab-rec.js?v=415" defer></script>
-<script src="/assets/js/fx3d.js?v=415" defer></script>
-<script src="/assets/js/fusion.js?v=415" defer></script>
-<script src="/assets/js/poster-engine.js?v=415" defer></script>
+<script src="/assets/js/arch-data.js?v=416" defer></script>
+<script src="/assets/js/arch3d.js?v=416" defer></script>
+<script src="/assets/js/arch2d.js?v=416" defer></script>
+<script src="/assets/js/lab-rec.js?v=416" defer></script>
+<script src="/assets/js/fx3d.js?v=416" defer></script>
+<script src="/assets/js/fusion.js?v=416" defer></script>
+<script src="/assets/js/poster-engine.js?v=416" defer></script>
 </body>
 </html>

@@ -68,7 +68,7 @@
         elCd.textContent = p.d;
       }
       elCacts.innerHTML = showSwitcher
-        ? `<a class="lk" href="${p.cs}">Case study + lab →</a><a class="lk ghost" href="${p.u}" target="_blank" rel="noopener">GitHub ↗</a>`
+        ? `<a class="lk" href="${p.cs}">Case study + lab →</a>${p.u ? `<a class="lk ghost" href="${p.u}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}`
         : `<span class="m" style="color:var(--mut)">Click any 3D node to inspect connections</span>`;
       const e = p.e[stepIdx % p.e.length];
       elStep.textContent = `Flow ${stepIdx + 1} / ${p.e.length} · ${e[2]}`;

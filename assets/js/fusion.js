@@ -630,10 +630,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=415';
+      s1.src = '/assets/js/arch-data.js?v=416';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=415';
+        s2.src = '/assets/js/arch3d.js?v=416';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -671,16 +671,16 @@
   function replyTo(q) {
     const s = q.toLowerCase();
     if (/vericache|semantic cach|cache|cloud/.test(s)) {
-      return '<strong>VeriCache</strong> is Kavin’s active cloud systems project: a zero-LLM verified semantic caching gateway combining Redis L1 exact hashing (~3 ms), FAISS L2 dense vector search, and a CPU-only L2.5 entity, number, and negation guard. Try the live simulator at <a href="/work/vericache.html">VeriCache Lab →</a>.';
+      return '<strong>VeriCache</strong> is a semantic caching gateway for LLM apps, in development. It checks names, numbers and negation before reusing a cached answer. Try the simulator at <a href="/work/vericache.html">VeriCache Lab →</a>.';
     }
     if (/stack|skill|lang|tech|tool|python|fastapi|react|sql|docker|redis/.test(s)) {
       return 'Kavin’s core stack spans <strong>Python, SQL, Java, C++, FastAPI, React, PostgreSQL, Redis, Docker, FAISS, Hybrid RAG, spaCy, Git &amp; Linux</strong>—24 core skills across four tracks. Jump to <a href="/#pst-s-skills">Skills</a> (or open the Physics Ball Pit).';
     }
     if (/open|avail|hire|intern|work|job|chennai|role|summer/.test(s)) {
-      return 'Yes — Kavin is open to <strong>Summer 2027 internships in Software Engineering, AI/ML &amp; Data Systems</strong> (6th-semester B.Tech CSE at Amrita Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or open his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
+      return 'Yes — Kavin is open to <strong>Summer 2027 internships in Software Engineering, AI/ML &amp; Data Systems</strong> (3rd-year B.Tech CSE at Amrita Chennai · Class of 2028). Reach him at <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> or open his <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>.';
     }
     if (/impress|best|top|project|ragforge|aika|stylemind|ble|voice|haskell|lab/.test(s)) {
-      return 'His flagship builds are <strong>VeriCache</strong> (verified semantic caching gateway — <a href="/work/vericache.html">Lab →</a>), <strong>RagForge</strong> (BM25 + dense RRF retrieval &amp; reranking — <a href="/work/ragforge.html">Lab →</a>), <strong>AIKA</strong> (multi-tenant FastAPI + pgvector + Argon2id — <a href="/work/aika.html">Lab →</a>), and <strong>StyleMind AI</strong> (CV + grounded LLM wardrobe — <a href="/work/stylemind.html">Lab →</a>).';
+      return 'Featured builds: <strong>RagForge</strong> (hybrid retrieval and reranking, <a href="/work/ragforge.html">Lab →</a>), <strong>Recommender compression</strong> (75% fewer FLOPs on synthetic data, <a href="/work/recommender.html">Lab →</a>), and <strong>AIKA</strong> (multi-tenant FastAPI backend, in development, <a href="/work/aika.html">Lab →</a>). See <a href="/#more-projects">five more builds</a>.';
     }
     if (/edu|college|amrita|cgpa|gpa|degree/.test(s)) {
       return 'B.Tech in Computer Science &amp; Engineering at <strong>Amrita Vishwa Vidyapeetham, Chennai</strong> (Aug 2024 – May 2028) with an <strong>8.02 CGPA</strong> across DSA, OS, DBMS, Computer Architecture, OOP, and Computer Networks.';

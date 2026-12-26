@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TransportSense · Case study · Kavin JS</title>
-<meta name="description" content="TransportSense: pure Haskell transport emission analytics using Either algebraic types and strict folds.">
+<meta name="description" content="TransportSense: transport emission analytics in Haskell, with typed records, policy scenarios and JSON export.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://kavinjs.me/work/transportsense.html">
 <meta property="og:title" content="TransportSense · Kavin JS">
-<meta property="og:description" content="TransportSense: pure Haskell transport emission analytics using Either algebraic types and strict folds.">
+<meta property="og:description" content="TransportSense: transport emission analytics in Haskell, with typed records, policy scenarios and JSON export.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kavinjs.me/assets/img/og-preview.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=415">
-<link rel="icon" href="/favicon.ico?v=415" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=415">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=416">
+<link rel="icon" href="/favicon.ico?v=416" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=416">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
 <script>try{var d=document.documentElement;var q=(new URLSearchParams(location.search).get("palette")||"").toLowerCase();var P={poster:1,titanium:1,swiss:1,cadmium:1};var k=P[q]?q:(localStorage.getItem("kjs-fus-pal")||"poster");d.dataset.pal=P[k]?k:"poster";if(localStorage.getItem("kjs-fus-inv")==="1")d.dataset.invert="1"}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/fusion.css?v=415">
-<link rel="stylesheet" href="/assets/css/case-fusion.css?v=415">
+<link rel="stylesheet" href="/assets/css/fusion.css?v=416">
+<link rel="stylesheet" href="/assets/css/case-fusion.css?v=416">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -39,7 +39,7 @@
           <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-a" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-a" textLength="2689.2" lengthAdjust="spacing">PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><a href="/#projects" class="pst-case-back"><span>← All Projects</span></a></p>
           <p class="pst-pl is-tr">Case Study 07 / 08</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Haskell · Either Types · FP</span></p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Haskell · Typed Records · FP</span></p>
           <p class="pst-mono pst-pl is-br"><a href="#lab">Live Lab ↓</a></p>
           <h1 class="pst-pname" id="pst-name"><span class="pst-sr">TransportSense</span><span class="pst-stack is-d" style="--k:0.1256" aria-hidden="true"><span class="pst-sl" style="--em:6.37">TRANSPORTSENSE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:2.275">TRANS</span><span class="pst-sl" style="--em:2.275">SENSE</span></span></h1>
         </div>
@@ -48,7 +48,7 @@
           <span class="pst-ring" aria-hidden="true" data-ring="true"><svg class="pst-ring-s" viewBox="0 0 1000 1000" focusable="false"><defs><path id="pst-ring-c-b" d="M 72 500 A 428 428 0 1 1 928 500 A 428 428 0 1 1 72 500"></path></defs><text class="pst-ring-t" font-size="58"><textPath href="#pst-ring-c-b" textLength="2689.2" lengthAdjust="spacing">PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —  PURE HASKELL ANALYTICS  —</textPath></text></svg></span>
           <p class="pst-mono pst-pl is-tl"><span class="pst-case-back"><span>← All Projects</span></span></p>
           <p class="pst-pl is-tr">Case Study 07 / 08</p>
-          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Haskell · Either Types · FP</span></p>
+          <p class="pst-mono pst-pl is-bl" data-foot="true"><span class="pst-avail">Haskell · Typed Records · FP</span></p>
           <p class="pst-mono pst-pl is-br">Live Lab ↓</p>
           <p class="pst-pname" aria-hidden="true"><span class="pst-stack is-d" style="--k:0.1256" aria-hidden="true"><span class="pst-sl" style="--em:6.37">TRANSPORTSENSE</span></span><span class="pst-stack is-m" style="--k:0.7033" aria-hidden="true"><span class="pst-sl" style="--em:2.275">TRANS</span><span class="pst-sl" style="--em:2.275">SENSE</span></span></p>
         </div>
@@ -60,7 +60,7 @@
       <div class="pst-case-ov-top">
         <div>
           <p class="pst-mono pst-lnote">01 // Overview · Pure Functional · 2025</p>
-          <p class="pst-case-sub">Pure Haskell transport emission analytics where algebraic types reject malformed trip logs at the ingestion boundary.</p>
+          <p class="pst-case-sub">Transport emission analytics in Haskell, built from typed records and side-effect-free functions.</p>
         </div>
         <div class="pst-case-acts">
           <a href="#lab" class="pst-pill">Launch Live Lab<span aria-hidden="true"> ↓</span></a>
@@ -70,25 +70,25 @@
       </div>
 
       <p class="pst-bio-t" data-lines="true">
-        <span class="pst-sr">Loose dynamic scripts let negative distances, unknown modes, or zero-passenger rows silently corrupt aggregate carbon metrics. TransportSense parses every raw record into strict Haskell algebraic types via Either—halting invalid rows as structured errors before strict foldl' analytics run.</span>
-        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">Loose</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">dynamic</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">scripts</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">let</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">negative</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">distances,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">unknown</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">modes,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">or</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">zero-passenger</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rows</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">silently</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">corrupt</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">aggregate</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">carbon</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">metrics.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">TransportSense</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">parses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">every</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">raw</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">record</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">into</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">strict</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Haskell</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">algebraic</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">types</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">via</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Either—halting</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">invalid</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rows</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">as</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">structured</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">errors</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">before</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">strict</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">foldl'</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">analytics</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">run.</span></span></span>
+        <span class="pst-sr">Emission totals are only as good as the rows behind them. TransportSense parses city transport data into typed Haskell records, skips rows that do not parse, and runs side-effect-free functions for emissions, trends, rankings and policy scenarios.</span>
+        <span aria-hidden="true"><span class="pst-wm"><span class="pst-wi" data-wi="true">Emission</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">totals</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">are</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">only</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">as</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">good</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">as</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">the</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rows</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">behind</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">them.</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">TransportSense</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">parses</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">city</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">transport</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">data</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">into</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">typed</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">Haskell</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">records,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">skips</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rows</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">that</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">do</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">not</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">parse,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">runs</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">side-effect-free</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">functions</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">for</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">emissions,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">trends,</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">rankings</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">and</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">policy</span></span> <span class="pst-wm"><span class="pst-wi" data-wi="true">scenarios.</span></span></span>
       </p>
 
-      <dl class="pst-case-meta"><div><dt>Role</dt><dd>Functional Pipeline Design</dd></div><div><dt>Stack</dt><dd>Haskell · Either Types · Strict Folds</dd></div><div><dt>Status</dt><dd>Shipped · Pure FP</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/TransportSense" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+      <dl class="pst-case-meta"><div><dt>Role</dt><dd>Functional Pipeline Design</dd></div><div><dt>Stack</dt><dd>Haskell · Typed Records · Pure Functions</dd></div><div><dt>Status</dt><dd>Shipped · Pure FP</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Kavin-JS/TransportSense" target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
 
       <div class="cs-bar">
         <span class="pst-mono pst-lnote">Engineering Notes</span>
-        <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">What Went Wrong</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
+        <div class="cs-tabs" role="group" aria-label="Overview perspective"><button type="button" data-ctab="dec" aria-pressed="true">Design Decisions</button><button type="button" data-ctab="wrong" aria-pressed="false">Known Limits</button><button type="button" data-ctab="next" aria-pressed="false">Next Steps</button></div>
       </div>
-      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Pure functions</h3><p>Every transformation is side-effect free, so it is easy to test and reason about.</p></div><div data-spot="" data-tilt="4"><h3>Type-safe pipelines</h3><p>Malformed data is rejected where it enters, as a typed error, not discovered later as a wrong number.</p></div><div data-spot="" data-tilt="4"><h3>Functional architecture</h3><p>Data flows through composed functions: parse, transform, analyse, report.</p></div><div data-spot="" data-tilt="4"><h3>Emission analytics</h3><p>The pipeline turns cleaned trip data into emissions you can compare and act on.</p></div></div>
+      <div class="dec" data-cpane="dec"><div data-spot="" data-tilt="4"><h3>Pure functions</h3><p>Every transformation is side-effect free, so it is easy to test and reason about.</p></div><div data-spot="" data-tilt="4"><h3>Type-safe pipelines</h3><p>Rows that do not parse into a typed record never reach the analytics.</p></div><div data-spot="" data-tilt="4"><h3>Functional architecture</h3><p>Data flows through composed functions: parse, transform, analyse, report.</p></div><div data-spot="" data-tilt="4"><h3>Emission analytics</h3><p>The pipeline turns cleaned trip data into emissions you can compare and act on.</p></div></div>
       
 
 
-<div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>Stringly-typed CSV parsing</h3><p>Early prototypes parsed fields loosely and let negative distances silently cancel out emissions; introducing algebraic sum types and Either errors stopped bad rows at the edge.</p></div><div data-spot="" data-tilt="4"><h3>Space leaks in naive folds</h3><p>Lazy foldl built massive unevaluated thunks on large trip logs; switching to strict foldl' kept memory usage flat.</p></div><div data-spot="" data-tilt="4"><h3>Mixed unit assumptions</h3><p>Combining per-vehicle and per-passenger emission factors caused subtle miscalculations until explicit newtypes enforced units at compile time.</p></div><div data-spot="" data-tilt="4"><h3>Cryptic error messages</h3><p>Raw parser failures were hard to read; structured TripError constructors turned failures into clean, actionable diagnostics.</p></div></div>
+<div class="dec dec-wrong" data-cpane="wrong" hidden><div data-spot="" data-tilt="4"><h3>Bad rows are skipped quietly</h3><p>The parser returns Maybe, so a malformed row is dropped without saying why. The lab below shows the Either version.</p></div><div data-spot="" data-tilt="4"><h3>Range checks are still missing</h3><p>Parsing checks that a field is a number, not that it makes sense. A negative distance should be rejected too.</p></div></div>
       
 
 
-<div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Property-based QuickCheck suite</h3><p>Verify invariants like non-negative emissions and rail-swap monotonicity across thousands of generated trip logs.</p></div><div data-spot="" data-tilt="4"><h3>Streaming Conduit / Pipes I/O</h3><p>Process multi-gigabyte municipal transit CSVs in constant memory.</p></div><div data-spot="" data-tilt="4"><h3>Interactive CLI + JSON export</h3><p>Emit structured JSON reports so web dashboards can plot Haskell pipeline outputs directly.</p></div></div>
+<div class="dec dec-next" data-cpane="next" hidden><div data-spot="" data-tilt="4"><h3>Property-based QuickCheck suite</h3><p>Verify invariants like non-negative emissions and rail-swap monotonicity across thousands of generated trip logs.</p></div><div data-spot="" data-tilt="4"><h3>Streaming Conduit / Pipes I/O</h3><p>Process multi-gigabyte municipal transit CSVs in constant memory.</p></div><div data-spot="" data-tilt="4"><h3>Explain rejected rows</h3><p>Return a typed error for each bad row, as the lab below does, instead of skipping it.</p></div></div>
     
     
       
@@ -103,7 +103,7 @@
         <p class="pst-mono pst-lnote">02 // Interactive Browser Lab · Runs 100% client-side</p>
         <h2 class="pst-h2 pst-lh" id="lab-h" style="--em:3.2500" data-head="foot">Live Lab</h2>
       </header>
-      <p class="lab-sub"><strong>Typed Pipeline Lab:</strong> Add valid or malformed trips to mirror the Haskell Either pipeline: invalid inputs fail fast as typed Left errors while clean records flow through as Right values into per-mode CO₂ totals and rail-swap savings.</p>
+      <p class="lab-sub"><strong>Typed Pipeline Lab:</strong> Add valid or malformed trips to a small typed pipeline: invalid inputs stop as Left errors while clean records flow through as Right values into CO₂ totals and rail-swap savings.</p>
       <div class="lab">
         <div class="lab-badge-row">
           <span class="m" style="color:var(--mut)">Interactive Simulation Workbench</span>
@@ -217,14 +217,14 @@ report    :: [Trip] -&gt; Report      <span style="color:#9a9d95">-- pure fold</
 </nav>
 
 <!-- Floating Sparkle Orb & Theme-Adaptive AI Assistant -->
-<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open chat with Kavin JS AI Assistant" aria-expanded="false" aria-controls="kjs-ai-panel" title="Chat with Kavin JS">
+<button type="button" class="kjs-ai-fab" id="kjs-ai-fab" aria-label="Open quick answers about Kavin" aria-expanded="false" aria-controls="kjs-ai-panel" title="Quick answers">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
 </button>
 
-<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Chat with Kavin JS" hidden>
+<aside class="kjs-ai-panel" id="kjs-ai-panel" role="dialog" aria-label="Quick answers about Kavin" hidden>
   <header class="kjs-ai-hd">
     <span class="kjs-ai-av-wrap"><img class="kjs-ai-av" src="/assets/img/profile-640.jpg" alt="Kavin JS"><i class="kjs-ai-av-dot" aria-hidden="true"></i></span>
-    <div><b>Kavin JS</b><span>AI Assistant · Online</span></div>
+    <div><b>Kavin JS</b><span>Quick answers · Preset replies</span></div>
     <button type="button" class="kjs-ai-close" id="kjs-ai-close" aria-label="Close chat">×</button>
   </header>
   <div class="kjs-ai-body" id="kjs-ai-body">
@@ -261,9 +261,9 @@ report    :: [Trip] -&gt; Report      <span style="color:#9a9d95">-- pure fold</
       <div class="kjs-bcard">
         <h4>Flagship Engineering Builds</h4>
         <ul>
-          <li><strong>VeriCache:</strong> Three-stage verified semantic caching gateway for cloud LLMs (FastAPI, Redis, FAISS, spaCy)</li>
-          <li><strong>RagForge:</strong> Hybrid BM25 + dense RRF retrieval with cross-encoder reranking &amp; bootstrap evaluation</li>
-          <li><strong>AIKA:</strong> Multi-tenant FastAPI + pgvector backend with strict tenant isolation &amp; Argon2id auth</li>
+          <li><strong>RagForge:</strong> Hybrid keyword and vector retrieval with cross-encoder reranking and a 200-query test set</li>
+          <li><strong>Recommender compression:</strong> 75% fewer dense FLOPs for 0.010 lower hit rate, on synthetic data over 3 seeds</li>
+          <li><strong>AIKA:</strong> Multi-tenant FastAPI backend with owner-scoped data and Argon2id sign-in (in development)</li>
         </ul>
       </div>
       <div class="kjs-bcard">
@@ -284,12 +284,12 @@ report    :: [Trip] -&gt; Report      <span style="color:#9a9d95">-- pure fold</
   </div>
 </dialog>
 
-<script src="/assets/js/arch-data.js?v=415" defer></script>
-<script src="/assets/js/arch3d.js?v=415" defer></script>
-<script src="/assets/js/arch2d.js?v=415" defer></script>
-<script src="/assets/js/lab-ts.js?v=415" defer></script>
-<script src="/assets/js/fx3d.js?v=415" defer></script>
-<script src="/assets/js/fusion.js?v=415" defer></script>
-<script src="/assets/js/poster-engine.js?v=415" defer></script>
+<script src="/assets/js/arch-data.js?v=416" defer></script>
+<script src="/assets/js/arch3d.js?v=416" defer></script>
+<script src="/assets/js/arch2d.js?v=416" defer></script>
+<script src="/assets/js/lab-ts.js?v=416" defer></script>
+<script src="/assets/js/fx3d.js?v=416" defer></script>
+<script src="/assets/js/fusion.js?v=416" defer></script>
+<script src="/assets/js/poster-engine.js?v=416" defer></script>
 </body>
 </html>
