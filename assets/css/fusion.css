@@ -945,3 +945,6 @@ nav[aria-label="Social links"][data-pst-yield] ~ .kjs-ai-fab[aria-expanded="fals
 @media(max-width:760px){
   .pst-hero:has(.pst-case-back) .pst-pl.is-tr{top:calc(var(--T) + 44px);font-size:18px}
 }
+/* Skill rows link to the work that shows them */
+.pst a.pst-r-i{text-decoration:none}
+.pst a.pst-r-i:hover,.pst a.pst-r-i:focus-visible{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
