@@ -630,10 +630,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=417';
+      s1.src = '/assets/js/arch-data.js?v=418';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=417';
+        s2.src = '/assets/js/arch3d.js?v=418';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -695,8 +695,8 @@
     if (/club|amcfoss|lead|pr|sponsor|tantrotsav|community/.test(s)) {
       return 'Kavin serves as <strong>Public Relations Lead at AMCFOSS</strong>, Amrita’s 200+ member open-source club, directing corporate sponsorships, speaker outreach, and workshops for Tantrotsav 2027.';
     }
-    if (/cert|hackerrank|ibm|dbms/.test(s)) {
-      return 'Verified credentials: <strong>HackerRank SQL (Advanced)</strong>, <strong>IBM Generative AI in Action</strong>, and <strong>Amrita Database Management Systems (DBMS)</strong>.';
+    if (/cert|hackerrank|ibm|dbms|cisco|infosys|udemy|salesforce/.test(s)) {
+      return 'Kavin has 20 certificates, including <strong>HackerRank SQL (Advanced)</strong>, <strong>Infosys Machine Learning Foundation</strong>, <strong>IBM Generative AI in Action</strong>, <strong>Cisco Networking Basics</strong> and <strong>Udemy DBMS &amp; Microsoft Fabric SQL</strong>. See <a href="/#pst-s-certifications">all of them</a>.';
     }
     if (/resume|cv|contact|email|github|linkedin|leetcode/.test(s)) {
       return 'Email: <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> · Resume: <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">KavinJS_Resume.pdf ↗</a> · GitHub: <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">@Kavin-JS ↗</a> · LinkedIn: <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">in/kavinjs ↗</a>.';
@@ -762,4 +762,13 @@
     const k = e.key.toLowerCase();
     if (k === 'b' || k === 't') { e.preventDefault(); openBrief(); }
   });
+
+  // Keyboard focus inside the pinned ticket strip: move the page, not the clipped strip
+  $$('[data-ticket] a').forEach(a => a.addEventListener('focus', () => {
+    const pin = a.closest('[data-tkpin]'), stage = a.closest('[data-tkstage]'), t = a.closest('[data-ticket]');
+    if (!pin.hasAttribute('data-run') || !a.matches(':focus-visible')) return;
+    stage.scrollLeft = 0;
+    const run = pin.offsetHeight - innerHeight, x = t.offsetLeft + t.offsetWidth / 2 - innerWidth / 2;
+    scrollTo({ top: pin.getBoundingClientRect().top + scrollY + Math.max(0, Math.min(run, x)), behavior: 'instant' });
+  }));
 })();

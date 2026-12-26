@@ -846,7 +846,7 @@ dialog.kjs-dlg::backdrop{background:rgba(8,10,16,.78);animation:kjsFadeIn .22s e
 .pst-ticket:hover::before{transform:translateX(75%)}
 .pst-tk-d{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pst-tk-d::after{
-  content:"● VERIFIED";font-size:11px;letter-spacing:.1em;opacity:.75;
+  content:"VIEW ↗";font-size:11px;letter-spacing:.1em;opacity:.75;
 }
 
 /* 9i. Editorial Inverted-Bar Hover Sweep on Contact Social Rows */
@@ -948,3 +948,18 @@ nav[aria-label="Social links"][data-pst-yield] ~ .kjs-ai-fab[aria-expanded="fals
 /* Skill rows link to the work that shows them */
 .pst a.pst-r-i{text-decoration:none}
 .pst a.pst-r-i:hover,.pst a.pst-r-i:focus-visible{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+
+/* Certificates: whole ticket opens the file; last ticket lists the rest */
+.pst-tk-a{color:inherit;text-decoration:none}
+.pst-tk-a::after{content:"";position:absolute;inset:0;z-index:1}
+.pst-ticket:has(.pst-tk-a:focus-visible){outline:3px solid var(--fg);outline-offset:-8px;outline-color:var(--bg)}
+.pst .kjs-tk-more{width:min(720px,88vw)}
+.kjs-tk-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:18px 32px;padding-right:44px}
+.kjs-tk-cols>div:nth-child(2){grid-area:1/2/3/3}
+.kjs-tk-cols h3{margin:0 0 8px;font-size:13px;opacity:.75}
+.kjs-tk-cols ul{list-style:none;margin:0;padding:0}
+.kjs-tk-cols a{display:inline-block;padding:4px 0;font-size:16px;line-height:1.3;font-weight:600;color:inherit;text-decoration:none}
+.kjs-tk-cols a:hover,.kjs-tk-cols a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.pst .kjs-tk-more{width:100%}.kjs-tk-cols{grid-template-columns:1fr;padding-right:0}.kjs-tk-cols>div:nth-child(2){grid-area:auto}.kjs-tk-cols a{padding:6px 0}}
+/* Hold the last ticket on screen before the next section slides over it */
+.pst .pst-tk-pin[data-run]{height:calc(140vh + var(--trk,0px))}

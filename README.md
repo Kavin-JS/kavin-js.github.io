@@ -63,7 +63,7 @@ Then open `http://localhost:8000`.
   </picture>
 </p>
 
-CSS and JavaScript URLs carry a version (`?v=417`). When you change them, raise the number in every HTML file, `sw.js` and `assets/js/fusion.js`.
+CSS and JavaScript URLs carry a version (`?v=418`). When you change them, raise the number in every HTML file, `sw.js` and `assets/js/fusion.js`.
 
 ---
 
