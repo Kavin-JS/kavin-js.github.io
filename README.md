@@ -68,6 +68,6 @@ CSS and JavaScript URLs carry a version (`?v=418`). When you change them, raise 
 ---
 
 <p align="center">
-  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  You scrolled all the way down. <a href="https://github.com/Kavin-JS">Kavin J S</a> is impressed.<br>
   <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
 </p>
