@@ -630,10 +630,10 @@
       if (archLoaded && window.openArch3D) { launch(); return; }
       toast('Loading 3D Architecture Orbit…');
       const s1 = document.createElement('script');
-      s1.src = '/assets/js/arch-data.js?v=418';
+      s1.src = '/assets/js/arch-data.js?v=419';
       s1.onload = () => {
         const s2 = document.createElement('script');
-        s2.src = '/assets/js/arch3d.js?v=418';
+        s2.src = '/assets/js/arch3d.js?v=419';
         s2.onload = () => { archLoaded = true; launch(); };
         document.head.append(s2);
       };
@@ -675,7 +675,7 @@
     }
     const more = [
       [/\bble\b|bluetooth|attendance|esp32/, 'BLE Presence', 'marks classroom attendance from two ESP32 nodes', 'ble'],
-      [/voice|wake/, 'Voice Wake-Word', 'detects a wake phrase offline and shows its confidence on a live dashboard', 'voice'],
+      [/voice|wake|astra/, 'HeyAstra', 'detects a wake phrase offline and shows its confidence on a live dashboard', 'voice'],
       [/transport|haskell|emission/, 'TransportSense', 'analyses city transport emissions in Haskell', 'transportsense'],
       [/stylemind|outfit|wardrobe/, 'StyleMind AI', 'suggests outfits from the clothes you own, and is still in development', 'stylemind']
     ].find(m => m[0].test(s));
@@ -701,7 +701,7 @@
     if (/resume|cv|contact|email|github|linkedin|leetcode/.test(s)) {
       return 'Email: <a href="mailto:kavinjs.dev@gmail.com">kavinjs.dev@gmail.com</a> · Resume: <a href="https://raw.githubusercontent.com/Kavin-JS/Kavin-JS/main/KavinJS_Resume.pdf" target="_blank" rel="noopener">KavinJS_Resume.pdf ↗</a> · GitHub: <a href="https://github.com/Kavin-JS" target="_blank" rel="noopener">@Kavin-JS ↗</a> · LinkedIn: <a href="https://linkedin.com/in/kavinjs" target="_blank" rel="noopener">in/kavinjs ↗</a>.';
     }
-    return 'Ask me about Kavin’s <strong>projects</strong> (<a href="/work/ragforge.html">RagForge</a>, <a href="/work/recommender.html">Recommender</a>, <a href="/work/aika.html">AIKA</a>, <a href="/#more-projects">five more</a>), <strong>tech stack</strong>, <strong>Amrita CSE (8.02 CGPA)</strong>, <strong>AMCFOSS leadership</strong>, <strong>certifications</strong>, or <strong>internship availability</strong>.';
+    return 'Ask me about Kavin’s <strong>projects</strong> (<a href="/work/ragforge.html">RagForge</a>, <a href="/work/recommender.html">RecAccel</a>, <a href="/work/aika.html">AIKA</a>, <a href="/#more-projects">five more</a>), <strong>tech stack</strong>, <strong>Amrita CSE (8.02 CGPA)</strong>, <strong>AMCFOSS leadership</strong>, <strong>certifications</strong>, or <strong>internship availability</strong>.';
   }
 
   function pushMsg(txt) {
