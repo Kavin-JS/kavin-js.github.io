@@ -5,6 +5,12 @@
   </picture>
 </p>
 
+<p align="center">
+  <img src=".github/readme/screenshots/home.png" alt="Home page of kavinjs.me" width="100%">
+</p>
+
+<p align="center"><sub>The home page.</sub></p>
+
 <p align="center"><a href="https://kavinjs.me/">kavinjs.me</a></p>
 
 I am Kavin J S, a Computer Science student at Amrita Vishwa Vidyapeetham, Chennai, and this is my portfolio. Live at [kavinjs.me](https://kavinjs.me).
